@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e3a8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Grupo QTC Perú · Gestioo Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==================== PALETA CORPORATIVA GRUPO QTC PERÚ ==================== */
+:root{
+  --qtc-purple:#843195; --qtc-orange:#f46317; --qtc-gold:#fcb813;
+  --qtc-grad:linear-gradient(90deg,#843195 0%,#f46317 52%,#fcb813 100%);
+  /* Modo Claro (Predeterminado - Alto contraste limpio sobre blanco) */
+  --bg:#d8e4f3;
+  --bg-grad:linear-gradient(180deg,#d3e0f2 0%,#dfe9f6 100%);
+  --surface:#ffffff;
+  --surface-2:#eff5fc;
+  --head-bg:linear-gradient(90deg,#e0ecfd 0%,#eef5ff 100%);
+  --head-text:#0f254a;
+  --line:#b8cde6;
+  --line-soft:#d2e0f0;
+  --text:#102136;
+  --muted:#4b607a;
+  --accent:#2563eb;
+  --accent-ink:#ffffff;
+  --ok:#16a34a;
+  --warn:#eab308;
+  --warn-ink:#1c1917;
+  --bad:#e11d48;
+  --info:#2563eb;
+  --purple:#843195;
+  --logo-sub:#5c6878;
+  --shadow:0 2px 8px rgba(15,37,74,.07);
+  --card-shadow:0 1px 4px rgba(15,37,74,.08);
+  --r:10px;
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --bg:#090f1a;
+  --bg-grad:linear-gradient(180deg,#080d17 0%,#0f1829 100%);
+  --surface:#121c2d;
+  --surface-2:#0d1523;
+  --head-bg:linear-gradient(90deg,#182742 0%,#1d2f4f 100%);
+  --head-text:#f1f5f9;
+  --line:#273a59;
+  --line-soft:#1e2f4a;
+  --text:#e8eef7;
+  --muted:#8fa3be;
+  --accent:#3b82f6;
+  --accent-ink:#ffffff;
+  --ok:#22c55e;
+  --warn:#facc15;
+  --warn-ink:#1c1917;
+  --bad:#f43f5e;
+  --info:#3b82f6;
+  --purple:#c084fc;
+  --logo-sub:#cbd5e1;
+  --shadow:0 4px 16px rgba(0,0,0,.35);
+  --card-shadow:0 2px 6px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;min-height:100vh;overflow:hidden;background:var(--bg);background-image:var(--bg-grad);color:var(--text);font:12px/1.35 "IBM Plex Sans",system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+html:fullscreen,body:fullscreen,:fullscreen{width:100%!important;height:100%!important;background:var(--bg)!important;background-image:var(--bg-grad)!important}
+::backdrop{background:var(--bg)!important}
+button,select,input,summary{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+[hidden],.hide{display:none!important}
+
+/* ==================== ESCENARIO ESCALABLE TV ==================== */
+#qtc-stage{width:100%;height:100%;background:var(--bg-grad)}
+html.qtc-scaled,body.qtc-scaled{overflow:hidden!important;width:100%!important;height:100%!important;background:var(--bg)!important}
+html.qtc-scaled #qtc-stage{position:fixed;transform-origin:0 0;overflow:hidden;background:var(--bg-grad)}
+html.qtc-scaled .app{height:100%!important;max-width:none!important;margin:0!important}
+
+/* ==================== LOGIN CORPORATIVO QTC ==================== */
+.login-wrap{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 18% 20%,rgba(132,49,149,.16),transparent 42%),radial-gradient(circle at 85% 80%,rgba(244,99,23,.14),transparent 44%),var(--bg-grad);display:grid;place-items:center;padding:16px}
+.login-card{width:100%;max-width:390px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 24px 22px;box-shadow:0 22px 55px rgba(15,37,74,.18);display:flex;flex-direction:column;gap:13px;position:relative;overflow:hidden}
+.login-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--qtc-grad)}
+.login-brand{display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line-soft)}
+.login-brand svg{height:58px;width:auto}
+.login-brand .sub{font-size:12px;font-weight:700;color:var(--info);letter-spacing:.3px}
+.login-brand p{font-size:11px;color:var(--muted)}
+.l-field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.l-field input{height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);font-size:14px;color:var(--text)}
+.l-field input:focus{border-color:var(--accent);background:var(--surface)}
+.l-err{font-size:11.5px;font-weight:700;color:var(--bad);min-height:16px}
+.l-btn{height:42px;border-radius:9px;border:0;background:linear-gradient(90deg,#1d4ed8 0%,#2563eb 100%);color:#ffffff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 6px 16px rgba(37,99,235,.3);transition:.15s}
+.l-btn:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
+.l-btn:disabled{opacity:.55;cursor:wait}
+
+/* ==================== LAYOUT PRINCIPAL ==================== */
+.app{width:100%;height:100%;display:flex;flex-direction:column;gap:7px;padding:7px;max-width:1920px;margin:0 auto}
+header{flex:0 0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:7px 12px 6px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+header::before{content:"";position:absolute;top:0;left:0;right:0;height:3.5px;background:var(--qtc-grad)}
+.brand-wrap{display:flex;align-items:center;gap:9px;padding-right:8px;border-right:1px solid var(--line-soft)}
+.brand-logo-svg{height:30px;width:auto;display:block;flex-shrink:0}
+.brand-txt b{display:block;font-size:13px;font-weight:800;color:var(--head-text);line-height:1.05;letter-spacing:-.1px}
+.brand-txt small{display:block;font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:.3px;text-transform:uppercase}
+
+.tabs{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer;font-size:11.5px;font-weight:700;transition:.15s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:0 0 auto}
+.tabs button:hover{border-color:var(--accent);color:var(--accent)}
+.tabs button.on{background:linear-gradient(90deg,#1d4ed8 0%,#2563eb 100%);border-color:#1d4ed8;color:#ffffff;box-shadow:0 2px 8px rgba(37,99,235,.28)}
+.tabs button.on .badge.bad{background:#ffffff;color:#e11d48}
+
+.live{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 65%,transparent)}100%{box-shadow:0 0 0 6px transparent}}
+
+.right{margin-left:auto;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.clock{font-size:11px;color:var(--muted);font-weight:600}
+.btn{padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer;font-size:11px;font-weight:700;transition:.15s;white-space:nowrap}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:linear-gradient(90deg,#1d4ed8 0%,#2563eb 100%);border-color:#1d4ed8;color:#ffffff}
+.btn.primary:hover:not(:disabled){color:#ffffff;filter:brightness(1.08)}
+.btn.active{background:color-mix(in srgb,var(--info) 16%,var(--surface));border-color:var(--info);color:var(--info)}
+.btn.wake-on{background:color-mix(in srgb,var(--ok) 15%,var(--surface));border-color:color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ok)}
+.btn.wake-wait{background:color-mix(in srgb,var(--warn) 22%,var(--surface));border-color:#d97706;color:#92400e}
+[data-theme=dark] .btn.wake-wait{color:var(--warn)}
+.btn.danger{border-color:color-mix(in srgb,var(--bad) 55%,var(--line));color:var(--bad);background:color-mix(in srgb,var(--bad) 6%,var(--surface))}
+.btn.danger:hover{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.pill{padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--info) 14%,transparent);border:1px solid color-mix(in srgb,var(--info) 28%,transparent);color:var(--info);white-space:nowrap}
+.pill.warn{background:color-mix(in srgb,var(--warn) 22%,transparent);border-color:color-mix(in srgb,var(--warn) 45%,transparent);color:#92400e}
+[data-theme=dark] .pill.warn{color:var(--warn)}
+.pill.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);border-color:color-mix(in srgb,var(--bad) 35%,transparent);color:var(--bad)}
+.muted{color:var(--muted);font-size:11px}
+
+main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:7px}
+.mob-bar-toggle{display:none;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer;width:100%;box-shadow:var(--card-shadow)}
+.bar{flex:0 0 auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;box-shadow:var(--shadow)}
+.f{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--muted);position:relative}
+select,input[type=date],input[type=month],input[type=search],input[type=text],input[type=number]{padding:2px 7px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:11px;font-weight:500;height:27px}
+input[type=search]{width:160px}
+.sep{width:1px;height:18px;background:var(--line);margin:0 2px}
+
+/* ==================== KPIs CON COLOR Y RELIEVE ==================== */
+.kpis{flex:0 0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.kpis.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.kpis.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:7px 9px 7px 12px;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:.15s}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--info))}
+.kpi.click{cursor:pointer}
+.kpi.click:hover,.kpi.selected{border-color:var(--c,var(--info));transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,37,74,.12)}
+.kpi.ok{--c:var(--ok)}.kpi.warn{--c:#d97706}.kpi.bad{--c:var(--bad)}.kpi.purple{--c:var(--purple)}.kpi.info{--c:var(--info)}
+[data-theme=dark] .kpi.warn{--c:var(--warn)}
+.kl{display:block;font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi strong{display:block;font-size:17px;font-weight:800;line-height:1.15;margin:2px 0;color:var(--c,var(--head-text))}
+.ks{display:block;font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ==================== CAJAS Y CABECERAS CON CONTRASTE ==================== */
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-height:0;overflow:hidden;box-shadow:var(--shadow)}
+.box-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--head-bg);position:relative}
+.box-head::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3.5px;background:var(--info)}
+.box-head.qtc-p::before{background:var(--qtc-purple)}
+.box-head.qtc-o::before{background:var(--qtc-orange)}
+.box-head.qtc-g::before{background:var(--ok)}
+.box-head h2{font-size:12px;font-weight:800;color:var(--head-text);display:flex;align-items:center;gap:6px;padding-left:3px}
+.box-body{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:8px 10px;background:var(--surface)}
+.box-body.zone{background:var(--surface-2)}
+
+.grid-res{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1.15fr 1.05fr;gap:7px}
+.col-stack{display:grid;grid-template-rows:1fr 1fr;gap:7px;min-height:0}
+.split{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:7px}
+
+/* ==================== BARRAS Y GRÁFICOS ==================== */
+.row-bar{margin-bottom:6px;padding:3px 5px;border-radius:6px;transition:.12s}
+.row-bar.click{cursor:pointer}
+.row-bar.click:hover{background:var(--surface-2)}
+.row-bar:last-child{margin-bottom:0}
+.rb-top{display:flex;justify-content:space-between;gap:6px;font-size:11px;margin-bottom:3px}
+.rb-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.rb-top b{font-weight:700;white-space:nowrap;color:var(--head-text)}
+.rb-track{height:6px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-soft);overflow:hidden}
+.rb-track i{display:block;height:100%;border-radius:99px;background:var(--c,var(--info));transition:width .3s}
+.rb-track.ok i{--c:var(--ok)}.rb-track.bad i{--c:var(--bad)}.rb-track.warn i{--c:var(--qtc-orange)}.rb-track.purple i{--c:var(--purple)}
+
+.vchart{display:flex;align-items:flex-end;gap:6px;height:100%;min-height:120px;padding-top:16px}
+.vbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:34px;gap:3px;cursor:pointer;padding:2px;border-radius:6px}
+.vbar:hover{background:var(--surface-2)}
+.vbar-cols{width:100%;max-width:38px;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:3px}
+.vcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.vcol span{font-size:9px;font-weight:800;line-height:1;margin-bottom:2px}
+.vcol.t span{color:var(--info)}.vcol.r span{color:var(--ok)}
+.vcol i{width:100%;border-radius:3px 3px 0 0;min-height:3px}
+.vcol.t i{background:var(--info)}.vcol.r i{background:var(--ok)}
+.vbar small{font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;text-align:center}
+
+/* ==================== TABLAS Y BADGES ==================== */
+.tbl-wrap{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{position:sticky;top:0;z-index:2;background:var(--surface-2);color:var(--head-text);font-weight:700;text-align:left;padding:6px 8px;font-size:10px;text-transform:uppercase;letter-spacing:.2px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--surface-2) 45%,var(--surface))}
+tbody tr:hover{background:color-mix(in srgb,var(--info) 9%,var(--surface))}
+tbody tr.clickable{cursor:pointer}
+tbody tr:last-child td{border-bottom:0}
+.num{text-align:right;white-space:nowrap}
+.badge,.chip{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:99px;font-size:10px;font-weight:700;background:color-mix(in srgb,var(--c,var(--info)) 15%,transparent);color:var(--c,var(--info));white-space:nowrap}
+.badge.ok,.chip.ok{--c:var(--ok)}.badge.warn,.chip.warn{--c:#b45309;background:rgba(250,204,21,.28)}.badge.bad,.chip.bad{--c:var(--bad)}.badge.info,.chip.info{--c:var(--info)}.badge.purple,.chip.purple{--c:var(--purple)}.badge.neut,.chip.neut{--c:var(--muted)}
+[data-theme=dark] .badge.warn,[data-theme=dark] .chip.warn{--c:var(--warn);background:rgba(250,204,21,.16)}
+.badges{display:flex;flex-wrap:wrap;gap:3px}
+.sev-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--c,var(--info))}
+.sev-dot.bad{--c:var(--bad);box-shadow:0 0 6px var(--bad)}.sev-dot.warn{--c:var(--warn)}.sev-dot.ok{--c:var(--ok)}.sev-dot.neut{--c:var(--muted)}
+.del-btn{width:22px;height:22px;border-radius:5px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;display:inline-grid;place-items:center;font-size:11px}
+.del-btn:hover{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+
+/* ==================== RANKING ==================== */
+.ms{position:relative}
+.ms summary{display:block;padding:3px 9px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);font-size:11px;font-weight:600;cursor:pointer;list-style:none;color:var(--text);height:27px;line-height:19px}
+.ms summary::-webkit-details-marker{display:none}
+.ms-list{position:absolute;z-index:20;top:100%;margin-top:4px;left:0;min-width:215px;max-height:240px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:5px;box-shadow:0 12px 28px rgba(15,37,74,.22)}
+.opt{display:flex;gap:6px;align-items:center;padding:5px 7px;border-radius:5px;font-size:11.5px;color:var(--text);cursor:pointer}
+.opt:hover{background:var(--surface-2)}
+.opt input{width:auto;accent-color:var(--accent)}
+.states-rk{flex:0 0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.st-rk{--c:var(--info);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;box-shadow:var(--card-shadow)}
+.st-rk.g{--c:var(--ok)}.st-rk.r{--c:var(--bad)}
+.st-rk p{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--muted);font-weight:600}
+.st-rk b{color:var(--head-text)}
+.st-rk i{display:block;height:4px;border-radius:4px;background:var(--c);margin-top:4px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:7px;flex:0 0 auto}
+.pod{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--surface-2);display:flex;flex-direction:column;gap:2px;min-width:0;box-shadow:var(--card-shadow)}
+.pod.p1{border-color:var(--qtc-gold);background:linear-gradient(180deg,color-mix(in srgb,var(--qtc-gold) 12%,var(--surface)) 0%,var(--surface) 100%);box-shadow:inset 0 0 0 1px var(--qtc-gold)}
+.pod b{font-size:11.5px;color:var(--head-text);overflow-wrap:anywhere}
+.pod small{color:var(--muted);font-size:10px}
+.pod .pn{font-size:20px;font-weight:800;line-height:1.1;color:var(--info)}
+.medal{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;font-size:10.5px;font-weight:800;background:var(--surface);border:1px solid var(--line)}
+.m1{background:var(--qtc-gold);color:#2a1d00;border-color:transparent}.m2{background:#cbd5e1;color:#1e293b;border-color:transparent}.m3{background:var(--qtc-orange);color:#ffffff;border-color:transparent}
+.eff{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.bar-rk{flex:1;max-width:75px;height:6px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line-soft);overflow:hidden}
+.bar-rk i{display:block;height:100%;background:var(--ok);border-radius:6px}
+
+/* ==================== SALA DE CONTROL (CONTRASTE PREMIUM) ==================== */
+.s-subnav{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+.s-subnav::-webkit-scrollbar{display:none}
+.s-subnav button{padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.s-subnav button.on{background:linear-gradient(90deg,#1d4ed8 0%,#2563eb 100%);border-color:#1d4ed8;color:#ffffff;box-shadow:0 2px 6px rgba(37,99,235,.25)}
+
+.s-leg{display:flex;gap:12px;font-size:11px;font-weight:600;color:var(--head-text);align-items:center;flex-wrap:wrap;flex:0 0 auto;padding:5px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--card-shadow)}
+.s-leg span{display:inline-flex;align-items:center;gap:5px}
+.s-sem{width:17px;height:17px;border-radius:50%;display:inline-grid;place-items:center;font-size:10px;font-weight:900;color:#fff;flex:none}
+.s-sem.ok{background:#16a34a}.s-sem.warn{background:#eab308;color:#1c1917}.s-sem.bad{background:#e11d48}.s-sem.neut{background:#64748b}
+
+.s-tops{height:clamp(185px,29%,280px);display:grid;grid-template-columns:1fr 1fr;gap:7px;flex:0 0 auto}
+.s-tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:start}
+.s-it{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--info);background:var(--surface);font-size:11.5px;min-width:0;box-shadow:var(--card-shadow)}
+.s-it.ok{border-left-color:#16a34a}.s-it.warn{border-left-color:#eab308}.s-it.bad{border-left-color:#e11d48}.s-it.neut{border-left-color:#64748b}
+.s-it .t{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.s-it .t b{color:var(--head-text)}
+.s-it .mut{color:var(--muted);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.s-pl2{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:800;white-space:nowrap}
+.s-pl2.ok{background:#16a34a;color:#fff}.s-pl2.warn{background:#facc15;color:#1c1917}.s-pl2.bad{background:#e11d48;color:#fff}.s-pl2.neut{background:#475569;color:#f1f5f9}
+.s-cnts{display:flex;align-items:center;gap:4px}
+.s-cn{min-width:24px;text-align:center;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800}
+.s-cn.ok{background:#16a34a;color:#fff}.s-cn.warn{background:#facc15;color:#1c1917}.s-cn.bad{background:#e11d48;color:#fff}
+
+.s-tec{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:8px;align-content:start}
+.s-tc{padding:9px 11px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--info);border-radius:9px;cursor:pointer;display:flex;flex-direction:column;gap:7px;min-height:108px;box-shadow:var(--card-shadow);transition:.15s}
+.s-tc:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,37,74,.12)}
+.s-tc.libre{border:1px dashed var(--info);border-top:3px solid var(--info)}
+.s-tc.paused{opacity:.58;border-style:dashed}
+.s-hd{display:flex;align-items:center;gap:8px;padding-bottom:7px;border-bottom:1px solid var(--line-soft)}
+.s-av{width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;background:linear-gradient(135deg,#2563eb 0%,#4f46e5 100%);box-shadow:0 2px 5px rgba(37,99,235,.3)}
+.s-nm{font-size:12px;font-weight:800;color:var(--head-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-cnt{font-size:20px;font-weight:800;color:var(--info);line-height:1}
+.s-st{display:flex;flex-wrap:wrap;gap:5px}
+.s-st span{font-weight:800;font-size:10.5px;padding:3px 9px;border-radius:99px}
+.s-st span.ok{background:#16a34a;color:#fff}.s-st span.warn{background:#facc15;color:#1c1917}.s-st span.bad{background:#e11d48;color:#fff}.s-st span.neut{background:#475569;color:#f1f5f9}
+.s-free{align-self:flex-start;font-weight:800;font-size:10px;letter-spacing:.4px;padding:3px 10px;border-radius:99px;background:var(--info);color:#fff}
+.s-acts{display:flex;gap:5px;margin-top:auto;padding-top:4px;border-top:1px dashed var(--line-soft);justify-content:flex-end}
+.s-tbtn{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:6px;padding:3px 9px;font-size:10.5px;font-weight:700;cursor:pointer}
+.s-tbtn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface)}
+.s-tbtn.cont{border-color:var(--ok);color:var(--ok)}
+.s-tbtn.cls:hover{border-color:var(--bad);color:var(--bad)}
+.s-od{border:1px solid var(--line);border-left:5px solid var(--info);border-radius:10px;padding:12px 14px;margin-bottom:9px;display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;font-size:13.5px;line-height:1.45;background:var(--surface-2)}
+.s-od.ok{border-left-color:#16a34a}.s-od.warn{border-left-color:#facc15}.s-od.bad{border-left-color:#e11d48}.s-od.neut{border-left-color:#64748b}
+.s-od .w{grid-column:1/-1}
+
+/* ==================== COMPARATIVA, AUDITORÍA Y MODAL ==================== */
+.comp-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:7px}
+.comp-banner{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--head-bg);border:1px solid var(--line);border-left:4px solid var(--info);border-radius:var(--r);padding:7px 12px}
+.comp-grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:7px}
+.delta-up{color:var(--ok);font-weight:700}.delta-dn{color:var(--bad);font-weight:700}.delta-eq{color:var(--muted);font-weight:600}
+.aud-charts{flex:0 0 auto;display:grid;grid-template-columns:260px 1fr 1fr;gap:7px;height:118px}
+.donut-wrap{display:flex;align-items:center;gap:10px;height:100%}
+.donut-leg{display:flex;flex-direction:column;gap:3px;font-size:11px;flex:1}
+.donut-leg div{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.donut-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+
+.modal-bg{position:fixed;inset:0;z-index:250;background:rgba(9,18,36,.64);backdrop-filter:blur(2px);display:grid;place-items:center;padding:10px}
+.modal{width:100%;max-width:980px;max-height:90dvh;background:var(--surface);border:1px solid var(--info);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(9,18,36,.4)}
+.modal.sm{max-width:430px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 15px;background:var(--head-bg);border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:14px;font-weight:800;color:var(--head-text)}
+.modal-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:7px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.modal-body{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 12px;background:var(--surface)}
+
+/* ==================== CALIBRADOR TV ==================== */
+.cal-info{background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--info);border-radius:8px;padding:8px 10px;font-size:11.5px;margin-bottom:10px}
+.cal-lbl{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin:8px 0 4px}
+.cal-field{width:100%!important;height:34px!important;font-size:12.5px!important}
+.cal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.cal-acts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line-soft)}
+
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+
+/* ==================== MODO TV TALLER (QTC) ==================== */
+body.tv-mode{font-size:14px}
+body.tv-mode header .tabs,body.tv-mode header .right,body.tv-mode .bar,body.tv-mode .mob-bar-toggle,body.tv-mode .s-acts{display:none!important}
+body.tv-mode header{padding:8px 14px}
+body.tv-mode .brand-txt b{font-size:16px}
+body.tv-mode .live{font-size:12.5px;padding:4px 12px}
+body.tv-mode .s-nm{font-size:14px}
+body.tv-mode .s-cnt{font-size:24px}
+body.tv-mode .s-st span{font-size:12px;padding:4px 10px}
+body.tv-mode .s-it{font-size:13px;padding:9px 11px}
+body.tv-mode .kpi strong{font-size:22px}
+body.tv-mode .pod .pn{font-size:24px}
+body.tv-mode table{font-size:13px}
+.tv-float-bar{position:fixed;right:14px;bottom:14px;z-index:180;display:flex;align-items:center;gap:6px}
+.tv-exit-btn{padding:8px 13px;border-radius:99px;border:1px solid #93c5fd;background:rgba(15,37,74,.92);color:#ffffff;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.tv-exit-btn:hover{background:#1d4ed8}
+
+/* Video invisible de 2x2 px para impedir apagado/ahorro en Smart TVs Android */
+#qtcWakeVideo{position:fixed;bottom:0;left:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:1}
+
+/* ==================== DISEÑO MÓVIL ADAPTATIVO ==================== */
+@media (max-width:1200px){
+  .kpis,.kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid-res,.comp-grid,.split{grid-template-columns:1fr 1fr}
+  .aud-charts{grid-template-columns:1fr 1fr;height:auto}
+}
+@media (max-width:760px){
+  html:not(.qtc-scaled),body:not(.qtc-scaled){overflow:auto;height:auto;font-size:13px}
+  html:not(.qtc-scaled) #qtc-stage{height:auto;min-height:100vh}
+  html:not(.qtc-scaled) .app{height:auto;min-height:100vh;padding:7px;gap:7px;padding-bottom:26px}
+  header{padding:9px 10px 7px;gap:7px}
+  .brand-wrap{border-right:0;padding-right:0}
+  .brand-logo-svg{height:26px}
+  .tabs{order:3;width:100%;margin-left:0;padding-top:6px;border-top:1px solid var(--line-soft)}
+  .tabs button{padding:7px 12px;font-size:12.5px}
+  .live{font-size:10px;padding:2px 7px}
+  .right{gap:5px}
+  .btn{padding:6px 10px;font-size:12px}
+  .mob-bar-toggle{display:flex}
+  .bar.collapsible{display:none;flex-direction:column;align-items:stretch;gap:7px;padding:10px}
+  .bar.collapsible.open{display:flex}
+  .bar.collapsible .f{justify-content:space-between;width:100%;font-size:12px}
+  .bar.collapsible select,.bar.collapsible input{height:34px;font-size:13px;width:62%}
+  .bar.collapsible input[type=search]{width:100%}
+  .bar.collapsible .sep{display:none}
+  .kpis,.kpis.six,.kpis.five,.kpis.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .kpi{padding:8px 10px}
+  .kpi strong{font-size:17px}
+  .grid-res,.col-stack,.comp-grid,.aud-charts,.split,.s-tops,.s-tg,.s-od,.podium{grid-template-columns:1fr}
+  .s-tops{height:auto}
+  .box{max-height:none;min-height:180px}
+  .box-body,.tbl-wrap{max-height:380px}
+  table{min-width:520px;font-size:12px}
+  .clock,.hm,#expandAll{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- VIDEO SILENCIOSO ANTI-APAGADO (MANTIENE ENCENDIDA LA TV INNOS ANDROID) -->
+<video id="qtcWakeVideo" muted playsinline autoplay loop></video>
+
+<!-- LOGIN CORPORATIVO GRUPO QTC PERÚ -->
+<div class="login-wrap" id="loginWrap">
+  <form class="login-card" id="loginForm">
+    <div class="login-brand">
+      <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" aria-label="Grupo QTC Perú">
+        <defs>
+          <linearGradient id="qtcP" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9b42ad"/><stop offset="100%" stop-color="#6b2380"/></linearGradient>
+          <linearGradient id="qtcO" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff8524"/><stop offset="100%" stop-color="#e54b10"/></linearGradient>
+          <linearGradient id="qtcY" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffd22b"/><stop offset="100%" stop-color="#f59a12"/></linearGradient>
+        </defs>
+        <rect x="22" y="6" width="84" height="22" rx="6" fill="none" stroke="var(--logo-sub)" stroke-width="1.8"/>
+        <text x="64" y="21.5" text-anchor="middle" fill="var(--logo-sub)" font-family="IBM Plex Sans,sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.2">GRUPO</text>
+        <path d="M68 34c-20.5 0-36 14.8-36 34.5S47.5 103 68 103c3.5 0 6.8-.4 10-1.3l13 12.8 11-11-10.2-10c7.6-6.2 12.2-15.2 12.2-25C104 48.8 88.5 34 68 34zm0 16.5c10.5 0 18.5 7.6 18.5 18S78.5 86.5 68 86.5 49.5 78.9 49.5 68.5 57.5 50.5 68 50.5z" fill="url(#qtcP)"/>
+        <path d="M107 35h58v16.5h-20.5v49.5l-17 9V51.5H107z" fill="url(#qtcO)"/>
+        <path d="M214 34c14.2 0 25.5 5.8 32 15.2l-13.8 10.2c-4-5.4-10.3-8.6-18-8.6-11.4 0-19.5 7.8-19.5 17.8s8.1 17.8 19.5 17.8c7.8 0 14.3-3.4 18.4-9l13.8 10c-6.6 9.8-18 15.8-32.4 15.8-21.5 0-37-14.6-37-34.6S192.5 34 214 34z" fill="url(#qtcY)"/>
+        <text x="214" y="117" text-anchor="middle" fill="var(--logo-sub)" font-family="IBM Plex Sans,sans-serif" font-size="22" font-weight="700">Perú</text>
+      </svg>
+      <div class="sub">GESTIOO ANALYTICS · SERVICIO TÉCNICO</div>
+      <p>Acceso corporativo conectado a Auditoria_Gestioo</p>
+    </div>
+    <label class="l-field">Usuario<input type="text" id="lUser" autocomplete="username" placeholder="Tu usuario" required></label>
+    <label class="l-field">Contraseña<input type="password" id="lPass" autocomplete="current-password" placeholder="••••••••" required></label>
+    <div class="l-err" id="lErr"></div>
+    <button type="submit" class="l-btn" id="lBtn">Ingresar al Panel</button>
+  </form>
+</div>
+
+<!-- ESCENARIO ESCALABLE DE LA APLICACIÓN PRINCIPAL -->
+<div id="qtc-stage">
+<div class="app hide" id="appRoot">
+  <header>
+    <div class="brand-wrap">
+      <svg class="brand-logo-svg" viewBox="0 0 265 112" xmlns="http://www.w3.org/2000/svg" aria-label="Grupo QTC Perú">
+        <rect x="20" y="3" width="80" height="20" rx="5" fill="none" stroke="var(--logo-sub)" stroke-width="2"/>
+        <text x="60" y="17.5" text-anchor="middle" fill="var(--logo-sub)" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="800" letter-spacing="1">GRUPO</text>
+        <path d="M64 30c-19.5 0-34 14-34 32.5S44.5 95 64 95c3.3 0 6.5-.4 9.5-1.2l12.5 12 10.5-10.5-9.6-9.4c7.2-5.8 11.6-14.3 11.6-23.4C98.5 44 83.5 30 64 30zm0 15.5c10 0 17.5 7.2 17.5 17s-7.5 17-17.5 17-17.5-7.2-17.5-17 7.5-17 17.5-17z" fill="#843195"/>
+        <path d="M101 31h55v15.5h-19.5v46.5l-16 8.5V46.5H101z" fill="#f46317"/>
+        <path d="M204 30c13.5 0 24.2 5.5 30.5 14.5l-13 9.6c-3.8-5-9.8-8.2-17.2-8.2-10.8 0-18.5 7.4-18.5 16.8s7.7 16.8 18.5 16.8c7.4 0 13.6-3.2 17.5-8.5l13 9.5c-6.2 9.2-17 15-30.8 15-20.5 0-35-13.8-35-32.7S183.5 30 204 30z" fill="#fcb813"/>
+        <text x="204" y="110" text-anchor="middle" fill="var(--logo-sub)" font-family="IBM Plex Sans,sans-serif" font-size="21" font-weight="800">Perú</text>
+      </svg>
+      <div class="brand-txt">
+        <b>Gestioo Analytics</b>
+        <small>Servicio Técnico QTC</small>
+      </div>
+    </div>
+
+    <span class="live" id="syncBadge">En vivo</span>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button type="button" class="on" data-tab="resumen">Resumen</button>
+      <button type="button" data-tab="ranking">Ranking</button>
+      <button type="button" data-tab="sala">Sala de control</button>
+      <button type="button" data-tab="repuestos">Repuestos</button>
+      <button type="button" data-tab="auditoria">Auditoría <span id="tabAudBadge" class="badge bad">0</span></button>
+    </nav>
+
+    <div class="right">
+      <span class="clock" id="clock"></span>
+      <span class="pill" id="totalBadge">0 órd.</span>
+      <span class="pill hide" id="capBadge"></span>
+      <button class="btn primary" id="btnRefresh" type="button" title="Actualizar panel">↻</button>
+      <button class="btn wake-wait" id="btnWakeLock" type="button" title="Mantener pantalla encendida (anti-apagado TV)">💤 Pantalla ON</button>
+      <button class="btn" id="btnTvCal" type="button" title="Ajustar resolución de píxeles para TV / PC">📐 Píxeles</button>
+      <button class="btn" id="btnTvMode" type="button" title="Modo TV Taller (rotación automática)">📺 Modo TV</button>
+      <button class="btn" id="expandAll" type="button">⛶ Pantalla</button>
+      <button class="btn" id="theme" type="button" title="Cambiar modo claro/oscuro">◐</button>
+      <button class="btn danger" id="btnLogout" type="button">Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. RESUMEN -->
+    <section class="panel" data-panel="resumen">
+      <button type="button" class="mob-bar-toggle" data-toggle-bar="barRes"><span>⚙️ Filtros de Resumen</span><span class="muted">Tocar para abrir ▾</span></button>
+      <div class="bar collapsible" id="barRes">
+        <label class="f">Periodo
+          <select id="rFecha">
+            <option value="all">Todo</option><option value="hoy">Hoy</option><option value="3d">3 días</option>
+            <option value="7d">7 días</option><option value="15d">15 días</option><option value="30d">30 días</option>
+            <option value="rango">Desde – Hasta</option><option value="mes">Mes</option><option value="anio">Año</option>
+          </select>
+        </label>
+        <label class="f hide" id="wDesde">Desde <input type="date" id="rDesde"></label>
+        <label class="f hide" id="wHasta">Hasta <input type="date" id="rHasta"></label>
+        <label class="f hide" id="wMes">Mes <input type="month" id="rMes"></label>
+        <label class="f hide" id="wAnio">Año <select id="rAnio"></select></label>
+        <label class="f">Sucursal <select id="rSuc"></select></label>
+        <label class="f">Técnico <select id="rTec"></select></label>
+        <label class="f">Tipo <select id="rTipo"></select></label>
+        <label class="f">Marca <select id="rMarca"></select></label>
+        <label class="f">Modelo <select id="rModelo"></select></label>
+        <span class="sep"></span>
+        <button class="btn" id="btnCompare" type="button">⇄ Comparar</button>
+        <button class="btn" id="rClear" type="button">Limpiar</button>
+        <span class="muted" id="rInfo" style="margin-left:auto"></span>
+      </div>
+
+      <div id="resNormal" style="flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:7px">
+        <div class="kpis" id="rKpis"></div>
+        <div class="grid-res">
+          <div class="col-stack">
+            <section class="box">
+              <div class="box-head"><h2>Distribución por Estado</h2><span class="muted" id="rEstCount"></span></div>
+              <div class="box-body" id="rEst"></div>
+            </section>
+            <section class="box">
+              <div class="box-head qtc-p"><h2>Sucursales y Carga por Técnico</h2><span class="muted" id="rMixCount"></span></div>
+              <div class="box-body">
+                <div style="font-size:10px;font-weight:800;color:var(--info);margin-bottom:4px;text-transform:uppercase">Por Sucursal</div>
+                <div id="rSucBars" style="margin-bottom:8px"></div>
+                <div style="font-size:10px;font-weight:800;color:var(--ok);margin-bottom:4px;text-transform:uppercase">Top Técnicos</div>
+                <div id="rTecBars"></div>
+              </div>
+            </section>
+          </div>
+          <div class="col-stack">
+            <section class="box">
+              <div class="box-head qtc-o"><h2>Modelos atendidos</h2><span class="muted" id="rTopCount"></span></div>
+              <div class="tbl-wrap"><table><thead><tr><th>Marca / Modelo</th><th class="num">Órd.</th><th class="num">Rep.</th><th class="num">Efect.</th><th class="num">T. Prom</th></tr></thead><tbody id="rTopBody"></tbody></table></div>
+            </section>
+            <section class="box">
+              <div class="box-head qtc-p"><h2>Repuestos usados (Precio C/IGV)</h2><span class="badge purple" id="rRepRevTotal">S/ 0.00</span></div>
+              <div class="box-body" id="rRepBars"></div>
+            </section>
+          </div>
+          <div class="col-stack">
+            <section class="box">
+              <div class="box-head qtc-g"><h2>Evolución mensual</h2><span class="muted"><span style="color:var(--info)">■</span> Total · <span style="color:var(--ok)">■</span> Rep.</span></div>
+              <div class="box-body" style="display:flex;flex-direction:column"><div class="vchart" id="rChart"></div></div>
+            </section>
+            <section class="box">
+              <div class="box-head qtc-o"><h2>Tiempos promedio por etapa</h2><span class="muted">Horas / Días</span></div>
+              <div class="box-body" id="rTiempos"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div id="resCompare" class="comp-wrap hide">
+        <div class="bar">
+          <label class="f">Tipo <select id="cModo"><option value="mes">Mes vs Mes</option><option value="anio">Año vs Año</option></select></label>
+          <label class="f">Periodo A <select id="cPerA"></select></label>
+          <span style="font-weight:800;color:var(--qtc-orange)">VS</span>
+          <label class="f">Periodo B <select id="cPerB"></select></label>
+        </div>
+        <div class="comp-banner" id="cVerdict"></div>
+        <div class="comp-grid">
+          <section class="box"><div class="box-head"><h2>Indicadores Clave</h2><span class="muted">A vs B</span></div><div class="tbl-wrap"><table><thead><tr><th>Indicador</th><th class="num" id="thA">A</th><th class="num" id="thB">B</th><th class="num">Var.</th></tr></thead><tbody id="cMetrics"></tbody></table></div></section>
+          <section class="box"><div class="box-head qtc-p"><h2 id="cHeadA">Periodo A</h2></div><div class="box-body" id="cDetA"></div></section>
+          <section class="box"><div class="box-head qtc-o"><h2 id="cHeadB">Periodo B</h2></div><div class="box-body" id="cDetB"></div></section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RANKING -->
+    <section class="panel" data-panel="ranking" hidden>
+      <button type="button" class="mob-bar-toggle" data-toggle-bar="barRk"><span>⚙️ Filtros de Ranking</span><span class="muted">Tocar para abrir ▾</span></button>
+      <div class="bar collapsible" id="barRk">
+        <label class="f">Fecha<select id="rkFecha"><option value="all">Todas</option><option value="hoy">Hoy</option><option value="ayer">Ayer</option><option value="dia">Día</option><option value="rango">Rango</option><option value="mes">Mes</option></select></label>
+        <label class="f hide" id="rkWDia">Día <input type="date" id="rkDDia"></label>
+        <label class="f hide" id="rkWDesde">Desde <input type="date" id="rkDDesde"></label>
+        <label class="f hide" id="rkWHasta">Hasta <input type="date" id="rkDHasta"></label>
+        <label class="f hide" id="rkWMes">Mes <input type="month" id="rkDMes"></label>
+        <label class="f">Sucursal <select id="rkSuc"></select></label>
+        <div class="f"><span>Técnicos</span><details class="ms" id="rkTec"><summary id="rkTecSum">Todos</summary><div class="ms-list" id="rkTecList"></div></details></div>
+        <label class="f">Tipo <select id="rkTipo"></select></label>
+        <label class="f">Marca <select id="rkMarca"></select></label>
+        <label class="f">Modelo <select id="rkModelo"></select></label>
+        <label class="f">Estado <select id="rkEstado"></select></label>
+        <button class="btn" id="rkClear" type="button">Limpiar</button>
+      </div>
+      <div class="kpis four" id="rkKpis"></div>
+      <div class="states-rk" id="rkStates"></div>
+      <div class="split">
+        <section class="box">
+          <div class="box-head qtc-o"><h2>Ranking por técnico</h2><span class="muted" id="rkCount"></span></div>
+          <div class="box-body" style="display:flex;flex-direction:column;gap:4px">
+            <div class="podium" id="rkPodium"></div>
+            <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Técnico</th><th class="num">Órd.</th><th class="num">Reparó</th><th class="num">No rep.</th><th class="num hm">T. prom.</th><th class="hm">SLA</th><th>Efectividad</th></tr></thead><tbody id="rkBody"></tbody></table></div>
+          </div>
+        </section>
+        <section class="box">
+          <div class="box-head"><h2>Órdenes del filtro</h2><span class="muted" id="rkOrdCount"></span></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Orden</th><th>Técnico</th><th>Equipo</th><th class="hm">Entrada</th><th>Estado</th><th class="num hm">Tiempo</th></tr></thead><tbody id="rkOrds"></tbody></table></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 3. SALA DE CONTROL -->
+    <section class="panel" data-panel="sala" hidden>
+      <div class="bar" id="barSala">
+        <div class="s-subnav" id="salaSubNav">
+          <button type="button" class="on" data-sp="live">Sala en vivo</button>
+          <button type="button" data-sp="estados">Plazos (Estados)</button>
+          <button type="button" data-sp="politicas">Garantías</button>
+        </div>
+        <span class="sep"></span>
+        <div class="f"><span>Sucursales</span><details class="ms" id="sSucDet"><summary id="sSucSum">Todas</summary><div class="ms-list" id="sSucList"></div></details></div>
+        <input type="search" id="sTecQ" placeholder="Buscar técnico...">
+        <button class="btn hide" id="sRestoreTec" type="button">Mostrar cerrados</button>
+        <span class="muted" id="sInfo" style="margin-left:auto;font-weight:700"></span>
+      </div>
+
+      <div id="sp-live" style="flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:7px">
+        <div class="s-leg">
+          <span><b class="s-sem ok">✓</b>En plazo (&lt;50%)</span>
+          <span><b class="s-sem warn">!</b>Por vencer (50–99%)</span>
+          <span><b class="s-sem bad">✕</b>Vencido (≥100%)</span>
+          <span><b class="s-sem neut">•</b>Sin plazo</span>
+        </div>
+        <div class="s-tops">
+          <section class="box">
+            <div class="box-head qtc-o"><h2>Chequeo sin asignar (ENTRADA)</h2><div class="s-cnts" id="sChqCnt"></div></div>
+            <div class="box-body zone"><div class="s-tg" id="sChqList"></div></div>
+          </section>
+          <section class="box">
+            <div class="box-head qtc-g"><h2>Salida por entregar (SALIDA)</h2><span class="pill" id="sSalCnt">0</span></div>
+            <div class="box-body zone"><div class="s-tg" id="sSalList"></div></div>
+          </section>
+        </div>
+        <section class="box" style="flex:1 1 auto">
+          <div class="box-head"><h2>Técnicos activos (Reparación / Cotización)</h2><span class="muted" id="sTecSum" style="font-weight:700"></span></div>
+          <div class="box-body zone"><div class="s-tec" id="sTecGrid"></div></div>
+        </section>
+      </div>
+
+      <div id="sp-estados" class="box hide" style="flex:1 1 auto">
+        <div class="box-head"><h2>Reglas de plazos vigentes (Hoja Estados)</h2><span class="muted" id="sEstCount">0 reglas</span></div>
+        <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Área (Filtro 1)</th><th>Estado (Filtro 2)</th><th class="num">Plazo máximo</th><th>¿Desde qué fecha se cuenta?</th></tr></thead><tbody id="sEstBody"></tbody></table></div>
+      </div>
+
+      <div id="sp-politicas" class="box hide" style="flex:1 1 auto">
+        <div class="box-head qtc-p"><h2>Políticas de Garantía vigentes</h2><span class="muted" id="sPolCount">0 políticas</span></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Marca</th><th>Modelo</th><th class="num">Días DOA</th><th class="num">Días Equipo</th><th class="num">Días Acc.</th></tr></thead><tbody id="sPolBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- 4. REPUESTOS -->
+    <section class="panel" data-panel="repuestos" hidden>
+      <button type="button" class="mob-bar-toggle" data-toggle-bar="barRep"><span>⚙️ Filtros de Repuestos</span><span class="muted">Tocar para abrir ▾</span></button>
+      <div class="bar collapsible" id="barRep">
+        <label class="f">Periodo<select id="rpPeriodo"><option value="all">Todo</option><option value="hoy">Hoy</option><option value="7d">Semana (7d)</option><option value="30d">Mes (30d)</option><option value="anio">Año actual</option></select></label>
+        <label class="f">Tipo cobro<select id="rpTipoCobro"><option value="all">Todos</option><option value="garantia">En Garantía (S/ 0)</option><option value="cobrado">Repuestos Fuera Gar.</option><option value="mo">Servicios / Adic.</option></select></label>
+        <label class="f">Marca <select id="rpMarca"></select></label>
+        <label class="f">Modelo <select id="rpModelo"></select></label>
+        <label class="f">Técnico <select id="rpTec"></select></label>
+        <input type="search" id="rpQ" placeholder="Buscar repuesto o SAP...">
+        <button class="btn" id="rpClear" type="button">Limpiar</button>
+        <span class="muted" id="rpCount" style="margin-left:auto"></span>
+      </div>
+      <div class="kpis five" id="rpKpis"></div>
+      <div class="split">
+        <section class="box">
+          <div class="box-head qtc-p"><h2>Detalle de Repuestos, Servicios y Total Orden</h2><span class="muted">Precio C/IGV + Presupuesto</span></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Fecha</th><th>Orden</th><th>Marca / Modelo</th><th>SAP</th><th>Descripción</th><th>Condición</th><th class="num">Precio Rep.</th><th class="num">Total Orden</th></tr></thead><tbody id="rpBody"></tbody></table></div>
+        </section>
+        <section class="box">
+          <div class="box-head qtc-o"><h2>Top Repuestos y Servicios</h2><span class="muted">Usos y valor catálogo</span></div>
+          <div class="box-body" id="rpTopChart"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 5. AUDITORÍA -->
+    <section class="panel" data-panel="auditoria" hidden>
+      <button type="button" class="mob-bar-toggle" data-toggle-bar="barAud"><span>⚙️ Filtros de Auditoría</span><span class="muted">Tocar para abrir ▾</span></button>
+      <div class="bar collapsible" id="barAud">
+        <label class="f">Alarma
+          <select id="aFiltro">
+            <option value="all">Todas las alertas activas</option>
+            <option value="crit">Vencidos (≥100% Estados)</option>
+            <option value="warn">Por vencer (50–99% Estados)</option>
+            <option value="reinc">Reincidencia (Serie 2+)</option>
+            <option value="cli">Mismo cliente / DNI (2+)</option>
+            <option value="dnidiff">⚠ Mismo DNI nombre distinto</option>
+            <option value="anom">⚠ Datos incompletos / anómalos</option>
+            <option value="wait">En espera / Cotización</option>
+          </select>
+        </label>
+        <label class="f">Sucursal <select id="aSuc"></select></label>
+        <label class="f">Técnico <select id="aTec"></select></label>
+        <input type="search" id="aSearch" placeholder="Buscar orden, serie, DNI...">
+        <span class="sep"></span>
+        <button class="btn danger" id="aClearVis" type="button">✕ Descartar visibles</button>
+        <button class="btn hide" id="aRestore" type="button">Restaurar descartadas</button>
+        <span class="muted" id="aCount" style="margin-left:auto"></span>
+      </div>
+      <div class="kpis six" id="aKpis"></div>
+      <div class="aud-charts">
+        <section class="box"><div class="box-head"><h2>Semáforo de Riesgo</h2><span class="muted">Plazos Estados</span></div><div class="box-body" style="overflow:hidden"><div class="donut-wrap" id="aDonut"></div></div></section>
+        <section class="box"><div class="box-head qtc-o"><h2>Equipos activos por Técnico</h2><span class="muted">Sin entregar</span></div><div class="box-body" id="aTecChart"></div></section>
+        <section class="box"><div class="box-head qtc-p"><h2>Motivos de Alerta</h2><span class="muted">Vencidos, Series y Datos</span></div><div class="box-body" id="aMotChart"></div></section>
+      </div>
+      <section class="box" style="flex:1 1 auto">
+        <div class="box-head"><h2>Centro de Alarmas Activas (excluye entregados)</h2><span class="muted">Plazos Estados + Series + DNI + Datos</span></div>
+        <div class="tbl-wrap"><table><thead><tr><th style="width:26px">Niv.</th><th>Orden</th><th>Fecha / Días</th><th>Técnico</th><th>Equipo / Serie</th><th class="hm">Cliente / DNI</th><th>Alertas detectadas</th><th>Área / Estado</th><th class="num" style="width:30px">✕</th></tr></thead><tbody id="aBody"></tbody></table></div>
+      </section>
+    </section>
+  </main>
+</div>
+</div>
+
+<!-- MODAL DETALLE -->
+<div class="modal-bg hide" id="detailModal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="mTitle">Detalle</h3><button type="button" class="btn" id="mClose">✕ Cerrar</button></div>
+    <div class="modal-bar" id="mBar">
+      <label class="f">Marca <select id="mMarca"></select></label>
+      <label class="f">Modelo <select id="mModelo"></select></label>
+      <input type="search" id="mSearch" placeholder="Filtrar orden, técnico, repuesto...">
+      <span class="muted" id="mCount" style="margin-left:auto"></span>
+    </div>
+    <div class="modal-body" id="mBodyWrap"><table><thead id="mHead"></thead><tbody id="mBody"></tbody></table></div>
+  </div>
+</div>
+
+<!-- MODAL CALIBRADOR DE PÍXELES TV / PC -->
+<div class="modal-bg hide" id="tvCalModal">
+  <div class="modal sm">
+    <div class="modal-head">
+      <h3>📐 Resolución de visualización (TV / PC)</h3>
+      <button type="button" class="btn" id="qtcCalClose">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="cal-info" id="qtcCalDetect">Detectando pantalla...</div>
+      <label class="cal-lbl">Selecciona la resolución ideal para esta pantalla:</label>
+      <select class="cal-field" id="qtcCalSel"></select>
+      <div class="cal-grid hide" id="qtcCalCustom">
+        <div>
+          <label class="cal-lbl">Ancho (px)</label>
+          <input type="number" class="cal-field" id="qtcCalW" min="800" max="3840" value="1920">
+        </div>
+        <div>
+          <label class="cal-lbl">Alto (px)</label>
+          <input type="number" class="cal-field" id="qtcCalH" min="450" max="2160" value="1080">
+        </div>
+      </div>
+      <label class="cal-lbl">Margen de bordes (Overscan TV en px, 0 = pantalla completa):</label>
+      <input type="number" class="cal-field" id="qtcCalPad" min="0" max="60" value="0">
+      <div class="cal-acts">
+        <button type="button" class="btn" id="qtcCalReset">Restablecer Auto</button>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn" id="qtcCalCancel">Cancelar</button>
+          <button type="button" class="btn primary" id="qtcCalOk">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BARRA FLOTANTE MODO TV -->
+<div class="tv-float-bar hide" id="tvFloatBar">
+  <button type="button" id="tvCalFloatBtn" class="tv-exit-btn">📐 Píxeles</button>
+  <button type="button" id="tvExitBtn" class="tv-exit-btn">📺 Modo TV · Salir (ESC)</button>
+</div>
+
+<script>
+const API_WEB_URL = 'https://script.google.com/macros/s/AKfycbw8kvgssgds2E4nf8NqOMpupqKKXe_qVaJtaibqAHQLOyyBL2OSy7IbS7pQVG3ZPUJXTA/exec';
+
+const REPARADO=['Reparado','Cambio de equipo','Cambio de equipo autorizado','Cambio de accesorio','Cambio de cámara','Cambio de Control Remoto','Software update','Reparación mecánica','Reparación QTC Care','Reemplazo QTC Care','Reemplazo Flyaway','Mantenimiento QTC Care','Mantenimiento Drone de Consumo','Mantenimiento Drone Enterprise','DOA/DAP Aprobado','Entrega de equipo en préstamo','Gestión de venta de repuestos'];
+const NO_REPARADO=['No presentó falla','Irreparable','Devolución','Devolución aprobada','Devolución rechazada','DOA/DAP Rechazado'];
+const EN_ESPERA=['Esperando repuesto','Esperando respuesta','Esperando aprobación del cliente','Por contactar al cliente','Chequeo','Esperando Prueba de vuelo','Por datos para Análisis de vuelo','Por respuesta Análisis de vuelo','Cliente acepta cotización','Cliente no acepta cotización','Reparación'];
+const DEV_SET=new Set(['DEVOLUCION','DEVOLUCION APROBADA','DEVOLUCION RECHAZADA']);
+const MAX_ORD=400, DAY=864e5, AUTO_REFRESH_MS=10*60*1000;
+
+const $=id=>document.getElementById(id);
+const norm=s=>String(s??'').trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
+const K=s=>String(s??'').trim().toUpperCase();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const REP=new Set(REPARADO.map(norm)), NOREP=new Set(NO_REPARADO.map(norm)), WAIT=new Set(EN_ESPERA.map(norm));
+
+let sesionWeb=null;
+let rows=[], estK=[], L={}, estadosReglas=[], politicas=[], capacidadInfo=null;
+let dismissed=new Set(), compareMode=false;
+let serieCount={}, dniCount={}, dniNames={};
+let salaSucSel=new Set(), salaTecUI={};
+let autoRefreshTimer=null, cargandoDatos=false;
+
+const lab=(v,fb)=>{const t=String(v??'').trim()||fb,k=t.toUpperCase();if(!L[k])L[k]=t;return k};
+const toDate=v=>v?new Date(v):null;
+const diff=(a,b)=>a&&b&&b>=a?b-a:null;
+const day0=d=>{const x=new Date(d);return new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime()};
+const pad=n=>String(n).padStart(2,'0');
+const fmtDur=ms=>{if(ms==null)return'—';const m=ms/6e4;if(m<60)return Math.round(m)+'m';if(m<1440)return Math.floor(m/60)+'h '+Math.floor(m%60)+'m';return Math.floor(m/1440)+'d '+Math.floor(m%1440/60)+'h'};
+const fdShort=d=>d?d.toLocaleDateString('es-PE',{day:'2-digit',month:'short',year:'2-digit'}):'—';
+const dfmt=d=>d?`${pad(d.getDate())}/${pad(d.getMonth()+1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`:'—';
+const ini=n=>String(n||'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'??';
+const ym=d=>d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`:null;
+const ymLabel=s=>{if(!s)return'—';if(s.length===4)return'Año '+s;const [y,m]=s.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('es-PE',{month:'short',year:'2-digit'}).replace('.','')};
+const money=v=>'S/ '+Number(v||0).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const kpi=(l,v,s,c='',extra='')=>`<article class="kpi ${c}" ${extra}><span class="kl">${l}</span><strong>${v}</strong><span class="ks">${s}</span></article>`;
+
+/* ==================== 1. ANTI-APAGADO DOBLE (WAKE LOCK + VIDEO LOOP ANDROID TV) ==================== */
+let wakeLockObj = null;
+let wakeVideoRunning = false;
+let wakeCanvasTimer = null;
+let wakeToggleColor = false;
+
+function actualizarBotonWake() {
+  const b = $('btnWakeLock');
+  if (!b) return;
+  const activo = Boolean(wakeLockObj || wakeVideoRunning);
+  b.classList.toggle('wake-on', activo);
+  b.classList.toggle('wake-wait', !activo);
+  b.textContent = activo ? '☀️ Pantalla ON' : '💤 Activar ON';
+  b.title = activo
+    ? 'Anti-apagado activo (Wake Lock + Video silencioso para TV INNOS)'
+    : 'Haz clic para activar el anti-apagado en esta pantalla';
+}
+
+function iniciarVideoSilenciosoAntiApagado() {
+  try {
+    const vid = $('qtcWakeVideo');
+    if (!vid) return;
+    if (!vid.srcObject && typeof HTMLCanvasElement !== 'undefined') {
+      const cvs = document.createElement('canvas');
+      cvs.width = 4;
+      cvs.height = 4;
+      const ctx = cvs.getContext('2d');
+      const pintarFrame = () => {
+        if (!ctx) return;
+        wakeToggleColor = !wakeToggleColor;
+        ctx.fillStyle = wakeToggleColor ? '#101010' : '#121212';
+        ctx.fillRect(0, 0, 4, 4);
+      };
+      pintarFrame();
+      if (typeof cvs.captureStream === 'function') {
+        vid.srcObject = cvs.captureStream(2);
+        if (wakeCanvasTimer) clearInterval(wakeCanvasTimer);
+        wakeCanvasTimer = setInterval(pintarFrame, 1500);
+      }
+    }
+    if (vid.srcObject) {
+      const p = vid.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          wakeVideoRunning = true;
+          actualizarBotonWake();
+        }).catch(() => {
+          wakeVideoRunning = false;
+          actualizarBotonWake();
+        });
+      }
+    }
+  } catch (_) {}
+}
+
+async function activarAntiApagado() {
+  try {
+    if ('wakeLock' in navigator && !wakeLockObj) {
+      wakeLockObj = await navigator.wakeLock.request('screen');
+      wakeLockObj.addEventListener('release', () => {
+        wakeLockObj = null;
+        actualizarBotonWake();
+      });
+    }
+  } catch (_) {}
+  iniciarVideoSilenciosoAntiApagado();
+  actualizarBotonWake();
+}
+
+$('btnWakeLock').addEventListener('click', () => activarAntiApagado());
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') activarAntiApagado();
+});
+window.addEventListener('focus', () => activarAntiApagado());
+['click', 'touchstart', 'keydown'].forEach(ev => {
+  document.addEventListener(ev, () => {
+    if (!wakeLockObj || !wakeVideoRunning) activarAntiApagado();
+  }, { passive: true });
+});
+setInterval(() => {
+  if (document.visibilityState === 'visible') {
+    const vid = $('qtcWakeVideo');
+    if (!wakeLockObj || (vid && vid.srcObject && vid.paused)) activarAntiApagado();
+  }
+}, 25000);
+
+/* ==================== 2. CALIBRADOR DE PÍXELES TV / PC (SIN FRANJA NEGRA) ==================== */
+const KEY_TV_RES = 'qtc_panel_tv_res_v2';
+const TV_PRESETS = [
+  { id: 'auto',      label: 'Automático (Nativo de esta pantalla)',        w: 0,    h: 0 },
+  { id: '1920x1080', label: '1920 × 1080 px (Full HD — Igual que PC ⭐)',  w: 1920, h: 1080 },
+  { id: '1600x900',  label: '1600 × 900 px (HD+ Amplio)',                  w: 1600, h: 900 },
+  { id: '1440x810',  label: '1440 × 810 px (Laptop Estándar)',             w: 1440, h: 810 },
+  { id: '1366x768',  label: '1366 × 768 px (TV 32" HD)',                   w: 1366, h: 768 },
+  { id: '1280x720',  label: '1280 × 720 px (HD 720p)',                     w: 1280, h: 720 },
+  { id: '1024x576',  label: '1024 × 576 px (Texto grande — lejos)',        w: 1024, h: 576 },
+  { id: '2560x1440', label: '2560 × 1440 px (2K — Más tarjetas en sala)',  w: 2560, h: 1440 },
+  { id: 'custom',    label: 'Personalizado (escribir Ancho × Alto)',       w: 1920, h: 1080 }
+];
+
+function leerCfgResolucion() {
+  try { return JSON.parse(localStorage.getItem(KEY_TV_RES) || 'null') || { id: 'auto', w: 0, h: 0, pad: 0 }; }
+  catch (_) { return { id: 'auto', w: 0, h: 0, pad: 0 }; }
+}
+
+function aplicarResolucionPantalla(cfg) {
+  const html = document.documentElement;
+  const body = document.body;
+  const stage = $('qtc-stage');
+  const pad = Math.max(0, Math.min(60, Number(cfg && cfg.pad) || 0));
+
+  if (!cfg || cfg.id === 'auto' || !cfg.w || !cfg.h) {
+    html.classList.remove('qtc-scaled');
+    body.classList.remove('qtc-scaled');
+    stage.style.cssText = '';
+    $('btnTvCal').textContent = '📐 Píxeles';
+    $('tvCalFloatBtn').textContent = '📐 Píxeles';
+    return;
+  }
+
+  const realW = Math.max(320, window.innerWidth - pad * 2);
+  const realH = Math.max(240, window.innerHeight - pad * 2);
+  const escala = realW / cfg.w;
+  const altoCompensado = Math.ceil(realH / escala);
+
+  html.classList.add('qtc-scaled');
+  body.classList.add('qtc-scaled');
+  stage.style.left = pad + 'px';
+  stage.style.top = pad + 'px';
+  stage.style.width = cfg.w + 'px';
+  stage.style.height = altoCompensado + 'px';
+  stage.style.transform = `scale(${escala})`;
+
+  const lbl = `📐 ${cfg.w}×${cfg.h}`;
+  $('btnTvCal').textContent = lbl;
+  $('tvCalFloatBtn').textContent = lbl;
+}
+
+function abrirModalCalibrador() {
+  const cfg = leerCfgResolucion();
+  const sel = $('qtcCalSel');
+  sel.innerHTML = TV_PRESETS.map(p => `<option value="${p.id}">${p.label}</option>`).join('');
+  sel.value = cfg.id || 'auto';
+  $('qtcCalCustom').classList.toggle('hide', sel.value !== 'custom');
+  $('qtcCalW').value = cfg.w || 1920;
+  $('qtcCalH').value = cfg.h || 1080;
+  $('qtcCalPad').value = cfg.pad || 0;
+  $('qtcCalDetect').innerHTML = `Pantalla detectada: <b>${window.innerWidth} × ${window.innerHeight} px</b> (DPR ${window.devicePixelRatio || 1})<br><span class="muted">En TV INNOS prueba <b>1920 × 1080</b> o <b>1600 × 900</b> para ver igual que en PC y sin franja negra.</span>`;
+  $('tvCalModal').classList.remove('hide');
+}
+
+$('qtcCalSel').addEventListener('change', () => {
+  $('qtcCalCustom').classList.toggle('hide', $('qtcCalSel').value !== 'custom');
+});
+$('btnTvCal').addEventListener('click', abrirModalCalibrador);
+$('tvCalFloatBtn').addEventListener('click', abrirModalCalibrador);
+$('qtcCalClose').onclick = () => $('tvCalModal').classList.add('hide');
+$('qtcCalCancel').onclick = () => $('tvCalModal').classList.add('hide');
+$('tvCalModal').onclick = e => { if (e.target === $('tvCalModal')) $('tvCalModal').classList.add('hide'); };
+
+$('qtcCalReset').onclick = () => {
+  const def = { id: 'auto', w: 0, h: 0, pad: 0 };
+  try { localStorage.setItem(KEY_TV_RES, JSON.stringify(def)); } catch (_) {}
+  aplicarResolucionPantalla(def);
+  $('tvCalModal').classList.add('hide');
+};
+
+$('qtcCalOk').onclick = () => {
+  const chosen = TV_PRESETS.find(p => p.id === $('qtcCalSel').value) || TV_PRESETS[0];
+  const cfg = {
+    id: chosen.id,
+    w: chosen.id === 'custom' ? Math.max(800, parseInt($('qtcCalW').value, 10) || 1920) : chosen.w,
+    h: chosen.id === 'custom' ? Math.max(450, parseInt($('qtcCalH').value, 10) || 1080) : chosen.h,
+    pad: Math.max(0, Math.min(60, parseInt($('qtcCalPad').value, 10) || 0))
+  };
+  try { localStorage.setItem(KEY_TV_RES, JSON.stringify(cfg)); } catch (_) {}
+  aplicarResolucionPantalla(cfg);
+  $('tvCalModal').classList.add('hide');
+};
+
+window.addEventListener('resize', () => aplicarResolucionPantalla(leerCfgResolucion()));
+aplicarResolucionPantalla(leerCfgResolucion());
+
+/* ==================== 3. SESIÓN LOCAL + LOGIN + DESCIFRADO v3.3 ==================== */
+function guardarSesionLocal(obj){
+  const s=JSON.stringify(obj);
+  try{localStorage.setItem('ges_web_sess_v30',s)}catch(_){}
+  try{sessionStorage.setItem('ges_web_sess_v30',s)}catch(_){}
+}
+function leerSesionLocal(){
+  try{const a=localStorage.getItem('ges_web_sess_v30');if(a)return JSON.parse(a)}catch(_){}
+  try{const b=sessionStorage.getItem('ges_web_sess_v30');if(b)return JSON.parse(b)}catch(_){}
+  return null;
+}
+function borrarSesionLocal(){
+  try{localStorage.removeItem('ges_web_sess_v30')}catch(_){}
+  try{sessionStorage.removeItem('ges_web_sess_v30')}catch(_){}
+}
+
+async function llamarLoginApi(usuario, clave){
+  if(!API_WEB_URL || API_WEB_URL.includes('PEGA_AQUI')){
+    throw new Error('Falta pegar tu enlace /exec en API_WEB_URL.');
+  }
+  const r=await fetch(API_WEB_URL,{
+    method:'POST',
+    redirect:'follow',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({accion:'LOGIN', usuario, clave})
+  });
+  const txt=await r.text();
+  try{return JSON.parse(txt)}
+  catch(_){throw new Error('Respuesta inesperada del servidor (verifica permiso "Cualquier persona").')}
+}
+
+async function descifrarJsonWeb(envuelto, claveSecreta){
+  if(!window.crypto || !crypto.subtle){
+    throw new Error('Abre este panel desde un enlace seguro HTTPS (GitHub Pages o Netlify).');
+  }
+  const enc=new TextEncoder();
+  const hashBuf=await crypto.subtle.digest('SHA-256', enc.encode(claveSecreta+':'+envuelto.n));
+  const keyBytes=new Uint8Array(hashBuf);
+
+  const binStr=atob(envuelto.d);
+  const dataBytes=new Uint8Array(binStr.length);
+  for(let i=0;i<binStr.length;i++) dataBytes[i]=binStr.charCodeAt(i);
+
+  const S=new Uint8Array(256);
+  for(let i=0;i<256;i++) S[i]=i;
+  let j=0;
+  for(let i=0;i<256;i++){
+    j=(j+S[i]+keyBytes[i%keyBytes.length])&255;
+    const tmp=S[i]; S[i]=S[j]; S[j]=tmp;
+  }
+
+  let i=0; j=0;
+  const out=new Uint8Array(dataBytes.length);
+  for(let k=0;k<dataBytes.length;k++){
+    i=(i+1)&255;
+    j=(j+S[i])&255;
+    const tmp=S[i]; S[i]=S[j]; S[j]=tmp;
+    out[k]=dataBytes[k]^S[(S[i]+S[j])&255];
+  }
+
+  return JSON.parse(new TextDecoder('utf-8').decode(out));
+}
+
+/* ==================== MOTOR DINÁMICO DE PLAZOS (HOJA ESTADOS) ==================== */
+function normArea(aStr){
+  const a=norm(aStr);
+  if(a.includes('ENTRADA')||a.includes('CHEQUEO')) return 'ENTRADA';
+  if(a.includes('REPARACION')) return 'REPARACION';
+  if(a.includes('COTIZACION')) return 'COTIZACION';
+  if(a.includes('SALIDA')) return 'SALIDA';
+  if(a.includes('ENTREGA')) return 'ENTREGA';
+  return a;
+}
+function esEntregada(r){return Boolean(r.fin)||normArea(r.area)==='ENTREGA'||norm(r.estFin)==='ENTREGADO'}
+function buscarReglaEstado(areaStr,estadoStr){
+  const a=normArea(areaStr), e=norm(estadoStr);
+  return estadosReglas.find(x=>normArea(x.area)===a&&norm(x.estado)===e)||estadosReglas.find(x=>norm(x.estado)===e)||null;
+}
+function fechaInicioRegla(r){
+  const a=normArea(r.area), e=norm(L[r.estado]||r.estado);
+  if(a==='ENTRADA') return r.ent||r.rep||r.cot||r.apr||r.sal||null;
+  if(a==='REPARACION') return r.rep||r.ent||r.cot||r.apr||null;
+  if(a==='COTIZACION') return e.includes('CLIENTE ACEPTA COTIZACION')?(r.apr||r.cot||r.rep||r.ent||null):(r.cot||r.rep||r.ent||r.apr||null);
+  if(a==='SALIDA') return r.sal||r.ent||r.rep||null;
+  if(a==='ENTREGA') return r.fin||r.sal||r.ent||null;
+  return r.ent||r.rep||r.cot||r.sal||null;
+}
+function evaluarPlazoOrden(r){
+  const regla=buscarReglaEstado(r.area,L[r.estado]||r.estado);
+  const iniDate=fechaInicioRegla(r);
+  const plazo=regla&&regla.plazoDias!=null?Number(regla.plazoDias):null;
+  if(!iniDate) return {c:'neut',ico:'•',lab:'Sin fecha',rank:0,dias:0,left:null,plazo,lim:null,pct:0,iniDate:null,txt:'Sin fecha base'};
+  const today=day0(Date.now());
+  const dias=Math.max(0,Math.floor((today-day0(iniDate))/DAY));
+  if(!plazo||plazo<=0) return {c:'neut',ico:'•',lab:'Sin plazo',rank:0,dias,left:null,plazo:null,lim:null,pct:0,iniDate,txt:`${dias} d (Sin plazo)`};
+  const lim=new Date(day0(iniDate)+plazo*DAY);
+  const left=plazo-dias;
+  const pct=(dias/plazo)*100;
+  let c='ok',ico='✓',labT='En plazo',rank=1;
+  if(pct>=100){c='bad';ico='✕';labT='Vencido';rank=3}
+  else if(pct>=50){c='warn';ico='!';labT='Por vencer';rank=2}
+  const txt=left>0?`Faltan ${left} d`:(left===0?'Vence hoy':`Vencido ${-left} d`);
+  return {c,ico,lab:labT,rank,dias,left,plazo,lim,pct:Math.round(pct),iniDate,txt};
+}
+
+/* ==================== MODAL DETALLE ==================== */
+let modalData=[], modalCols=[];
+function openDetailModal(title,items,cols){
+  modalData=items; modalCols=cols;
+  $('mTitle').textContent=title;
+  $('mBar').classList.remove('hide');
+  $('mBodyWrap').innerHTML='<table><thead id="mHead"></thead><tbody id="mBody"></tbody></table>';
+  const marcas=[...new Set(items.map(x=>L[x.r.marca]))].sort();
+  const modelos=[...new Set(items.map(x=>L[x.r.modelo]))].sort();
+  $('mMarca').innerHTML='<option value="">Todas</option>'+marcas.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
+  $('mModelo').innerHTML='<option value="">Todos</option>'+modelos.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
+  $('mSearch').value='';
+  renderModalTable();
+  $('detailModal').classList.remove('hide');
+}
+function openCustomModal(title,htmlContent){
+  $('mTitle').textContent=title;
+  $('mBar').classList.add('hide');
+  $('mBodyWrap').innerHTML=htmlContent;
+  $('detailModal').classList.remove('hide');
+}
+function renderModalTable(){
+  const mg=$('mMarca').value, mo=$('mModelo').value, q=$('mSearch').value.trim().toLowerCase();
+  const vis=modalData.filter(x=>(!mg||L[x.r.marca]===mg)&&(!mo||L[x.r.modelo]===mo)&&(!q||x.searchText.includes(q)));
+  $('mCount').textContent=`${vis.length} registros`;
+  $('mHead').innerHTML='<tr>'+modalCols.map(c=>`<th class="${c.num?'num':''}">${c.label}</th>`).join('')+'</tr>';
+  $('mBody').innerHTML=vis.map(x=>'<tr>'+modalCols.map(c=>`<td class="${c.num?'num':''}">${c.render(x)}</td>`).join('')+'</tr>').join('')
+    ||`<tr><td colspan="${modalCols.length}" class="muted" style="text-align:center;padding:16px">Sin registros.</td></tr>`;
+}
+$('mClose').onclick=()=>$('detailModal').classList.add('hide');
+$('detailModal').onclick=e=>{if(e.target===$('detailModal'))$('detailModal').classList.add('hide')};
+['mMarca','mModelo'].forEach(id=>$(id).addEventListener('change',renderModalTable));
+$('mSearch').addEventListener('input',renderModalTable);
+
+/* ==================== INGESTA DE DATOS REALES ==================== */
+function ingest(payload){
+  L={};
+  const es=payload.es||[];
+  estadosReglas=payload.estadosReglas||[];
+  politicas=payload.politicas||[];
+  capacidadInfo=payload.capacidad||null;
+  es.forEach(s=>{if(s)L[K(s)]=s});
+  estK=es.map(K);
+
+  rows=(payload.gh||[]).map(d=>({
+    orden:String(d.Numero_Orden), estFin:String(d.Estado_Final_Proceso||''),
+    tec:lab(d.Tecnico_responsable,'Sin técnico'), suc:lab(d.Sucursal,'Sin sucursal'),
+    tipo:lab(d.Tipo,'Sin tipo'), marca:lab(d.Marca,'Sin marca'), modelo:lab(d.Modelo,'Sin modelo'),
+    area:String(d.Area||''), estado:lab(d.Estado,'Sin estado'), garantia:d.Garantia==='Si',
+    serie:String(d.Serie||''), cliente:String(d.Cliente||'Sin cliente'), dni:String(d.DNI||''),
+    ent:toDate(d.ent), dom:toDate(d.dom), rep:toDate(d.rep), cot:toDate(d.cot), apr:toDate(d.apr), sal:toDate(d.sal), fin:toDate(d.fin),
+    fechaCompra:String(d.fechaCompra||''), hecho:String(d.hecho||''), presupuesto:Number(d.presupuesto)||0,
+    anomalias:Array.isArray(d.anomalias)?d.anomalias:[], items:Array.isArray(d.items)?d.items:[]
+  }));
+
+  serieCount={}; dniCount={}; dniNames={};
+  rows.forEach(r=>{
+    if(r.serie&&r.serie.indexOf('@')===-1){const ks=K(r.serie);serieCount[ks]=(serieCount[ks]||0)+1}
+    if(r.dni){dniCount[r.dni]=(dniCount[r.dni]||0)+1;(dniNames[r.dni]||(dniNames[r.dni]=new Set())).add(norm(r.cliente))}
+  });
+
+  const allSucs=[...new Set(rows.map(r=>r.suc))];
+  if(salaSucSel.size===0) allSucs.forEach(s=>salaSucSel.add(s));
+  rows.forEach(r=>{
+    const a=normArea(r.area);
+    if(!esEntregada(r)&&(a==='REPARACION'||a==='COTIZACION')&&salaTecUI[r.tec]==='cerrado') salaTecUI[r.tec]='activo';
+  });
+
+  const horaAct=String(payload.actualizadoEn||'').split(' ')[1]||payload.actualizadoEn||'';
+  $('syncBadge').textContent=`En vivo ${horaAct}`;
+  if(capacidadInfo){
+    const cb=$('capBadge');
+    cb.classList.remove('hide','warn','bad');
+    cb.textContent=`${capacidadInfo.pctUso}% (${capacidadInfo.restantes.toLocaleString('es-PE')} libres)`;
+    if(capacidadInfo.alerta90) cb.classList.add('bad');
+    else if(capacidadInfo.alerta80) cb.classList.add('warn');
+  }
+  populateAllFilters();
+  renderAll();
+}
+
+function fillSel(id,vals,ph,useL=true){
+  const cur=$(id).value;
+  $(id).innerHTML=`<option value="">${ph}</option>`+vals.map(k=>`<option value="${esc(k)}">${esc(useL?(L[k]||k):k)}</option>`).join('');
+  $(id).value=vals.includes(cur)?cur:'';
+}
+function populateAllFilters(){
+  const uniq=f=>[...new Set(rows.map(r=>r[f]))].sort((a,b)=>(L[a]||a).localeCompare(L[b]||b,'es'));
+  const years=[...new Set(rows.map(r=>(r.ent||r.apr||r.sal)?.getFullYear()).filter(Boolean))].sort((a,b)=>b-a).map(String);
+  fillSel('rAnio',years,'Todos',false);
+  fillSel('rSuc',uniq('suc'),'Todas'); fillSel('rTec',uniq('tec'),'Todos');
+  fillSel('rTipo',uniq('tipo'),'Todos'); fillSel('rMarca',uniq('marca'),'Todas'); updateRModel();
+  fillSel('aSuc',uniq('suc'),'Todas'); fillSel('aTec',uniq('tec'),'Todos');
+  fillSel('rpMarca',uniq('marca'),'Todas'); fillSel('rpModelo',uniq('modelo'),'Todos'); fillSel('rpTec',uniq('tec'),'Todos');
+  buildRkTec(); buildSalaSucList(); populateCompareSelectors();
+}
+function updateRModel(){
+  const mg=$('rMarca').value;
+  fillSel('rModelo',[...new Set(rows.filter(r=>!mg||r.marca===mg).map(r=>r.modelo))].sort((a,b)=>L[a].localeCompare(L[b],'es')),'Todos');
+}
+function renderAll(){
+  $('totalBadge').textContent=`${rows.length} órd.`;
+  renderResumen(); renderRanking(); renderSala(); renderRepuestos(); renderAuditoria();
+}
+
+/* ==================== 1. RESUMEN ==================== */
+function getResumenBase(ignoreDate=false){
+  const p=$('rFecha').value,s=$('rSuc').value,tc=$('rTec').value,tp=$('rTipo').value,m=$('rMarca').value,mo=$('rModelo').value;
+  const d1=$('rDesde').value,d2=$('rHasta').value,dm=$('rMes').value,da=$('rAnio').value,now=Date.now();
+  return rows.filter(r=>{
+    if(s&&r.suc!==s)return false;if(tc&&r.tec!==tc)return false;if(tp&&r.tipo!==tp)return false;
+    if(m&&r.marca!==m)return false;if(mo&&r.modelo!==mo)return false;
+    if(ignoreDate||p==='all')return true;
+    const fRef=r.ent||r.apr||r.sal;if(!fRef)return false;
+    const t=fRef.getTime(),age=now-t;
+    if(p==='hoy')return age<=DAY;if(p==='3d')return age<=3*DAY;if(p==='7d')return age<=7*DAY;
+    if(p==='15d')return age<=15*DAY;if(p==='30d')return age<=30*DAY;
+    if(p==='rango')return t>=(d1?new Date(d1+'T00:00:00').getTime():-Infinity)&&t<=(d2?new Date(d2+'T23:59:59').getTime():Infinity);
+    if(p==='mes')return !dm||ym(fRef)===dm;
+    if(p==='anio')return !da||String(fRef.getFullYear())===da;
+    return true;
+  });
+}
+function calcMetrics(arr){
+  const n=arr.length, sal=arr.filter(r=>r.sal).length, en=arr.filter(esEntregada).length;
+  const rep=arr.filter(r=>REP.has(norm(L[r.estado]))).length, no=arr.filter(r=>NOREP.has(norm(L[r.estado]))).length;
+  const tm=arr.map(r=>diff(r.ent,r.sal)).filter(x=>x!=null), avg=tm.length?tm.reduce((a,b)=>a+b,0)/tm.length:null;
+  const evals=arr.filter(r=>!esEntregada(r)).map(evaluarPlazoOrden).filter(e=>e.plazo);
+  const sla=evals.length?Math.round(evals.filter(e=>e.c!=='bad').length/evals.length*100):null;
+  let revCobrados=0, revDevoluciones=0, repGar=0, repCob=0, valCatRep=0;
+  arr.forEach(r=>{
+    if(DEV_SET.has(norm(L[r.estado]))) revDevoluciones+=r.presupuesto; else revCobrados+=r.presupuesto;
+    r.items.forEach(it=>{if(!it.isMO){if(it.garantia)repGar++;else{repCob++;valCatRep+=it.precio}}});
+  });
+  return {n,sal,en,proc:n-en,rep,no,avg,sla,repGar,repCob,revCobrados,revDevoluciones,valCatRep,eff:n?Math.round(rep/n*100):0};
+}
+
+let lastResumenBase=[];
+function renderResumen(){
+  const p=$('rFecha').value;
+  $('wDesde').classList.toggle('hide',p!=='rango');$('wHasta').classList.toggle('hide',p!=='rango');
+  $('wMes').classList.toggle('hide',p!=='mes');$('wAnio').classList.toggle('hide',p!=='anio');
+  if(compareMode){renderCompare();return}
+  const base=getResumenBase(false); lastResumenBase=base;
+  const M=calcMetrics(base), pc=x=>M.n?Math.round(x/M.n*100):0;
+
+  $('rInfo').textContent=`${M.n} de ${rows.length} órdenes`;
+  $('rKpis').innerHTML=
+    kpi('Órdenes',M.n,'Total filtradas','',`class="kpi click" data-rkpi="all"`)+
+    kpi('Con Salida',M.sal,'Técnico terminó reparación','info',`class="kpi info click" data-rkpi="sal"`)+
+    kpi('Entregadas',M.en,pc(M.en)+'% recogido cliente','ok',`class="kpi ok click" data-rkpi="fin"`)+
+    kpi('En proceso',M.proc,pc(M.proc)+'% sin entregar','warn',`class="kpi warn click" data-rkpi="proc"`)+
+    kpi('Reparados',M.rep,`Efect. ${M.eff}% · No rep: ${M.no}`,'ok',`class="kpi ok click" data-rkpi="rep"`)+
+    kpi('Tiempo prom.',fmtDur(M.avg),M.sla==null?'Sin plazos activos':'Cumpl. Estados: '+M.sla+'%','')+
+    kpi('Ingresos Cobrados',money(M.revCobrados),`Devol.: ${money(M.revDevoluciones)} · Gar: ${M.repGar}`,'purple',`class="kpi purple click" data-rkpi="rev"`);
+
+  const cEst={},cSuc={},cTec={};
+  base.forEach(r=>{cEst[r.estado]=(cEst[r.estado]||0)+1;cSuc[r.suc]=(cSuc[r.suc]||0)+1;cTec[r.tec]=(cTec[r.tec]||0)+1});
+  $('rEstCount').textContent=Object.keys(cEst).length+' estados';
+  const estE=Object.entries(cEst).sort((a,b)=>b[1]-a[1]), mxEst=Math.max(1,...estE.map(x=>x[1]));
+  $('rEst').innerHTML=estE.map(([k,v])=>{const kn=norm(L[k]);return`<div class="row-bar click" data-est="${esc(k)}"><div class="rb-top"><span>${esc(L[k])}</span><b>${v} (${pc(v)}%)</b></div><div class="rb-track ${REP.has(kn)?'ok':NOREP.has(kn)?'bad':'warn'}"><i style="width:${(v/mxEst*100).toFixed(1)}%"></i></div></div>`}).join('')||'<p class="muted">Sin datos.</p>';
+
+  const drawSimple=(el,obj,cls='')=>{const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...e.map(x=>x[1]));el.innerHTML=e.map(([k,v])=>`<div class="row-bar"><div class="rb-top"><span>${esc(L[k])}</span><b>${v} (${pc(v)}%)</b></div><div class="rb-track ${cls}"><i style="width:${(v/mx*100).toFixed(1)}%"></i></div></div>`).join('')||'<p class="muted">Sin datos.</p>'};
+  $('rMixCount').textContent=Object.keys(cSuc).length+' suc · '+Object.keys(cTec).length+' téc';
+  drawSimple($('rSucBars'),cSuc); drawSimple($('rTecBars'),cTec,'ok');
+
+  const mm={};
+  base.forEach(r=>{const k=r.marca+'|'+r.modelo;const o=mm[k]||(mm[k]={marca:r.marca,modelo:r.modelo,label:`${L[r.marca]} ${L[r.modelo]}`.trim(),n:0,rep:0,tm:[]});o.n++;if(REP.has(norm(L[r.estado])))o.rep++;const d=diff(r.ent,r.sal);if(d!=null)o.tm.push(d)});
+  const top=Object.values(mm).sort((a,b)=>b.n-a.n);
+  $('rTopCount').textContent=top.length+' modelos';
+  $('rTopBody').innerHTML=top.map(o=>`<tr class="clickable" data-mod-detail="${esc(o.marca)}|${esc(o.modelo)}"><td><b>${esc(o.label)}</b></td><td class="num">${o.n}</td><td class="num" style="color:var(--ok);font-weight:700">${o.rep}</td><td class="num">${o.n?Math.round(o.rep/o.n*100):0}%</td><td class="num">${fmtDur(o.tm.length?o.tm.reduce((a,b)=>a+b,0)/o.tm.length:null)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Sin modelos.</td></tr>';
+
+  const repMap={};
+  base.forEach(r=>r.items.forEach(it=>{const o=repMap[it.desc]||(repMap[it.desc]={desc:it.desc,gar:0,cob:0,rev:0,isMO:it.isMO});if(it.garantia)o.gar++;else{o.cob++;o.rev+=it.precio}}));
+  const repArr=Object.values(repMap).sort((a,b)=>(b.gar+b.cob)-(a.gar+a.cob)), mxRep=Math.max(1,...repArr.map(x=>x.gar+x.cob));
+  $('rRepRevTotal').textContent=money(M.valCatRep);
+  $('rRepBars').innerHTML=repArr.slice(0,12).map(x=>{const tot=x.gar+x.cob;const badge=x.isMO?'<span class="badge info">Serv/Adic</span>':(x.rev>0?`<span class="badge ok">${money(x.rev)}</span>`:'<span class="badge warn">Garantía</span>');return`<div class="row-bar"><div class="rb-top"><span title="${esc(x.desc)}">${badge} ${esc(x.desc)}</span><b>${tot} (G:${x.gar}/C:${x.cob})</b></div><div class="rb-track ${x.isMO?'':'purple'}"><i style="width:${(tot/mxRep*100).toFixed(1)}%"></i></div></div>`}).join('')||'<p class="muted">Sin repuestos registrados.</p>';
+
+  const byM={};
+  base.forEach(r=>{const k=ym(r.ent||r.apr||r.sal);if(!k)return;const o=byM[k]||(byM[k]={k,n:0,rep:0});o.n++;if(REP.has(norm(L[r.estado])))o.rep++});
+  const mList=Object.values(byM).sort((a,b)=>a.k.localeCompare(b.k)).slice(-10), mxM=Math.max(1,...mList.map(x=>x.n));
+  $('rChart').innerHTML=mList.map(x=>`<div class="vbar" data-month="${x.k}"><div class="vbar-cols"><div class="vcol t"><span>${x.n}</span><i style="height:${(x.n/mxM*100).toFixed(1)}%"></i></div><div class="vcol r"><span>${x.rep}</span><i style="height:${(x.rep/mxM*100).toFixed(1)}%"></i></div></div><small>${ymLabel(x.k)}</small></div>`).join('')||'<p class="muted">Sin fechas.</p>';
+
+  const avgSt=fn=>{const a=base.map(fn).filter(x=>x!=null);return a.length?{ms:a.reduce((x,y)=>x+y,0)/a.length,c:a.length}:null};
+  const stages=[['ent_rep','Ingreso → Reparación',avgSt(r=>diff(r.ent,r.rep)),'info'],['ent_cot','Ingreso → Cotización',avgSt(r=>diff(r.ent,r.cot)),'warn'],['cot_apr','Cotización → Aprobación',avgSt(r=>diff(r.cot,r.apr)),'warn'],['rep_sal','Reparación → Salida',avgSt(r=>diff(r.rep,r.sal)),'ok'],['sal_fin','Salida → Entrega',avgSt(r=>diff(r.sal,r.fin)),'purple'],['ent_sal','Ciclo Técnico (Ingreso → Salida)',avgSt(r=>diff(r.ent,r.sal)),'ok']];
+  const maxMs=Math.max(1,...stages.map(s=>s[2]?.ms||0));
+  $('rTiempos').innerHTML=stages.map(([key,lbl,st,cls])=>`<div class="row-bar click" data-stage="${key}"><div class="rb-top"><span>${lbl}</span><b>${st?fmtDur(st.ms)+' ('+st.c+')':'—'}</b></div><div class="rb-track ${cls}"><i style="width:${(st?Math.max(4,st.ms/maxMs*100):0).toFixed(1)}%"></i></div></div>`).join('');
+}
+
+const STD_MODAL_COLS=[
+  {label:'Orden',render:x=>`<b>#${esc(x.r.orden)}</b>`},
+  {label:'Marca / Modelo',render:x=>`<b>${esc(L[x.r.marca])}</b> ${esc(L[x.r.modelo])}`},
+  {label:'Técnico',render:x=>esc(L[x.r.tec])},
+  {label:'Área / Estado',render:x=>`<span class="badge info">${esc(x.r.area||'—')} · ${esc(L[x.r.estado])}</span>`},
+  {label:'Presupuesto',num:true,render:x=>`<b>${money(x.r.presupuesto)}</b>`},
+  {label:'Tiempo',num:true,render:x=>`<b>${fmtDur(x.ms)}</b>`}
+];
+const wrapModalItems=(arr,msFn)=>arr.map(r=>({r,ms:msFn(r),searchText:`${r.orden} ${L[r.marca]} ${L[r.modelo]} ${L[r.tec]} ${r.area} ${L[r.estado]} ${r.items.map(i=>i.desc).join(' ')}`.toLowerCase()}));
+$('rEst').onclick=e=>{const el=e.target.closest('[data-est]');if(!el)return;const k=el.dataset.est,l=lastResumenBase.filter(r=>r.estado===k);openDetailModal(`Estado: ${L[k]} (${l.length})`,wrapModalItems(l,r=>diff(r.ent,r.sal||new Date())),STD_MODAL_COLS)};
+$('rTiempos').onclick=e=>{const el=e.target.closest('[data-stage]');if(!el)return;const map={ent_rep:['Ingreso → Reparación',r=>diff(r.ent,r.rep)],ent_cot:['Ingreso → Cotización',r=>diff(r.ent,r.cot)],cot_apr:['Cotización → Aprobación',r=>diff(r.cot,r.apr)],rep_sal:['Reparación → Salida',r=>diff(r.rep,r.sal)],sal_fin:['Salida → Entrega',r=>diff(r.sal,r.fin)],ent_sal:['Ciclo Técnico',r=>diff(r.ent,r.sal)]};const [t,fn]=map[el.dataset.stage];const l=lastResumenBase.filter(r=>fn(r)!=null).sort((a,b)=>fn(b)-fn(a));openDetailModal(`Etapa: ${t}`,wrapModalItems(l,fn),STD_MODAL_COLS)};
+$('rKpis').onclick=e=>{const el=e.target.closest('[data-rkpi]');if(!el)return;const k=el.dataset.rkpi;let l=lastResumenBase,t='Todas las órdenes';if(k==='sal'){l=l.filter(r=>r.sal);t='Con Salida'}if(k==='fin'){l=l.filter(esEntregada);t='Entregadas'}if(k==='proc'){l=l.filter(r=>!esEntregada(r));t='En proceso'}if(k==='rep'){l=l.filter(r=>REP.has(norm(L[r.estado])));t='Reparados'}if(k==='rev'){l=l.filter(r=>r.presupuesto>0);t='Órdenes con Presupuesto > S/ 0.00'}openDetailModal(t,wrapModalItems(l,r=>diff(r.ent,r.sal||new Date())),STD_MODAL_COLS)};
+$('rTopBody').onclick=e=>{const tr=e.target.closest('[data-mod-detail]');if(!tr)return;const [ma,mo]=tr.dataset.modDetail.split('|');openDetailModal(`Modelo: ${L[ma]} ${L[mo]}`,wrapModalItems(lastResumenBase.filter(r=>r.marca===ma&&r.modelo===mo),r=>diff(r.ent,r.sal||new Date())),STD_MODAL_COLS)};
+$('rChart').onclick=e=>{const vb=e.target.closest('[data-month]');if(!vb)return;const m=vb.dataset.month;openDetailModal(`Mes: ${ymLabel(m)}`,wrapModalItems(lastResumenBase.filter(r=>ym(r.ent||r.apr||r.sal)===m),r=>diff(r.ent,r.sal||new Date())),STD_MODAL_COLS)};
+
+function populateCompareSelectors(){
+  const mode=$('cModo').value;
+  const keys=[...new Set(rows.map(r=>{const d=r.ent||r.apr||r.sal;return d?(mode==='mes'?ym(d):String(d.getFullYear())):null}).filter(Boolean))].sort().reverse();
+  const opts=keys.map(k=>`<option value="${k}">${ymLabel(k)}</option>`).join('');
+  $('cPerA').innerHTML=opts; $('cPerB').innerHTML=opts;
+  if(keys.length>=1)$('cPerA').value=keys[0]; if(keys.length>=2)$('cPerB').value=keys[1];
+}
+function renderCompare(){
+  const mode=$('cModo').value,pA=$('cPerA').value,pB=$('cPerB').value,pool=getResumenBase(true);
+  const match=(r,p)=>{const d=r.ent||r.apr||r.sal;return d&&(mode==='mes'?ym(d)===p:String(d.getFullYear())===p)};
+  const arrA=pool.filter(r=>match(r,pA)),arrB=pool.filter(r=>match(r,pB)),A=calcMetrics(arrA),B=calcMetrics(arrB);
+  $('thA').textContent=ymLabel(pA);$('thB').textContent=ymLabel(pB);$('cHeadA').textContent=ymLabel(pA);$('cHeadB').textContent=ymLabel(pB);
+  const delta=(va,vb,s='')=>{if(va==null||vb==null)return'<span class="delta-eq">—</span>';const d=va-vb;if(d===0)return'<span class="delta-eq">0'+s+'</span>';return`<span class="${d>0?'delta-up':'delta-dn'}">${d>0?'▲ +':'▼ '}${d}${s}</span>`};
+  $('cVerdict').innerHTML=`<b>Comparativa ${ymLabel(pA)} vs ${ymLabel(pB)}</b><div class="badges"><span class="badge info">${ymLabel(pA)}: ${A.rep} rep. (${money(A.revCobrados)})</span><span class="badge purple">${ymLabel(pB)}: ${B.rep} rep. (${money(B.revCobrados)})</span></div>`;
+  $('cMetrics').innerHTML=[['Órdenes',A.n,B.n,delta(A.n,B.n)],['Con Salida',A.sal,B.sal,delta(A.sal,B.sal)],['Entregadas',A.en,B.en,delta(A.en,B.en)],['Reparados',A.rep,B.rep,delta(A.rep,B.rep)],['Efectividad',A.eff+'%',B.eff+'%',delta(A.eff,B.eff,' pp')],['Ingresos Cobrados',money(A.revCobrados),money(B.revCobrados),delta(Math.round(A.revCobrados),Math.round(B.revCobrados))]].map(([l,va,vb,d])=>`<tr><td><b>${l}</b></td><td class="num">${va}</td><td class="num">${vb}</td><td class="num">${d}</td></tr>`).join('');
+  const det=arr=>{const m={};arr.forEach(r=>{const k=L[r.marca]+' '+L[r.modelo];m[k]=(m[k]||0)+1});const a=Object.entries(m).sort((x,y)=>y[1]-x[1]).slice(0,6),mx=Math.max(1,...a.map(x=>x[1]));return a.map(([k,v])=>`<div class="row-bar"><div class="rb-top"><span>${esc(k)}</span><b>${v}</b></div><div class="rb-track"><i style="width:${(v/mx*100).toFixed(1)}%"></i></div></div>`).join('')||'<p class="muted">Sin datos</p>'};
+  $('cDetA').innerHTML=det(arrA);$('cDetB').innerHTML=det(arrB);
+}
+
+/* ==================== 2. RANKING ==================== */
+const RKF={fecha:'all',dia:'',desde:'',hasta:'',mes:'',suc:'',tipo:'',marca:'',modelo:'',estado:'',tec:new Set()};
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+function rkFechaOk(r){
+  const m=RKF.fecha;if(m==='all')return true;
+  const e=r.ent||r.apr||r.sal;if(!e)return false;
+  const dk=Date.UTC(e.getFullYear(),e.getMonth(),e.getDate()),n=new Date(),hk=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());
+  if(m==='hoy')return dk===hk;if(m==='ayer')return dk===hk-DAY;if(m==='dia')return!RKF.dia||dk===pd(RKF.dia);
+  if(m==='rango')return(!RKF.desde||dk>=pd(RKF.desde))&&(!RKF.hasta||dk<=pd(RKF.hasta));
+  if(m==='mes')return!RKF.mes||(e.getFullYear()===+RKF.mes.slice(0,4)&&e.getMonth()===+RKF.mes.slice(5,7)-1);
+  return true;
+}
+function rkOk(r,skip){return rkFechaOk(r)&&(skip==='suc'||!RKF.suc||r.suc===RKF.suc)&&(skip==='tec'||!RKF.tec.size||RKF.tec.has(r.tec))&&(skip==='tipo'||!RKF.tipo||r.tipo===RKF.tipo)&&(skip==='marca'||!RKF.marca||r.marca===RKF.marca)&&(skip==='modelo'||!RKF.modelo||r.modelo===RKF.modelo)&&(skip==='estado'||!RKF.estado||r.estado===RKF.estado)}
+function buildRkTec(){
+  const ts=[...new Set(rows.map(r=>r.tec))].sort((a,b)=>L[a].localeCompare(L[b],'es'));
+  $('rkTecList').innerHTML=ts.map(k=>`<label class="opt"><input type="checkbox" value="${esc(k)}"${RKF.tec.has(k)?' checked':''}>${esc(L[k])}</label>`).join('');
+}
+function renderRanking(){
+  RKF.fecha=$('rkFecha').value;RKF.dia=$('rkDDia').value;RKF.desde=$('rkDDesde').value;RKF.hasta=$('rkDHasta').value;RKF.mes=$('rkDMes').value;
+  RKF.suc=$('rkSuc').value;RKF.tipo=$('rkTipo').value;RKF.marca=$('rkMarca').value;RKF.modelo=$('rkModelo').value;RKF.estado=$('rkEstado').value;
+  $('rkWDia').classList.toggle('hide',RKF.fecha!=='dia');$('rkWDesde').classList.toggle('hide',RKF.fecha!=='rango');$('rkWHasta').classList.toggle('hide',RKF.fecha!=='rango');$('rkWMes').classList.toggle('hide',RKF.fecha!=='mes');
+  const tn=RKF.tec.size;$('rkTecSum').textContent=tn?(tn===1?L[[...RKF.tec][0]]:tn+' sel.'):'Todos';
+  const opts=(f,raw)=>{const s=[...new Set(rows.filter(r=>rkOk(r,f)).map(r=>r[f]))];return raw?s:s.sort((a,b)=>L[a].localeCompare(L[b],'es'))};
+  const fill=(id,f,keys,ph)=>{if(!keys.includes(RKF[f]))RKF[f]='';$(id).innerHTML='<option value="">'+ph+'</option>'+keys.map(k=>`<option value="${esc(k)}">${esc(L[k])}</option>`).join('');$(id).value=RKF[f]};
+  fill('rkSuc','suc',opts('suc'),'Todas');fill('rkTipo','tipo',opts('tipo'),'Todos');fill('rkMarca','marca',opts('marca'),'Todas');fill('rkModelo','modelo',opts('modelo'),'Todos');
+  const eo=opts('estado',true);fill('rkEstado','estado',[...estK.filter(k=>eo.includes(k)),...eo.filter(k=>!estK.includes(k))],'Todos');
+
+  const base=rows.filter(r=>rkOk(r,'')), n=base.length, rep=base.filter(r=>REP.has(norm(L[r.estado]))).length, no=base.filter(r=>NOREP.has(norm(L[r.estado]))).length, pc=x=>n?Math.round(x/n*100):0;
+  const tm=base.map(r=>diff(r.ent,r.sal||r.fin)).filter(x=>x!=null), avg=tm.length?tm.reduce((a,b)=>a+b,0)/tm.length:null;
+  $('rkKpis').innerHTML=kpi('Órdenes',n,'Según filtros','')+kpi('Reparados',rep,pc(rep)+'% del total','ok')+kpi('No reparados',no,'Sin falla / irrep. / dev.','bad')+kpi('Tiempo promedio',fmtDur(avg),tm.length+' con salida/entrega','');
+
+  const cnt={};base.forEach(r=>cnt[r.estado]=(cnt[r.estado]||0)+1);
+  $('rkStates').innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v])=>{const kn=norm(L[k]);return`<div class="st-rk ${REP.has(kn)?'g':NOREP.has(kn)?'r':''}"><p><span>${esc(L[k])}</span><b>${v}</b></p><i style="width:${pc(v)}%"></i></div>`}).join('');
+
+  const T={};
+  base.forEach(r=>{
+    const t=T[r.tec]||(T[r.tec]={k:r.tec,s:r.suc,n:0,rep:0,no:0,tm:[],slaOk:0,slaTot:0});
+    t.n++;if(REP.has(norm(L[r.estado])))t.rep++;if(NOREP.has(norm(L[r.estado])))t.no++;
+    const d=diff(r.ent,r.sal||r.fin);if(d!=null)t.tm.push(d);
+    if(!esEntregada(r)){const ev=evaluarPlazoOrden(r);if(ev.plazo){t.slaTot++;if(ev.c!=='bad')t.slaOk++}}
+  });
+  const rate=t=>t.n?t.rep/t.n:0, rk=Object.values(T).sort((a,b)=>(b.rep-a.rep)||(rate(b)-rate(a))||(b.n-a.n));
+  const avgOf=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+  $('rkCount').textContent=rk.length+' técnicos';
+  $('rkPodium').innerHTML=rk.slice(0,3).map((t,i)=>`<article class="pod${i?'':' p1'}"><span class="medal m${i+1}">${i+1}</span><b>${esc(L[t.k])}</b><small>${esc(L[t.s])}</small><span class="pn">${t.rep}</span><small>reparados · ${Math.round(rate(t)*100)}%</small></article>`).join('');
+  $('rkBody').innerHTML=rk.map((t,i)=>{
+    const e=Math.round(rate(t)*100), s=t.slaTot?Math.round(t.slaOk/t.slaTot*100):null;
+    const sc=s==null?'<span class="muted">—</span>':`<span class="chip ${s>=80?'ok':s>=50?'warn':'bad'}">${s}%</span>`;
+    return`<tr><td>${i<3?`<span class="medal m${i+1}">${i+1}</span>`:i+1}</td><td><b>${esc(L[t.k])}</b><br><span class="muted">${esc(L[t.s])}</span></td><td class="num">${t.n}</td><td class="num" style="color:var(--ok);font-weight:700">${t.rep}</td><td class="num" style="color:var(--bad);font-weight:700">${t.no}</td><td class="num hm">${fmtDur(avgOf(t.tm))}</td><td class="hm">${sc}</td><td><div class="eff"><div class="bar-rk"><i style="width:${e}%"></i></div><span>${e}%</span></div></td></tr>`;
+  }).join('')||'<tr><td colspan="8" class="muted" style="text-align:center;padding:16px">Sin registros.</td></tr>';
+
+  const ords=[...base].sort((a,b)=>(b.ent||0)-(a.ent||0)).slice(0,MAX_ORD);
+  $('rkOrdCount').textContent=n+' órdenes';
+  $('rkOrds').innerHTML=ords.map(r=>{const kn=norm(L[r.estado]);return`<tr><td><b>#${esc(r.orden)}</b></td><td>${esc(L[r.tec])}</td><td><b>${esc(L[r.marca])} ${esc(L[r.modelo])}</b></td><td class="hm">${fdShort(r.ent)}</td><td><span class="badge ${REP.has(kn)?'ok':NOREP.has(kn)?'bad':'info'}">${esc(L[r.estado])}</span></td><td class="num hm">${fmtDur(diff(r.ent,r.sal||r.fin))}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted" style="text-align:center;padding:16px">Sin órdenes.</td></tr>';
+}
+
+/* ==================== 3. SALA DE CONTROL ==================== */
+function buildSalaSucList(){
+  const sucs=[...new Set(rows.map(r=>r.suc))].sort((a,b)=>L[a].localeCompare(L[b],'es'));
+  $('sSucList').innerHTML=`<label class="opt"><input type="checkbox" id="sSucAll" ${salaSucSel.size>=sucs.length?'checked':''}><b>Todas</b></label>`
+    +sucs.map(k=>`<label class="opt"><input type="checkbox" class="s-sk" value="${esc(k)}" ${salaSucSel.has(k)?'checked':''}>${esc(L[k])}</label>`).join('');
+  updateSalaSucSum(sucs.length);
+}
+function updateSalaSucSum(tot){
+  const n=salaSucSel.size;
+  $('sSucSum').textContent=n>=tot?'Todas':(n===0?'Ninguna':(n===1?L[[...salaSucSel][0]]:n+' sel.'));
+}
+function renderSala(){
+  const vivas=rows.filter(r=>!esEntregada(r)&&(!salaSucSel.size||salaSucSel.has(r.suc)));
+  const chq=vivas.filter(r=>normArea(r.area)==='ENTRADA').map(r=>({r,m:evaluarPlazoOrden(r)})).sort((a,b)=>b.m.rank-a.m.rank||b.m.dias-a.m.dias);
+  const sal=vivas.filter(r=>normArea(r.area)==='SALIDA').map(r=>({r,m:evaluarPlazoOrden(r)})).sort((a,b)=>b.m.rank-a.m.rank||b.m.dias-a.m.dias);
+  const enTec=vivas.filter(r=>!['ENTRADA','SALIDA','ENTREGA'].includes(normArea(r.area)));
+
+  const cntC=(arr,c)=>arr.filter(x=>x.m.c===c).length;
+  $('sChqCnt').innerHTML=`<span class="s-cn ok">${cntC(chq,'ok')}</span><span class="s-cn warn">${cntC(chq,'warn')}</span><span class="s-cn bad">${cntC(chq,'bad')}</span><span class="muted" style="margin-left:3px;font-weight:700">Tot ${chq.length}</span>`;
+  $('sSalCnt').textContent=sal.length;
+
+  const cardItem=({r,m},et)=>`<div class="s-it ${m.c}"><div class="t"><b>#${esc(r.orden)} <span class="mut">${esc(L[r.modelo])}</span></b><span class="s-pl2 ${m.c}">${m.ico} ${m.txt}</span></div><div class="mut">${esc(L[r.suc])} · ${esc(L[r.estado])}</div><div class="mut">${et} ${dfmt(m.iniDate)} · ${m.lim?`<b>Lím ${pad(m.lim.getDate())}/${pad(m.lim.getMonth()+1)}</b> (${m.plazo}d)`:'Sin plazo'}</div></div>`;
+  $('sChqList').innerHTML=chq.map(x=>cardItem(x,'Ingresó')).join('')||'<p class="muted">Sin equipos en Entrada/Chequeo.</p>';
+  $('sSalList').innerHTML=sal.map(x=>cardItem(x,'Salió')).join('')||'<p class="muted">Sin equipos en Salida.</p>';
+
+  const q=$('sTecQ').value.trim().toLowerCase(), tecInfo={};
+  rows.forEach(r=>{if(r.tec==='SIN TÉCNICO')return;if(!tecInfo[r.tec])tecInfo[r.tec]={k:r.tec,suc:r.suc,ordenes:[]};if(salaSucSel.has(r.suc))tecInfo[r.tec].suc=r.suc});
+  enTec.forEach(r=>{if(!tecInfo[r.tec])tecInfo[r.tec]={k:r.tec,suc:r.suc,ordenes:[]};tecInfo[r.tec].ordenes.push(r)});
+
+  const cerrados=Object.values(salaTecUI).filter(v=>v==='cerrado').length;
+  $('sRestoreTec').classList.toggle('hide',cerrados===0);
+
+  const tecList=Object.values(tecInfo).filter(t=>{
+    if(salaTecUI[t.k]==='cerrado')return false;
+    if(salaSucSel.size&&!salaSucSel.has(t.suc)&&t.ordenes.length===0)return false;
+    if(q&&!L[t.k].toLowerCase().includes(q))return false;
+    return true;
+  }).sort((a,b)=>{const pa=salaTecUI[a.k]==='pausa'?1:0,pb=salaTecUI[b.k]==='pausa'?1:0;return(pa-pb)||(a.ordenes.length-b.ordenes.length)||L[a.k].localeCompare(L[b.k],'es')});
+
+  const libres=tecList.filter(t=>t.ordenes.length===0).length;
+  $('sTecSum').textContent=`${tecList.length} téc · ${libres} libres · ${enTec.length} activos`;
+  $('sInfo').textContent=`Taller: ${vivas.length} (Ent: ${chq.length} · Téc: ${enTec.length} · Sal: ${sal.length})`;
+
+  $('sTecGrid').innerHTML=tecList.map(t=>{
+    const ords=t.ordenes, estSet=[...new Set(ords.map(o=>o.estado))];
+    const pills=estSet.map(ek=>{const sub=ords.filter(o=>o.estado===ek);const w=sub.map(evaluarPlazoOrden).sort((a,b)=>b.rank-a.rank)[0];return`<span class="${w.c}">${esc(L[ek])} ${sub.length}</span>`});
+    const isP=salaTecUI[t.k]==='pausa';
+    return`<div class="s-tc${ords.length?'':' libre'}${isP?' paused':''}" data-open-stec="${esc(t.k)}"><div class="s-hd"><div class="s-av">${ini(L[t.k])}</div><div style="flex:1;min-width:0"><div class="s-nm">${esc(L[t.k])}</div><div class="muted" style="font-size:10px">${esc(L[t.suc])}</div></div><div class="s-cnt">${ords.length}</div></div>${pills.length?`<div class="s-st">${pills.join('')}</div>`:'<div class="s-free">DISPONIBLE · 0 EQUIPOS</div>'}<div class="s-acts">${isP?`<button type="button" class="s-tbtn cont" data-stact="continuar" data-tk="${esc(t.k)}">▶ Continuar</button>`:`<button type="button" class="s-tbtn" data-stact="pausa" data-tk="${esc(t.k)}">⏸ Pausa</button>`}<button type="button" class="s-tbtn cls" data-stact="cerrar" data-tk="${esc(t.k)}">✕ Cerrar</button></div></div>`;
+  }).join('')||'<p class="muted">Sin técnicos para mostrar.</p>';
+
+  $('sEstCount').textContent=`${estadosReglas.length} reglas`;
+  $('sEstBody').innerHTML=estadosReglas.map(r=>`<tr><td><b>${esc(r.id)}</b></td><td><span class="badge info">${esc(r.area)}</span></td><td><b>${esc(r.estado)}</b></td><td class="num">${r.plazoDias!=null?`<b>${r.plazoDias} d</b>`:'<span class="badge neut">Sin plazo</span>'}</td><td class="muted">${esc(r.desde||'—')}</td></tr>`).join('')||'<tr><td colspan="5" class="muted" style="text-align:center;padding:16px">Sin reglas.</td></tr>';
+  $('sPolCount').textContent=`${politicas.length} políticas`;
+  $('sPolBody').innerHTML=politicas.map(p=>`<tr><td><b>${esc(p.marca)}</b></td><td>${esc(p.modelo)}</td><td class="num">${p.doa} d</td><td class="num">${p.equipo} d</td><td class="num">${p.acc} d</td></tr>`).join('')||'<tr><td colspan="5" class="muted" style="text-align:center;padding:16px">Sin políticas.</td></tr>';
+}
+
+$('sTecGrid').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-stact]');
+  if(btn){e.stopPropagation();const tk=btn.dataset.tk,a=btn.dataset.stact;salaTecUI[tk]=a==='pausa'?'pausa':(a==='cerrar'?'cerrado':'activo');renderSala();return}
+  const card=e.target.closest('[data-open-stec]');if(!card)return;
+  const tk=card.dataset.openStec;
+  const list=rows.filter(r=>!esEntregada(r)&&r.tec===tk&&!['ENTRADA','SALIDA','ENTREGA'].includes(normArea(r.area))).map(r=>({r,m:evaluarPlazoOrden(r)})).sort((a,b)=>b.m.rank-a.m.rank||b.m.dias-a.m.dias);
+  const html=list.map(({r,m})=>`<div class="s-od ${m.c}"><div><b>#${esc(r.orden)} · ${esc(L[r.marca])} ${esc(L[r.modelo])}</b></div><div style="text-align:right"><span class="s-pl2 ${m.c}" style="font-size:12px;padding:3px 10px">${m.ico} ${m.lab} · ${m.txt}</span></div><div>Área: <b>${esc(r.area||'—')}</b> · Estado: <b>${esc(L[r.estado])}</b></div><div>Fecha base: ${dfmt(m.iniDate)} (${m.dias} d)</div><div>Plazo Estados: <b>${m.plazo!=null?m.plazo+' días':'Sin plazo'}</b> ${m.lim?`· Lím: <b>${pad(m.lim.getDate())}/${pad(m.lim.getMonth()+1)}</b>`:''}</div><div>Sucursal: <b>${esc(L[r.suc])}</b> · Presup.: <b>${money(r.presupuesto)}</b></div><div class="w">Trabajo: ${esc(r.hecho||'—')}</div><div class="w">Repuestos / Servicios: ${r.items.length?r.items.map(i=>`${esc(i.desc)}${i.precio?' ('+money(i.precio)+')':''}`).join(' · '):'—'}</div></div>`).join('')||'<p style="font-size:14px;color:var(--muted);padding:16px">Técnico libre (0 equipos activos).</p>';
+  openCustomModal(`${L[tk]} · ${list.length} equipo(s) activo(s)`,html);
+});
+
+/* ==================== 4. REPUESTOS ==================== */
+function renderRepuestos(){
+  const per=$('rpPeriodo').value,tc=$('rpTipoCobro').value,ma=$('rpMarca').value,mo=$('rpModelo').value,tec=$('rpTec').value,q=$('rpQ').value.trim().toLowerCase();
+  const now=Date.now(),curYear=new Date().getFullYear(),flat=[],ordMap=new Map();
+  rows.forEach(r=>{
+    if(ma&&r.marca!==ma)return;if(mo&&r.modelo!==mo)return;if(tec&&r.tec!==tec)return;
+    if(per!=='all'){const d=r.ent||r.apr||r.sal;if(!d)return;const age=now-d.getTime();if(per==='hoy'&&age>DAY)return;if(per==='7d'&&age>7*DAY)return;if(per==='30d'&&age>30*DAY)return;if(per==='anio'&&d.getFullYear()!==curYear)return}
+    r.items.forEach(it=>{
+      if(tc==='garantia'&&!it.garantia)return;if(tc==='cobrado'&&(it.garantia||it.isMO))return;if(tc==='mo'&&!it.isMO)return;
+      if(q&&!`${r.orden} ${L[r.marca]} ${L[r.modelo]} ${it.sap} ${it.desc} ${L[r.tec]}`.toLowerCase().includes(q))return;
+      flat.push({r,it});
+      if(!ordMap.has(r.orden)) ordMap.set(r.orden,r.presupuesto);
+    });
+  });
+  const totUsos=flat.length,totGar=flat.filter(x=>x.it.garantia&&!x.it.isMO).length,totCob=flat.filter(x=>!x.it.garantia&&!x.it.isMO).length,totMO=flat.filter(x=>x.it.isMO).length;
+  const valCatCob=flat.filter(x=>!x.it.garantia&&!x.it.isMO).reduce((s,x)=>s+x.it.precio,0);
+  const totPres=[...ordMap.values()].reduce((s,v)=>s+v,0);
+
+  $('rpCount').textContent=`${totUsos} ítems en ${ordMap.size} órdenes`;
+  $('rpKpis').innerHTML=
+    kpi('Ítems registrados',totUsos,'Repuestos + Servicios','')+
+    kpi('Rep. en Garantía',totGar,'S/ 0.00 al cliente','warn')+
+    kpi('Rep. Fuera Garantía',totCob,'Catálogo C/IGV: '+money(valCatCob),'ok')+
+    kpi('Servicios / Adic.',totMO,'Mano de obra y planes','info')+
+    kpi('Total Órdenes',money(totPres),'Suma Presupuesto real','purple');
+
+  $('rpBody').innerHTML=flat.slice(0,250).map(({r,it})=>`<tr><td>${fdShort(r.ent||r.apr||r.sal)}</td><td><b>#${esc(r.orden)}</b></td><td>${esc(L[r.marca])} ${esc(L[r.modelo])}</td><td>${esc(it.sap||'—')}</td><td>${esc(it.desc)}</td><td><span class="badge ${it.isMO?'info':(it.garantia?'warn':'ok')}">${it.isMO?(it.tipoItem||'Servicio'):(it.garantia?'Garantía':'Fuera Gar.')}</span></td><td class="num">${it.precio>0?money(it.precio):'—'}</td><td class="num"><b>${money(r.presupuesto)}</b></td></tr>`).join('')||'<tr><td colspan="8" class="muted" style="text-align:center;padding:16px">Sin repuestos con estos filtros.</td></tr>';
+
+  const agg={};
+  flat.forEach(({it})=>{const o=agg[it.desc]||(agg[it.desc]={desc:it.desc,n:0,rev:0,isMO:it.isMO});o.n++;if(!it.garantia)o.rev+=it.precio});
+  const top=Object.values(agg).sort((a,b)=>b.n-a.n).slice(0,15), mx=Math.max(1,...top.map(x=>x.n));
+  $('rpTopChart').innerHTML=top.map(x=>`<div class="row-bar"><div class="rb-top"><span>${esc(x.desc)}</span><b>${x.n} usos · ${money(x.rev)}</b></div><div class="rb-track ${x.isMO?'':'ok'}"><i style="width:${(x.n/mx*100).toFixed(1)}%"></i></div></div>`).join('')||'<p class="muted">Sin datos.</p>';
+}
+
+/* ==================== 5. AUDITORÍA ==================== */
+function getAudItems(){
+  return rows.filter(r=>!esEntregada(r)&&!dismissed.has(r.orden)).map(r=>{
+    const ev=evaluarPlazoOrden(r);
+    const sCnt=r.serie&&r.serie.indexOf('@')===-1?(serieCount[K(r.serie)]||1):1;
+    const dCnt=r.dni?(dniCount[r.dni]||1):1;
+    const isDniDiff=Boolean(r.dni&&dniNames[r.dni]&&dniNames[r.dni].size>1);
+    const isCrit=ev.c==='bad', isWarn=ev.c==='warn', isReinc=sCnt>=2, isCli=dCnt>=2, isAnom=r.anomalias.length>0, isWait=WAIT.has(norm(L[r.estado]));
+
+    let sev='ok', sevScore=1;
+    if(isCrit||isReinc||isDniDiff){sev='bad';sevScore=3}
+    else if(isWarn||isAnom||isCli||isWait){sev='warn';sevScore=2}
+
+    const alerts=[];
+    if(isDniDiff) alerts.push({txt:`⚠ DNI ${r.dni} nombres distintos`,cls:'bad'});
+    if(isCrit) alerts.push({txt:`✕ ${ev.txt} (${ev.plazo}d)`,cls:'bad'});
+    else if(isWarn) alerts.push({txt:`! ${ev.txt} (${ev.dias}/${ev.plazo}d)`,cls:'warn'});
+    if(isReinc) alerts.push({txt:`🔁 ${sCnt}ª vez (Serie)`,cls:'purple'});
+    if(isCli) alerts.push({txt:`👤 DNI recurrente (${dCnt})`,cls:'warn'});
+    r.anomalias.forEach(a=>alerts.push({txt:`⚠ ${a}`,cls:'warn'}));
+    if(isWait&&!isCrit) alerts.push({txt:`⏳ ${L[r.estado]}`,cls:'info'});
+    if(!alerts.length) alerts.push({txt:ev.plazo?`En plazo (${ev.dias}/${ev.plazo}d)`:'Sin plazo',cls:ev.plazo?'ok':'neut'});
+
+    return {r,ev,dias:ev.dias,sCnt,dCnt,isDniDiff,isCrit,isWarn,isReinc,isCli,isAnom,isWait,sev,sevScore,alerts};
+  }).sort((a,b)=>(b.sevScore-a.sevScore)||(b.dias-a.dias));
+}
+
+function renderAuditoria(){
+  const all=getAudItems();
+  const nBadge=all.filter(x=>x.sev==='bad'||x.isAnom).length;
+  $('tabAudBadge').textContent=nBadge;
+  $('tabAudBadge').style.display=nBadge?'inline-flex':'none';
+
+  const f=$('aFiltro').value,s=$('aSuc').value,tc=$('aTec').value,q=$('aSearch').value.trim().toLowerCase();
+  const base=all.filter(x=>(!s||x.r.suc===s)&&(!tc||x.r.tec===tc)&&(!q||`${x.r.orden} ${L[x.r.tec]} ${L[x.r.marca]} ${L[x.r.modelo]} ${x.r.serie} ${x.r.cliente} ${x.r.dni}`.toLowerCase().includes(q)));
+
+  const nAll=base.length,nCrit=base.filter(x=>x.isCrit).length,nReinc=base.filter(x=>x.isReinc).length;
+  const nCli=base.filter(x=>x.isCli).length,nDniDiff=base.filter(x=>x.isDniDiff).length,nAnom=base.filter(x=>x.isAnom).length;
+
+  $('aKpis').innerHTML=
+    kpi('Activos taller',nAll,'Sin entregar','',`data-af="all" class="kpi click ${f==='all'?'selected':''}"`)+
+    kpi('Vencidos (≥100%)',nCrit,'Superan Estados','bad',`data-af="crit" class="kpi bad click ${f==='crit'?'selected':''}"`)+
+    kpi('Reincidencia',nReinc,'Serie repetida','purple',`data-af="reinc" class="kpi purple click ${f==='reinc'?'selected':''}"`)+
+    kpi('Mismo DNI',nCli,'2+ órdenes','warn',`data-af="cli" class="kpi warn click ${f==='cli'?'selected':''}"`)+
+    kpi('DNI distinto',nDniDiff,'Alerta identidad','bad',`data-af="dnidiff" class="kpi bad click ${f==='dnidiff'?'selected':''}"`)+
+    kpi('Datos faltantes',nAnom,'Revisar Excel','warn',`data-af="anom" class="kpi warn click ${f==='anom'?'selected':''}"`);
+
+  const vis=base.filter(x=>{
+    if(f==='crit')return x.isCrit;if(f==='warn')return x.isWarn;if(f==='reinc')return x.isReinc;
+    if(f==='cli')return x.isCli;if(f==='dnidiff')return x.isDniDiff;if(f==='anom')return x.isAnom;if(f==='wait')return x.isWait;
+    return true;
+  });
+
+  $('aCount').textContent=`${vis.length} alertas`+(dismissed.size?` · ${dismissed.size} desc.`:'');
+  $('aRestore').classList.toggle('hide',dismissed.size===0);
+
+  const cBad=base.filter(x=>x.sev==='bad').length,cWarn=base.filter(x=>x.sev==='warn').length,cOk=base.filter(x=>x.sev==='ok').length;
+  const tot=Math.max(1,cBad+cWarn+cOk),pBad=cBad/tot*100,pWarn=cWarn/tot*100,pOk=cOk/tot*100;
+  $('aDonut').innerHTML=`<svg width="72" height="72" viewBox="0 0 36 36" style="flex-shrink:0"><circle cx="18" cy="18" r="14" fill="none" stroke="var(--surface-2)" stroke-width="5"/><circle cx="18" cy="18" r="14" fill="none" stroke="var(--bad)" stroke-width="5" stroke-dasharray="${pBad} ${100-pBad}" stroke-dashoffset="25"/><circle cx="18" cy="18" r="14" fill="none" stroke="var(--warn)" stroke-width="5" stroke-dasharray="${pWarn} ${100-pWarn}" stroke-dashoffset="${25-pBad}"/><circle cx="18" cy="18" r="14" fill="none" stroke="var(--ok)" stroke-width="5" stroke-dasharray="${pOk} ${100-pOk}" stroke-dashoffset="${25-pBad-pWarn}"/><text x="18" y="20.5" text-anchor="middle" fill="var(--head-text)" font-size="8" font-weight="800">${nAll}</text></svg><div class="donut-leg"><div><span><i style="background:var(--bad)"></i>Crítico</span><b>${cBad}</b></div><div><span><i style="background:var(--warn)"></i>Atención</span><b>${cWarn}</b></div><div><span><i style="background:var(--ok)"></i>Normal</span><b>${cOk}</b></div></div>`;
+
+  const tMap={};base.forEach(x=>tMap[x.r.tec]=(tMap[x.r.tec]||0)+1);
+  const tArr=Object.entries(tMap).sort((a,b)=>b[1]-a[1]).slice(0,5),mxT=Math.max(1,...tArr.map(x=>x[1]));
+  $('aTecChart').innerHTML=tArr.map(([k,v])=>`<div class="row-bar"><div class="rb-top"><span>${esc(L[k])}</span><b>${v}</b></div><div class="rb-track"><i style="width:${(v/mxT*100).toFixed(1)}%"></i></div></div>`).join('')||'<p class="muted">Sin activos.</p>';
+
+  const mot=[['Vencidos (≥100%)',nCrit,'bad'],['Datos incompletos',nAnom,'warn'],['Reincidencia Serie',nReinc,'purple'],['Cliente / DNI (2+)',nCli,'warn']];
+  const mxMot=Math.max(1,...mot.map(x=>x[1]));
+  $('aMotChart').innerHTML=mot.map(([l,v,c])=>`<div class="row-bar"><div class="rb-top"><span>${l}</span><b>${v}</b></div><div class="rb-track ${c}"><i style="width:${(v/mxMot*100).toFixed(1)}%"></i></div></div>`).join('');
+
+  $('aBody').innerHTML=vis.map(x=>`<tr><td style="text-align:center"><span class="sev-dot ${x.sev}"></span></td><td><b>#${esc(x.r.orden)}</b></td><td style="white-space:nowrap">${fdShort(x.ev.iniDate)} · <b style="color:${x.isCrit?'var(--bad)':'var(--head-text)'}">${x.dias}d${x.ev.plazo?'/'+x.ev.plazo+'d':''}</b></td><td>${esc(L[x.r.tec])}</td><td><b>${esc(L[x.r.marca])} ${esc(L[x.r.modelo])}</b><br><span class="muted">${esc(x.r.serie||'Sin serie')}</span></td><td class="hm"><b>${esc(x.r.cliente)}</b><br><span class="muted">${x.r.dni?'Doc: '+esc(x.r.dni):'Sin doc.'}</span></td><td><div class="badges">${x.alerts.map(a=>`<span class="badge ${a.cls}">${esc(a.txt)}</span>`).join('')}</div></td><td><span class="badge info">${esc(x.r.area||'—')} · ${esc(L[x.r.estado])}</span></td><td class="num"><button type="button" class="del-btn" data-del="${esc(x.r.orden)}">✕</button></td></tr>`).join('')||'<tr><td colspan="9" class="muted" style="text-align:center;padding:16px">Sin alertas activas.</td></tr>';
+  $('aClearVis').onclick=()=>{vis.forEach(x=>dismissed.add(x.r.orden));renderAuditoria()};
+}
+
+/* ==================== SINCRONIZACIÓN MODO FOTO CIFRADO (0 CUOTA POR F5) ==================== */
+function mostrarLogin(msg){
+  if(autoRefreshTimer){clearInterval(autoRefreshTimer);autoRefreshTimer=null}
+  $('appRoot').classList.add('hide');
+  $('loginWrap').classList.remove('hide');
+  $('lErr').textContent=msg||'';
+  $('lBtn').disabled=false;
+  $('lBtn').textContent='Ingresar al Panel';
+}
+
+async function cargarDatosNube(){
+  if(cargandoDatos || !sesionWeb || !sesionWeb.dataUrl || !sesionWeb.dataKey) return;
+  cargandoDatos=true;
+  $('btnRefresh').disabled=true;
+  $('btnRefresh').textContent='⏳';
+
+  try{
+    const resp=await fetch(sesionWeb.dataUrl+'?v='+Date.now(), {cache:'no-store'});
+    if(!resp.ok) throw new Error('No se pudo descargar datos.enc.json (HTTP '+resp.status+')');
+    const envuelto=await resp.json();
+    const payload=await descifrarJsonWeb(envuelto, sesionWeb.dataKey);
+    if(!payload || !payload.ok) throw new Error('Archivo de datos inválido.');
+    $('loginWrap').classList.add('hide');
+    $('appRoot').classList.remove('hide');
+    ingest(payload);
+    aplicarResolucionPantalla(leerCfgResolucion());
+  }catch(err){
+    $('syncBadge').textContent='Sin conexión';
+    if($('appRoot').classList.contains('hide')){
+      mostrarLogin('Error cargando datos: '+(err&&err.message?err.message:err));
+    }
+  }finally{
+    cargandoDatos=false;
+    $('btnRefresh').disabled=false;
+    $('btnRefresh').textContent='↻';
+  }
+}
+
+function iniciarAutoRefresco(){
+  if(autoRefreshTimer) clearInterval(autoRefreshTimer);
+  autoRefreshTimer=setInterval(()=>cargarDatosNube(), AUTO_REFRESH_MS);
+}
+
+$('loginForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  activarAntiApagado();
+  const u=$('lUser').value.trim(), p=$('lPass').value.trim();
+  $('lErr').textContent=''; $('lBtn').disabled=true; $('lBtn').textContent='Validando...';
+  try{
+    const res=await llamarLoginApi(u, p);
+    if(res && res.ok && res.dataKey && res.dataUrl){
+      sesionWeb={usuario:res.usuario||u, dataKey:res.dataKey, dataUrl:res.dataUrl};
+      guardarSesionLocal(sesionWeb);
+      $('lBtn').textContent='Descifrando panel...';
+      iniciarAutoRefresco();
+      await cargarDatosNube();
+    }else{
+      $('lBtn').disabled=false; $('lBtn').textContent='Ingresar al Panel';
+      $('lErr').textContent=(res&&res.msg)||'Usuario o contraseña incorrectos.';
+    }
+  }catch(err){
+    $('lBtn').disabled=false; $('lBtn').textContent='Ingresar al Panel';
+    $('lErr').textContent='Error: '+(err&&err.message?err.message:err);
+  }
+});
+
+$('btnLogout').onclick=()=>{
+  detenerModoTv();
+  sesionWeb=null;
+  borrarSesionLocal();
+  $('lPass').value='';
+  mostrarLogin('');
+};
+$('btnRefresh').onclick=()=>cargarDatosNube();
+
+/* ==================== EVENTOS UI (PC + MÓVIL + TEMA PERSISTENTE) ==================== */
+document.querySelectorAll('[data-toggle-bar]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const bar=$(btn.dataset.toggleBar);
+    if(!bar) return;
+    const abierto=bar.classList.toggle('open');
+    const sp=btn.querySelector('.muted');
+    if(sp) sp.textContent=abierto?'Tocar para ocultar ▴':'Tocar para abrir ▾';
+  });
+});
+
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.tab;
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
+  document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==t);
+  if(t==='sala') renderSala();
+});
+$('salaSubNav').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-sp]');if(!b)return;
+  const sp=b.dataset.sp;
+  $('salaSubNav').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  ['live','estados','politicas'].forEach(id=>$('sp-'+id).classList.toggle('hide',id!==sp));
+});
+$('sSucList').addEventListener('change',e=>{
+  if(e.target.id==='sSucAll') document.querySelectorAll('.s-sk').forEach(c=>c.checked=e.target.checked);
+  salaSucSel=new Set([...document.querySelectorAll('.s-sk:checked')].map(c=>c.value));
+  const tot=document.querySelectorAll('.s-sk').length;
+  if($('sSucAll')) $('sSucAll').checked=salaSucSel.size===tot;
+  updateSalaSucSum(tot); renderSala();
+});
+$('sTecQ').addEventListener('input',renderSala);
+$('sRestoreTec').onclick=()=>{Object.keys(salaTecUI).forEach(k=>{if(salaTecUI[k]==='cerrado')salaTecUI[k]='activo'});renderSala()};
+
+$('rMarca').addEventListener('change',()=>{updateRModel();renderResumen()});
+['rFecha','rDesde','rHasta','rMes','rAnio','rSuc','rTec','rTipo','rModelo'].forEach(id=>$(id).addEventListener('change',renderResumen));
+$('rClear').onclick=()=>{['rFecha','rDesde','rHasta','rMes','rAnio','rSuc','rTec','rTipo','rMarca','rModelo'].forEach(id=>$(id).value=id==='rFecha'?'all':'');updateRModel();renderResumen()};
+$('btnCompare').onclick=()=>{compareMode=!compareMode;$('btnCompare').classList.toggle('active',compareMode);$('resNormal').classList.toggle('hide',compareMode);$('resCompare').classList.toggle('hide',!compareMode);renderResumen()};
+$('cModo').addEventListener('change',()=>{populateCompareSelectors();renderCompare()});
+['cPerA','cPerB'].forEach(id=>$(id).addEventListener('change',renderCompare));
+
+['rkFecha','rkDDia','rkDDesde','rkDHasta','rkDMes','rkSuc','rkTipo','rkMarca','rkModelo','rkEstado'].forEach(id=>$(id).addEventListener('change',renderRanking));
+$('rkTecList').addEventListener('change',e=>{if(e.target.type==='checkbox'){e.target.checked?RKF.tec.add(e.target.value):RKF.tec.delete(e.target.value);renderRanking()}});
+$('rkClear').onclick=()=>{$('rkFecha').value='all';['rkDDia','rkDDesde','rkDHasta','rkDMes','rkSuc','rkTipo','rkMarca','rkModelo','rkEstado'].forEach(id=>$(id).value='');RKF.tec.clear();document.querySelectorAll('#rkTecList input').forEach(i=>i.checked=false);renderRanking()};
+
+['rpPeriodo','rpTipoCobro','rpMarca','rpModelo','rpTec'].forEach(id=>$(id).addEventListener('change',renderRepuestos));
+$('rpQ').addEventListener('input',renderRepuestos);
+$('rpClear').onclick=()=>{['rpPeriodo','rpTipoCobro'].forEach(id=>$(id).value='all');['rpMarca','rpModelo','rpTec','rpQ'].forEach(id=>$(id).value='');renderRepuestos()};
+
+['aFiltro','aSuc','aTec'].forEach(id=>$(id).addEventListener('change',renderAuditoria));
+$('aSearch').addEventListener('input',renderAuditoria);
+$('aKpis').addEventListener('click',e=>{const c=e.target.closest('[data-af]');if(c){$('aFiltro').value=c.dataset.af;renderAuditoria()}});
+$('aBody').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){dismissed.add(b.dataset.del);renderAuditoria()}});
+$('aRestore').onclick=()=>{dismissed.clear();renderAuditoria()};
+
+$('expandAll').onclick=()=>{
+  activarAntiApagado();
+  if(document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.();
+};
+document.addEventListener('fullscreenchange',()=>{
+  $('expandAll').textContent=document.fullscreenElement?'✕ Salir':'⛶ Pantalla';
+  setTimeout(()=>aplicarResolucionPantalla(leerCfgResolucion()), 150);
+  setTimeout(()=>aplicarResolucionPantalla(leerCfgResolucion()), 500);
+});
+
+function aplicarTema(tema){
+  document.documentElement.dataset.theme=tema;
+  try{localStorage.setItem('ges_theme_qtc',tema)}catch(_){}
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content',tema==='dark'?'#090f1a':'#1e3a8a');
+}
+try{const tGuardado=localStorage.getItem('ges_theme_qtc');if(tGuardado==='dark'||tGuardado==='light')aplicarTema(tGuardado)}catch(_){}
+$('theme').onclick=()=>aplicarTema(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+const tick=()=>{$('clock').textContent=new Date().toLocaleString('es-PE',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})};
+tick(); setInterval(tick,1000);
+
+/* ==================== MODO TV TALLER (ROTACIÓN SALA <-> RANKING) ==================== */
+let tvActive = false, tvTickTimer = null, tvSecLeft = 35, tvIdx = 0;
+const TV_INTERVAL_SEC = 35;
+const TV_VISTAS = [
+  { tab: 'sala',    nombre: 'Sala de Control' },
+  { tab: 'ranking', nombre: 'Ranking Técnico' }
+];
+
+function aplicarVistaTv(vista) {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === vista.tab));
+  document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== vista.tab);
+  if (vista.tab === 'sala') {
+    ['live', 'estados', 'politicas'].forEach(id => $('sp-' + id).classList.toggle('hide', id !== 'live'));
+    renderSala();
+  } else {
+    renderRanking();
+  }
+}
+
+function actualizarPillTv() {
+  const actual = TV_VISTAS[tvIdx];
+  const sig = TV_VISTAS[(tvIdx + 1) % TV_VISTAS.length];
+  $('tvExitBtn').textContent = `📺 TV: ${actual.nombre} · Cambia a ${sig.nombre} en ${tvSecLeft}s · Salir (ESC)`;
+}
+
+function iniciarModoTv() {
+  activarAntiApagado();
+  tvActive = true;
+  tvIdx = 0;
+  tvSecLeft = TV_INTERVAL_SEC;
+  document.body.classList.add('tv-mode');
+  $('tvFloatBar').classList.remove('hide');
+  aplicarVistaTv(TV_VISTAS[0]);
+  actualizarPillTv();
+  document.documentElement.requestFullscreen?.().catch?.(() => {});
+  setTimeout(() => aplicarResolucionPantalla(leerCfgResolucion()), 200);
+
+  if (tvTickTimer) clearInterval(tvTickTimer);
+  tvTickTimer = setInterval(() => {
+    tvSecLeft--;
+    if (tvSecLeft <= 0) {
+      tvIdx = (tvIdx + 1) % TV_VISTAS.length;
+      tvSecLeft = TV_INTERVAL_SEC;
+      aplicarVistaTv(TV_VISTAS[tvIdx]);
+    }
+    actualizarPillTv();
+  }, 1000);
+}
+
+function detenerModoTv() {
+  if (!tvActive) return;
+  tvActive = false;
+  if (tvTickTimer) { clearInterval(tvTickTimer); tvTickTimer = null; }
+  document.body.classList.remove('tv-mode');
+  $('tvFloatBar').classList.add('hide');
+  if (document.fullscreenElement) document.exitFullscreen?.().catch?.(() => {});
+  setTimeout(() => aplicarResolucionPantalla(leerCfgResolucion()), 200);
+}
+
+$('btnTvMode').onclick = () => iniciarModoTv();
+$('tvExitBtn').onclick = () => detenerModoTv();
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && tvActive) detenerModoTv(); });
+
+const savedSess=leerSesionLocal();
+if(savedSess && savedSess.dataKey && savedSess.dataUrl){
+  sesionWeb=savedSess;
+  iniciarAutoRefresco();
+  cargarDatosNube();
+}
+</script>
+</body>
+</html>
