@@ -14,7 +14,6 @@
 :root{
   --qtc-purple:#843195; --qtc-orange:#f46317; --qtc-gold:#fcb813;
   --qtc-grad:linear-gradient(90deg,#843195 0%,#f46317 52%,#fcb813 100%);
-  /* Modo Claro (Predeterminado - Alto contraste limpio sobre blanco) */
   --bg:#d8e4f3;
   --bg-grad:linear-gradient(180deg,#d3e0f2 0%,#dfe9f6 100%);
   --surface:#ffffff;
@@ -34,8 +33,8 @@
   --info:#2563eb;
   --purple:#843195;
   --logo-sub:#5c6878;
-  --shadow:0 2px 8px rgba(15,37,74,.07);
-  --card-shadow:0 1px 4px rgba(15,37,74,.08);
+  --shadow:0 1px 4px rgba(15,37,74,.08);
+  --card-shadow:0 1px 3px rgba(15,37,74,.07);
   --r:10px;
   color-scheme:light;
 }
@@ -59,8 +58,8 @@
   --info:#3b82f6;
   --purple:#c084fc;
   --logo-sub:#cbd5e1;
-  --shadow:0 4px 16px rgba(0,0,0,.35);
-  --card-shadow:0 2px 6px rgba(0,0,0,.3);
+  --shadow:0 2px 8px rgba(0,0,0,.32);
+  --card-shadow:0 1px 4px rgba(0,0,0,.28);
   color-scheme:dark;
 }
 
@@ -72,92 +71,88 @@ button,select,input,summary{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 [hidden],.hide{display:none!important}
 
-/* ==================== ESCENARIO ESCALABLE TV ==================== */
+/* ==================== ESCENARIO ESCALABLE TV (LIVIANO, SIN FRANJA NEGRA) ==================== */
 #qtc-stage{width:100%;height:100%;background:var(--bg-grad)}
 html.qtc-scaled,body.qtc-scaled{overflow:hidden!important;width:100%!important;height:100%!important;background:var(--bg)!important}
 html.qtc-scaled #qtc-stage{position:fixed;transform-origin:0 0;overflow:hidden;background:var(--bg-grad)}
 html.qtc-scaled .app{height:100%!important;max-width:none!important;margin:0!important}
 
 /* ==================== LOGIN CORPORATIVO QTC ==================== */
-.login-wrap{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 18% 20%,rgba(132,49,149,.16),transparent 42%),radial-gradient(circle at 85% 80%,rgba(244,99,23,.14),transparent 44%),var(--bg-grad);display:grid;place-items:center;padding:16px}
-.login-card{width:100%;max-width:390px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 24px 22px;box-shadow:0 22px 55px rgba(15,37,74,.18);display:flex;flex-direction:column;gap:13px;position:relative;overflow:hidden}
+.login-wrap{position:fixed;inset:0;z-index:200;background:var(--bg-grad);display:grid;place-items:center;padding:16px}
+.login-card{width:100%;max-width:390px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 22px 20px;box-shadow:0 12px 32px rgba(15,37,74,.18);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
 .login-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--qtc-grad)}
 .login-brand{display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line-soft)}
-.login-brand svg{height:58px;width:auto}
+.login-brand svg{height:54px;width:auto}
 .login-brand .sub{font-size:12px;font-weight:700;color:var(--info);letter-spacing:.3px}
-.login-brand p{font-size:11px;color:var(--muted)}
+.login-brand p{font-size:11px;color:var(--muted);text-align:center}
 .l-field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;color:var(--muted)}
 .l-field input{height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);font-size:14px;color:var(--text)}
 .l-field input:focus{border-color:var(--accent);background:var(--surface)}
 .l-err{font-size:11.5px;font-weight:700;color:var(--bad);min-height:16px}
-.l-btn{height:42px;border-radius:9px;border:0;background:linear-gradient(90deg,#1d4ed8 0%,#2563eb 100%);color:#ffffff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 6px 16px rgba(37,99,235,.3);transition:.15s}
-.l-btn:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
+.l-btn{height:42px;border-radius:9px;border:0;background:linear-gradient(90deg,#1d4ed8 0%,#2563eb 100%);color:#ffffff;font-weight:800;font-size:14px;cursor:pointer}
 .l-btn:disabled{opacity:.55;cursor:wait}
 
 /* ==================== LAYOUT PRINCIPAL ==================== */
 .app{width:100%;height:100%;display:flex;flex-direction:column;gap:7px;padding:7px;max-width:1920px;margin:0 auto}
-header{flex:0 0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:7px 12px 6px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+header{flex:0 0 auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:7px 11px 6px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 header::before{content:"";position:absolute;top:0;left:0;right:0;height:3.5px;background:var(--qtc-grad)}
-.brand-wrap{display:flex;align-items:center;gap:9px;padding-right:8px;border-right:1px solid var(--line-soft)}
-.brand-logo-svg{height:30px;width:auto;display:block;flex-shrink:0}
+.brand-wrap{display:flex;align-items:center;gap:8px;padding-right:8px;border-right:1px solid var(--line-soft)}
+.brand-logo-svg{height:28px;width:auto;display:block;flex-shrink:0}
 .brand-txt b{display:block;font-size:13px;font-weight:800;color:var(--head-text);line-height:1.05;letter-spacing:-.1px}
 .brand-txt small{display:block;font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:.3px;text-transform:uppercase}
 
 .tabs{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer;font-size:11.5px;font-weight:700;transition:.15s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:0 0 auto}
+.tabs button{padding:5px 10px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:0 0 auto}
 .tabs button:hover{border-color:var(--accent);color:var(--accent)}
-.tabs button.on{background:linear-gradient(90deg,#1d4ed8 0%,#2563eb 100%);border-color:#1d4ed8;color:#ffffff;box-shadow:0 2px 8px rgba(37,99,235,.28)}
+.tabs button.on{background:linear-gradient(90deg,#1d4ed8 0%,#2563eb 100%);border-color:#1d4ed8;color:#ffffff}
 .tabs button.on .badge.bad{background:#ffffff;color:#e11d48}
 
 .live{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);padding:3px 8px;border-radius:99px;white-space:nowrap}
-.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite;flex-shrink:0}
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 65%,transparent)}100%{box-shadow:0 0 0 6px transparent}}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);flex-shrink:0}
 
 .right{margin-left:auto;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .clock{font-size:11px;color:var(--muted);font-weight:600}
-.btn{padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer;font-size:11px;font-weight:700;transition:.15s;white-space:nowrap}
+.btn{padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer;font-size:11px;font-weight:700;white-space:nowrap}
 .btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.primary{background:linear-gradient(90deg,#1d4ed8 0%,#2563eb 100%);border-color:#1d4ed8;color:#ffffff}
-.btn.primary:hover:not(:disabled){color:#ffffff;filter:brightness(1.08)}
+.btn.primary:hover:not(:disabled){color:#ffffff}
 .btn.active{background:color-mix(in srgb,var(--info) 16%,var(--surface));border-color:var(--info);color:var(--info)}
 .btn.wake-on{background:color-mix(in srgb,var(--ok) 15%,var(--surface));border-color:color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ok)}
-.btn.wake-wait{background:color-mix(in srgb,var(--warn) 22%,var(--surface));border-color:#d97706;color:#92400e}
-[data-theme=dark] .btn.wake-wait{color:var(--warn)}
 .btn.danger{border-color:color-mix(in srgb,var(--bad) 55%,var(--line));color:var(--bad);background:color-mix(in srgb,var(--bad) 6%,var(--surface))}
-.btn.danger:hover{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
-.pill{padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--info) 14%,transparent);border:1px solid color-mix(in srgb,var(--info) 28%,transparent);color:var(--info);white-space:nowrap}
+.pill{padding:3px 8px;border-radius:99px;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--info) 14%,transparent);border:1px solid color-mix(in srgb,var(--info) 28%,transparent);color:var(--info);white-space:nowrap}
 .pill.warn{background:color-mix(in srgb,var(--warn) 22%,transparent);border-color:color-mix(in srgb,var(--warn) 45%,transparent);color:#92400e}
 [data-theme=dark] .pill.warn{color:var(--warn)}
 .pill.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);border-color:color-mix(in srgb,var(--bad) 35%,transparent);color:var(--bad)}
+.pill.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);border-color:color-mix(in srgb,var(--ok) 35%,transparent);color:var(--ok)}
 .muted{color:var(--muted);font-size:11px}
 
 main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:7px}
-.mob-bar-toggle{display:none;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer;width:100%;box-shadow:var(--card-shadow)}
+.mob-bar-toggle{display:none;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer;width:100%}
 .bar{flex:0 0 auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;box-shadow:var(--shadow)}
 .f{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--muted);position:relative}
 select,input[type=date],input[type=month],input[type=search],input[type=text],input[type=number]{padding:2px 7px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:11px;font-weight:500;height:27px}
-input[type=search]{width:160px}
+input[type=search]{width:155px}
 .sep{width:1px;height:18px;background:var(--line);margin:0 2px}
 
-/* ==================== KPIs CON COLOR Y RELIEVE ==================== */
+/* ==================== KPIs ==================== */
 .kpis{flex:0 0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
 .kpis.six{grid-template-columns:repeat(6,minmax(0,1fr))}
 .kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}
 .kpis.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:7px 9px 7px 12px;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:.15s}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:7px 9px 7px 12px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
 .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--info))}
 .kpi.click{cursor:pointer}
-.kpi.click:hover,.kpi.selected{border-color:var(--c,var(--info));transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,37,74,.12)}
+.kpi.click:hover,.kpi.selected{border-color:var(--c,var(--info))}
 .kpi.ok{--c:var(--ok)}.kpi.warn{--c:#d97706}.kpi.bad{--c:var(--bad)}.kpi.purple{--c:var(--purple)}.kpi.info{--c:var(--info)}
 [data-theme=dark] .kpi.warn{--c:var(--warn)}
 .kl{display:block;font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi strong{display:block;font-size:17px;font-weight:800;line-height:1.15;margin:2px 0;color:var(--c,var(--head-text))}
 .ks{display:block;font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* ==================== CAJAS Y CABECERAS CON CONTRASTE ==================== */
+/* ==================== CAJAS ==================== */
 .box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-height:0;overflow:hidden;box-shadow:var(--shadow)}
 .box-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--head-bg);position:relative}
 .box-head::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3.5px;background:var(--info)}
@@ -173,7 +168,7 @@ input[type=search]{width:160px}
 .split{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:7px}
 
 /* ==================== BARRAS Y GRÁFICOS ==================== */
-.row-bar{margin-bottom:6px;padding:3px 5px;border-radius:6px;transition:.12s}
+.row-bar{margin-bottom:6px;padding:3px 5px;border-radius:6px}
 .row-bar.click{cursor:pointer}
 .row-bar.click:hover{background:var(--surface-2)}
 .row-bar:last-child{margin-bottom:0}
@@ -181,7 +176,7 @@ input[type=search]{width:160px}
 .rb-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
 .rb-top b{font-weight:700;white-space:nowrap;color:var(--head-text)}
 .rb-track{height:6px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-soft);overflow:hidden}
-.rb-track i{display:block;height:100%;border-radius:99px;background:var(--c,var(--info));transition:width .3s}
+.rb-track i{display:block;height:100%;border-radius:99px;background:var(--c,var(--info))}
 .rb-track.ok i{--c:var(--ok)}.rb-track.bad i{--c:var(--bad)}.rb-track.warn i{--c:var(--qtc-orange)}.rb-track.purple i{--c:var(--purple)}
 
 .vchart{display:flex;align-items:flex-end;gap:6px;height:100%;min-height:120px;padding-top:16px}
@@ -210,7 +205,7 @@ tbody tr:last-child td{border-bottom:0}
 [data-theme=dark] .badge.warn,[data-theme=dark] .chip.warn{--c:var(--warn);background:rgba(250,204,21,.16)}
 .badges{display:flex;flex-wrap:wrap;gap:3px}
 .sev-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--c,var(--info))}
-.sev-dot.bad{--c:var(--bad);box-shadow:0 0 6px var(--bad)}.sev-dot.warn{--c:var(--warn)}.sev-dot.ok{--c:var(--ok)}.sev-dot.neut{--c:var(--muted)}
+.sev-dot.bad{--c:var(--bad)}.sev-dot.warn{--c:var(--warn)}.sev-dot.ok{--c:var(--ok)}.sev-dot.neut{--c:var(--muted)}
 .del-btn{width:22px;height:22px;border-radius:5px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;display:inline-grid;place-items:center;font-size:11px}
 .del-btn:hover{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
 
@@ -218,7 +213,7 @@ tbody tr:last-child td{border-bottom:0}
 .ms{position:relative}
 .ms summary{display:block;padding:3px 9px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);font-size:11px;font-weight:600;cursor:pointer;list-style:none;color:var(--text);height:27px;line-height:19px}
 .ms summary::-webkit-details-marker{display:none}
-.ms-list{position:absolute;z-index:20;top:100%;margin-top:4px;left:0;min-width:215px;max-height:240px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:5px;box-shadow:0 12px 28px rgba(15,37,74,.22)}
+.ms-list{position:absolute;z-index:20;top:100%;margin-top:4px;left:0;min-width:215px;max-height:240px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:5px;box-shadow:0 8px 20px rgba(15,37,74,.2)}
 .opt{display:flex;gap:6px;align-items:center;padding:5px 7px;border-radius:5px;font-size:11.5px;color:var(--text);cursor:pointer}
 .opt:hover{background:var(--surface-2)}
 .opt input{width:auto;accent-color:var(--accent)}
@@ -229,8 +224,8 @@ tbody tr:last-child td{border-bottom:0}
 .st-rk b{color:var(--head-text)}
 .st-rk i{display:block;height:4px;border-radius:4px;background:var(--c);margin-top:4px}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:7px;flex:0 0 auto}
-.pod{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--surface-2);display:flex;flex-direction:column;gap:2px;min-width:0;box-shadow:var(--card-shadow)}
-.pod.p1{border-color:var(--qtc-gold);background:linear-gradient(180deg,color-mix(in srgb,var(--qtc-gold) 12%,var(--surface)) 0%,var(--surface) 100%);box-shadow:inset 0 0 0 1px var(--qtc-gold)}
+.pod{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--surface-2);display:flex;flex-direction:column;gap:2px;min-width:0}
+.pod.p1{border-color:var(--qtc-gold);background:linear-gradient(180deg,color-mix(in srgb,var(--qtc-gold) 12%,var(--surface)) 0%,var(--surface) 100%)}
 .pod b{font-size:11.5px;color:var(--head-text);overflow-wrap:anywhere}
 .pod small{color:var(--muted);font-size:10px}
 .pod .pn{font-size:20px;font-weight:800;line-height:1.1;color:var(--info)}
@@ -240,13 +235,13 @@ tbody tr:last-child td{border-bottom:0}
 .bar-rk{flex:1;max-width:75px;height:6px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line-soft);overflow:hidden}
 .bar-rk i{display:block;height:100%;background:var(--ok);border-radius:6px}
 
-/* ==================== SALA DE CONTROL (CONTRASTE PREMIUM) ==================== */
+/* ==================== SALA DE CONTROL ==================== */
 .s-subnav{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
 .s-subnav::-webkit-scrollbar{display:none}
 .s-subnav button{padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
-.s-subnav button.on{background:linear-gradient(90deg,#1d4ed8 0%,#2563eb 100%);border-color:#1d4ed8;color:#ffffff;box-shadow:0 2px 6px rgba(37,99,235,.25)}
+.s-subnav button.on{background:linear-gradient(90deg,#1d4ed8 0%,#2563eb 100%);border-color:#1d4ed8;color:#ffffff}
 
-.s-leg{display:flex;gap:12px;font-size:11px;font-weight:600;color:var(--head-text);align-items:center;flex-wrap:wrap;flex:0 0 auto;padding:5px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--card-shadow)}
+.s-leg{display:flex;gap:12px;font-size:11px;font-weight:600;color:var(--head-text);align-items:center;flex-wrap:wrap;flex:0 0 auto;padding:5px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
 .s-leg span{display:inline-flex;align-items:center;gap:5px}
 .s-sem{width:17px;height:17px;border-radius:50%;display:inline-grid;place-items:center;font-size:10px;font-weight:900;color:#fff;flex:none}
 .s-sem.ok{background:#16a34a}.s-sem.warn{background:#eab308;color:#1c1917}.s-sem.bad{background:#e11d48}.s-sem.neut{background:#64748b}
@@ -266,12 +261,12 @@ tbody tr:last-child td{border-bottom:0}
 .s-cn.ok{background:#16a34a;color:#fff}.s-cn.warn{background:#facc15;color:#1c1917}.s-cn.bad{background:#e11d48;color:#fff}
 
 .s-tec{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:8px;align-content:start}
-.s-tc{padding:9px 11px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--info);border-radius:9px;cursor:pointer;display:flex;flex-direction:column;gap:7px;min-height:108px;box-shadow:var(--card-shadow);transition:.15s}
-.s-tc:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,37,74,.12)}
+.s-tc{padding:9px 11px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--info);border-radius:9px;cursor:pointer;display:flex;flex-direction:column;gap:7px;min-height:108px;box-shadow:var(--card-shadow)}
+.s-tc:hover{border-color:var(--accent)}
 .s-tc.libre{border:1px dashed var(--info);border-top:3px solid var(--info)}
 .s-tc.paused{opacity:.58;border-style:dashed}
 .s-hd{display:flex;align-items:center;gap:8px;padding-bottom:7px;border-bottom:1px solid var(--line-soft)}
-.s-av{width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;background:linear-gradient(135deg,#2563eb 0%,#4f46e5 100%);box-shadow:0 2px 5px rgba(37,99,235,.3)}
+.s-av{width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;background:linear-gradient(135deg,#2563eb 0%,#4f46e5 100%)}
 .s-nm{font-size:12px;font-weight:800;color:var(--head-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s-cnt{font-size:20px;font-weight:800;color:var(--info);line-height:1}
 .s-st{display:flex;flex-wrap:wrap;gap:5px}
@@ -287,7 +282,7 @@ tbody tr:last-child td{border-bottom:0}
 .s-od.ok{border-left-color:#16a34a}.s-od.warn{border-left-color:#facc15}.s-od.bad{border-left-color:#e11d48}.s-od.neut{border-left-color:#64748b}
 .s-od .w{grid-column:1/-1}
 
-/* ==================== COMPARATIVA, AUDITORÍA Y MODAL ==================== */
+/* ==================== COMPARATIVA, AUDITORÍA Y MODALES ==================== */
 .comp-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:7px}
 .comp-banner{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--head-bg);border:1px solid var(--line);border-left:4px solid var(--info);border-radius:var(--r);padding:7px 12px}
 .comp-grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:7px}
@@ -298,20 +293,30 @@ tbody tr:last-child td{border-bottom:0}
 .donut-leg div{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .donut-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
 
-.modal-bg{position:fixed;inset:0;z-index:250;background:rgba(9,18,36,.64);backdrop-filter:blur(2px);display:grid;place-items:center;padding:10px}
-.modal{width:100%;max-width:980px;max-height:90dvh;background:var(--surface);border:1px solid var(--info);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(9,18,36,.4)}
-.modal.sm{max-width:430px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 15px;background:var(--head-bg);border-bottom:1px solid var(--line)}
+/* Sin backdrop-filter: blur() para máximo rendimiento en TV */
+.modal-bg{position:fixed;inset:0;z-index:250;background:rgba(9,18,36,.72);display:grid;place-items:center;padding:10px}
+.modal{width:100%;max-width:980px;max-height:92vh;background:var(--surface);border:1px solid var(--info);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 34px rgba(9,18,36,.35)}
+.modal.sm{max-width:480px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--head-bg);border-bottom:1px solid var(--line)}
 .modal-head h3{font-size:14px;font-weight:800;color:var(--head-text)}
 .modal-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:7px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
 .modal-body{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 12px;background:var(--surface)}
 
-/* ==================== CALIBRADOR TV ==================== */
+/* ==================== CALIBRADOR TV CON BOTONES GRANDES ==================== */
 .cal-info{background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--info);border-radius:8px;padding:8px 10px;font-size:11.5px;margin-bottom:10px}
-.cal-lbl{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin:8px 0 4px}
+.cal-lbl{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin:8px 0 5px}
+.cal-presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cal-opt{padding:9px 8px;border-radius:8px;border:2px solid var(--line);background:var(--surface-2);color:var(--text);font-weight:700;font-size:12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:1px}
+.cal-opt small{font-size:10px;font-weight:500;color:var(--muted)}
+.cal-opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--head-text)}
+.cal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 .cal-field{width:100%!important;height:34px!important;font-size:12.5px!important}
-.cal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.cal-pad-row{display:flex;align-items:center;gap:8px}
+.cal-pad-row .btn{padding:6px 14px;font-size:14px}
 .cal-acts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line-soft)}
+
+/* Toast discreto de sincronización */
+#syncToast{position:fixed;top:12px;right:14px;z-index:260;background:#0f1d36;color:#fff;border:1px solid #3b82f6;border-radius:8px;padding:7px 12px;font-size:11.5px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.28)}
 
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -331,11 +336,7 @@ body.tv-mode .kpi strong{font-size:22px}
 body.tv-mode .pod .pn{font-size:24px}
 body.tv-mode table{font-size:13px}
 .tv-float-bar{position:fixed;right:14px;bottom:14px;z-index:180;display:flex;align-items:center;gap:6px}
-.tv-exit-btn{padding:8px 13px;border-radius:99px;border:1px solid #93c5fd;background:rgba(15,37,74,.92);color:#ffffff;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.tv-exit-btn:hover{background:#1d4ed8}
-
-/* Video invisible de 2x2 px para impedir apagado/ahorro en Smart TVs Android */
-#qtcWakeVideo{position:fixed;bottom:0;left:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:1}
+.tv-exit-btn{padding:8px 13px;border-radius:99px;border:1px solid #93c5fd;background:rgba(15,37,74,.94);color:#ffffff;font-weight:800;font-size:12px;cursor:pointer}
 
 /* ==================== DISEÑO MÓVIL ADAPTATIVO ==================== */
 @media (max-width:1200px){
@@ -376,8 +377,7 @@ body.tv-mode table{font-size:13px}
 </head>
 <body>
 
-<!-- VIDEO SILENCIOSO ANTI-APAGADO (MANTIENE ENCENDIDA LA TV INNOS ANDROID) -->
-<video id="qtcWakeVideo" muted playsinline autoplay loop></video>
+<div id="syncToast" class="hide"></div>
 
 <!-- LOGIN CORPORATIVO GRUPO QTC PERÚ -->
 <div class="login-wrap" id="loginWrap">
@@ -397,7 +397,7 @@ body.tv-mode table{font-size:13px}
         <text x="214" y="117" text-anchor="middle" fill="var(--logo-sub)" font-family="IBM Plex Sans,sans-serif" font-size="22" font-weight="700">Perú</text>
       </svg>
       <div class="sub">GESTIOO ANALYTICS · SERVICIO TÉCNICO</div>
-      <p>Acceso corporativo conectado a Auditoria_Gestioo</p>
+      <p>Acceso corporativo sincronizado · Grupo QTC Perú</p>
     </div>
     <label class="l-field">Usuario<input type="text" id="lUser" autocomplete="username" placeholder="Tu usuario" required></label>
     <label class="l-field">Contraseña<input type="password" id="lPass" autocomplete="current-password" placeholder="••••••••" required></label>
@@ -437,11 +437,12 @@ body.tv-mode table{font-size:13px}
 
     <div class="right">
       <span class="clock" id="clock"></span>
+      <span class="pill ok hide" id="userBadge"></span>
       <span class="pill" id="totalBadge">0 órd.</span>
       <span class="pill hide" id="capBadge"></span>
-      <button class="btn primary" id="btnRefresh" type="button" title="Actualizar panel">↻</button>
-      <button class="btn wake-wait" id="btnWakeLock" type="button" title="Mantener pantalla encendida (anti-apagado TV)">💤 Pantalla ON</button>
-      <button class="btn" id="btnTvCal" type="button" title="Ajustar resolución de píxeles para TV / PC">📐 Píxeles</button>
+      <button class="btn primary" id="btnRefresh" type="button" title="Actualizar datos y sincronizar cuenta ahora">↻</button>
+      <button class="btn" id="btnWakeLock" type="button" title="Mantener pantalla encendida (Wake Lock)">☀️ ON</button>
+      <button class="btn" id="btnTvCal" type="button" title="Elegir resolución de píxeles para TV / PC">📐 Píxeles</button>
       <button class="btn" id="btnTvMode" type="button" title="Modo TV Taller (rotación automática)">📺 Modo TV</button>
       <button class="btn" id="expandAll" type="button">⛶ Pantalla</button>
       <button class="btn" id="theme" type="button" title="Cambiar modo claro/oscuro">◐</button>
@@ -695,7 +696,7 @@ body.tv-mode table{font-size:13px}
   </div>
 </div>
 
-<!-- MODAL CALIBRADOR DE PÍXELES TV / PC -->
+<!-- MODAL CALIBRADOR DE PÍXELES TV / PC (BOTONES GRANDES PARA CONTROL REMOTO) -->
 <div class="modal-bg hide" id="tvCalModal">
   <div class="modal sm">
     <div class="modal-head">
@@ -704,8 +705,8 @@ body.tv-mode table{font-size:13px}
     </div>
     <div class="modal-body">
       <div class="cal-info" id="qtcCalDetect">Detectando pantalla...</div>
-      <label class="cal-lbl">Selecciona la resolución ideal para esta pantalla:</label>
-      <select class="cal-field" id="qtcCalSel"></select>
+      <label class="cal-lbl">Elige una resolución y pulsa Aceptar:</label>
+      <div class="cal-presets" id="qtcCalPresets"></div>
       <div class="cal-grid hide" id="qtcCalCustom">
         <div>
           <label class="cal-lbl">Ancho (px)</label>
@@ -716,10 +717,15 @@ body.tv-mode table{font-size:13px}
           <input type="number" class="cal-field" id="qtcCalH" min="450" max="2160" value="1080">
         </div>
       </div>
-      <label class="cal-lbl">Margen de bordes (Overscan TV en px, 0 = pantalla completa):</label>
-      <input type="number" class="cal-field" id="qtcCalPad" min="0" max="60" value="0">
+      <label class="cal-lbl">Margen de bordes (Overscan TV):</label>
+      <div class="cal-pad-row">
+        <button type="button" class="btn" id="qtcPadMenos">−</button>
+        <b id="qtcPadVal" style="min-width:54px;text-align:center">0 px</b>
+        <button type="button" class="btn" id="qtcPadMas">+</button>
+        <span class="muted">(0 = pantalla completa)</span>
+      </div>
       <div class="cal-acts">
-        <button type="button" class="btn" id="qtcCalReset">Restablecer Auto</button>
+        <button type="button" class="btn" id="qtcCalReset">Auto</button>
         <div style="display:flex;gap:6px">
           <button type="button" class="btn" id="qtcCalCancel">Cancelar</button>
           <button type="button" class="btn primary" id="qtcCalOk">Aceptar</button>
@@ -742,7 +748,11 @@ const REPARADO=['Reparado','Cambio de equipo','Cambio de equipo autorizado','Cam
 const NO_REPARADO=['No presentó falla','Irreparable','Devolución','Devolución aprobada','Devolución rechazada','DOA/DAP Rechazado'];
 const EN_ESPERA=['Esperando repuesto','Esperando respuesta','Esperando aprobación del cliente','Por contactar al cliente','Chequeo','Esperando Prueba de vuelo','Por datos para Análisis de vuelo','Por respuesta Análisis de vuelo','Cliente acepta cotización','Cliente no acepta cotización','Reparación'];
 const DEV_SET=new Set(['DEVOLUCION','DEVOLUCION APROBADA','DEVOLUCION RECHAZADA']);
-const MAX_ORD=400, DAY=864e5, AUTO_REFRESH_MS=10*60*1000;
+const MAX_ORD=400, DAY=864e5;
+const AUTO_REFRESH_MS=10*60*1000;   // Datos principales cada 10 min (0 cuota)
+const SYNC_CUENTA_MS=40*1000;       // Sondeo sesiones/preferencias cada 40 s (0 cuota vía GitHub)
+const SESS_STORAGE_KEY='ges_web_sess_v34';
+const DEVICE_ID_KEY='ges_web_devid_v34';
 
 const $=id=>document.getElementById(id);
 const norm=s=>String(s??'').trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
@@ -751,11 +761,14 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const REP=new Set(REPARADO.map(norm)), NOREP=new Set(NO_REPARADO.map(norm)), WAIT=new Set(EN_ESPERA.map(norm));
 
 let sesionWeb=null;
+let activeTab='resumen';
 let rows=[], estK=[], L={}, estadosReglas=[], politicas=[], capacidadInfo=null;
 let dismissed=new Set(), compareMode=false;
 let serieCount={}, dniCount={}, dniNames={};
-let salaSucSel=new Set(), salaTecUI={};
-let autoRefreshTimer=null, cargandoDatos=false;
+let salaSucSel=new Set(), salaSucCustom=false, salaTecUI={};
+let autoRefreshTimer=null, syncCuentaTimer=null, savePrefsTimer=null, toastTimer=null;
+let cargandoDatos=false, sincronizandoCuenta=false;
+let lastPrefsTs=0;
 
 const lab=(v,fb)=>{const t=String(v??'').trim()||fb,k=t.toUpperCase();if(!L[k])L[k]=t;return k};
 const toDate=v=>v?new Date(v):null;
@@ -771,214 +784,177 @@ const ymLabel=s=>{if(!s)return'—';if(s.length===4)return'Año '+s;const [y,m]=
 const money=v=>'S/ '+Number(v||0).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
 const kpi=(l,v,s,c='',extra='')=>`<article class="kpi ${c}" ${extra}><span class="kl">${l}</span><strong>${v}</strong><span class="ks">${s}</span></article>`;
 
-/* ==================== 1. ANTI-APAGADO DOBLE (WAKE LOCK + VIDEO LOOP ANDROID TV) ==================== */
-let wakeLockObj = null;
-let wakeVideoRunning = false;
-let wakeCanvasTimer = null;
-let wakeToggleColor = false;
-
-function actualizarBotonWake() {
-  const b = $('btnWakeLock');
-  if (!b) return;
-  const activo = Boolean(wakeLockObj || wakeVideoRunning);
-  b.classList.toggle('wake-on', activo);
-  b.classList.toggle('wake-wait', !activo);
-  b.textContent = activo ? '☀️ Pantalla ON' : '💤 Activar ON';
-  b.title = activo
-    ? 'Anti-apagado activo (Wake Lock + Video silencioso para TV INNOS)'
-    : 'Haz clic para activar el anti-apagado en esta pantalla';
+function mostrarToast(msg, ms=2600){
+  const t=$('syncToast');
+  t.textContent=msg;
+  t.classList.remove('hide');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.add('hide'), ms);
 }
 
-function iniciarVideoSilenciosoAntiApagado() {
-  try {
-    const vid = $('qtcWakeVideo');
-    if (!vid) return;
-    if (!vid.srcObject && typeof HTMLCanvasElement !== 'undefined') {
-      const cvs = document.createElement('canvas');
-      cvs.width = 4;
-      cvs.height = 4;
-      const ctx = cvs.getContext('2d');
-      const pintarFrame = () => {
-        if (!ctx) return;
-        wakeToggleColor = !wakeToggleColor;
-        ctx.fillStyle = wakeToggleColor ? '#101010' : '#121212';
-        ctx.fillRect(0, 0, 4, 4);
-      };
-      pintarFrame();
-      if (typeof cvs.captureStream === 'function') {
-        vid.srcObject = cvs.captureStream(2);
-        if (wakeCanvasTimer) clearInterval(wakeCanvasTimer);
-        wakeCanvasTimer = setInterval(pintarFrame, 1500);
-      }
-    }
-    if (vid.srcObject) {
-      const p = vid.play();
-      if (p && typeof p.then === 'function') {
-        p.then(() => {
-          wakeVideoRunning = true;
-          actualizarBotonWake();
-        }).catch(() => {
-          wakeVideoRunning = false;
-          actualizarBotonWake();
-        });
-      }
-    }
-  } catch (_) {}
+/* ==================== 1. ANTI-APAGADO NATIVO (0 % CPU PARA TV INNOS) ==================== */
+let wakeLockObj=null;
+function actualizarBotonWake(){
+  const b=$('btnWakeLock');
+  if(!b) return;
+  const on=Boolean(wakeLockObj);
+  b.classList.toggle('wake-on', on);
+  b.textContent=on ? '☀️ ON' : '💤 ON';
 }
-
-async function activarAntiApagado() {
-  try {
-    if ('wakeLock' in navigator && !wakeLockObj) {
-      wakeLockObj = await navigator.wakeLock.request('screen');
-      wakeLockObj.addEventListener('release', () => {
-        wakeLockObj = null;
-        actualizarBotonWake();
-      });
+async function activarWakeLock(){
+  try{
+    if('wakeLock' in navigator && !wakeLockObj){
+      wakeLockObj=await navigator.wakeLock.request('screen');
+      wakeLockObj.addEventListener('release',()=>{wakeLockObj=null;actualizarBotonWake()});
     }
-  } catch (_) {}
-  iniciarVideoSilenciosoAntiApagado();
+  }catch(_){}
   actualizarBotonWake();
 }
-
-$('btnWakeLock').addEventListener('click', () => activarAntiApagado());
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') activarAntiApagado();
-});
-window.addEventListener('focus', () => activarAntiApagado());
-['click', 'touchstart', 'keydown'].forEach(ev => {
-  document.addEventListener(ev, () => {
-    if (!wakeLockObj || !wakeVideoRunning) activarAntiApagado();
-  }, { passive: true });
-});
-setInterval(() => {
-  if (document.visibilityState === 'visible') {
-    const vid = $('qtcWakeVideo');
-    if (!wakeLockObj || (vid && vid.srcObject && vid.paused)) activarAntiApagado();
+$('btnWakeLock').onclick=()=>activarWakeLock();
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'){
+    activarWakeLock();
+    if(sesionWeb) sincronizarCuenta(false);
   }
-}, 25000);
+});
 
-/* ==================== 2. CALIBRADOR DE PÍXELES TV / PC (SIN FRANJA NEGRA) ==================== */
-const KEY_TV_RES = 'qtc_panel_tv_res_v2';
-const TV_PRESETS = [
-  { id: 'auto',      label: 'Automático (Nativo de esta pantalla)',        w: 0,    h: 0 },
-  { id: '1920x1080', label: '1920 × 1080 px (Full HD — Igual que PC ⭐)',  w: 1920, h: 1080 },
-  { id: '1600x900',  label: '1600 × 900 px (HD+ Amplio)',                  w: 1600, h: 900 },
-  { id: '1440x810',  label: '1440 × 810 px (Laptop Estándar)',             w: 1440, h: 810 },
-  { id: '1366x768',  label: '1366 × 768 px (TV 32" HD)',                   w: 1366, h: 768 },
-  { id: '1280x720',  label: '1280 × 720 px (HD 720p)',                     w: 1280, h: 720 },
-  { id: '1024x576',  label: '1024 × 576 px (Texto grande — lejos)',        w: 1024, h: 576 },
-  { id: '2560x1440', label: '2560 × 1440 px (2K — Más tarjetas en sala)',  w: 2560, h: 1440 },
-  { id: 'custom',    label: 'Personalizado (escribir Ancho × Alto)',       w: 1920, h: 1080 }
+/* ==================== 2. CALIBRADOR DE PÍXELES TV (BOTONES GRANDES) ==================== */
+const KEY_TV_RES='qtc_panel_tv_res_v3';
+const TV_PRESETS=[
+  {id:'auto',      title:'Automático', sub:'Nativo de esta pantalla', w:0,    h:0},
+  {id:'1920x1080', title:'1920 × 1080', sub:'Full HD · Igual que PC ⭐', w:1920, h:1080},
+  {id:'1600x900',  title:'1600 × 900',  sub:'HD+ Amplio (TV)',        w:1600, h:900},
+  {id:'1440x810',  title:'1440 × 810',  sub:'Laptop estándar',        w:1440, h:810},
+  {id:'1366x768',  title:'1366 × 768',  sub:'TV 32" HD',              w:1366, h:768},
+  {id:'1280x720',  title:'1280 × 720',  sub:'HD 720p',                w:1280, h:720},
+  {id:'1024x576',  title:'1024 × 576',  sub:'Letra grande',           w:1024, h:576},
+  {id:'custom',    title:'Personalizado', sub:'Escribir Ancho × Alto', w:1920, h:1080}
 ];
+let calSelTemp='auto', calPadTemp=0;
 
-function leerCfgResolucion() {
-  try { return JSON.parse(localStorage.getItem(KEY_TV_RES) || 'null') || { id: 'auto', w: 0, h: 0, pad: 0 }; }
-  catch (_) { return { id: 'auto', w: 0, h: 0, pad: 0 }; }
+function leerCfgResolucion(){
+  try{return JSON.parse(localStorage.getItem(KEY_TV_RES)||'null')||{id:'auto',w:0,h:0,pad:0}}
+  catch(_){return {id:'auto',w:0,h:0,pad:0}}
 }
-
-function aplicarResolucionPantalla(cfg) {
-  const html = document.documentElement;
-  const body = document.body;
-  const stage = $('qtc-stage');
-  const pad = Math.max(0, Math.min(60, Number(cfg && cfg.pad) || 0));
-
-  if (!cfg || cfg.id === 'auto' || !cfg.w || !cfg.h) {
+function aplicarResolucionPantalla(cfg){
+  const html=document.documentElement, body=document.body, stage=$('qtc-stage');
+  const pad=Math.max(0,Math.min(60,Number(cfg&&cfg.pad)||0));
+  if(!cfg||cfg.id==='auto'||!cfg.w||!cfg.h){
     html.classList.remove('qtc-scaled');
     body.classList.remove('qtc-scaled');
-    stage.style.cssText = '';
-    $('btnTvCal').textContent = '📐 Píxeles';
-    $('tvCalFloatBtn').textContent = '📐 Píxeles';
+    stage.style.cssText='';
+    $('btnTvCal').textContent='📐 Píxeles';
+    $('tvCalFloatBtn').textContent='📐 Píxeles';
     return;
   }
-
-  const realW = Math.max(320, window.innerWidth - pad * 2);
-  const realH = Math.max(240, window.innerHeight - pad * 2);
-  const escala = realW / cfg.w;
-  const altoCompensado = Math.ceil(realH / escala);
+  const realW=Math.max(320,window.innerWidth-pad*2);
+  const realH=Math.max(240,window.innerHeight-pad*2);
+  const escala=realW/cfg.w;
+  const altoComp=Math.ceil(realH/escala);
 
   html.classList.add('qtc-scaled');
   body.classList.add('qtc-scaled');
-  stage.style.left = pad + 'px';
-  stage.style.top = pad + 'px';
-  stage.style.width = cfg.w + 'px';
-  stage.style.height = altoCompensado + 'px';
-  stage.style.transform = `scale(${escala})`;
+  stage.style.left=pad+'px';
+  stage.style.top=pad+'px';
+  stage.style.width=cfg.w+'px';
+  stage.style.height=altoComp+'px';
+  stage.style.transform=`scale(${escala})`;
 
-  const lbl = `📐 ${cfg.w}×${cfg.h}`;
-  $('btnTvCal').textContent = lbl;
-  $('tvCalFloatBtn').textContent = lbl;
+  const lbl=`📐 ${cfg.w}×${cfg.h}`;
+  $('btnTvCal').textContent=lbl;
+  $('tvCalFloatBtn').textContent=lbl;
 }
-
-function abrirModalCalibrador() {
-  const cfg = leerCfgResolucion();
-  const sel = $('qtcCalSel');
-  sel.innerHTML = TV_PRESETS.map(p => `<option value="${p.id}">${p.label}</option>`).join('');
-  sel.value = cfg.id || 'auto';
-  $('qtcCalCustom').classList.toggle('hide', sel.value !== 'custom');
-  $('qtcCalW').value = cfg.w || 1920;
-  $('qtcCalH').value = cfg.h || 1080;
-  $('qtcCalPad').value = cfg.pad || 0;
-  $('qtcCalDetect').innerHTML = `Pantalla detectada: <b>${window.innerWidth} × ${window.innerHeight} px</b> (DPR ${window.devicePixelRatio || 1})<br><span class="muted">En TV INNOS prueba <b>1920 × 1080</b> o <b>1600 × 900</b> para ver igual que en PC y sin franja negra.</span>`;
+function renderBotonesCalibrador(){
+  $('qtcCalPresets').innerHTML=TV_PRESETS.map(p=>`
+    <button type="button" class="cal-opt${calSelTemp===p.id?' on':''}" data-calid="${p.id}">
+      <span>${p.title}</span><small>${p.sub}</small>
+    </button>`).join('');
+  $('qtcCalCustom').classList.toggle('hide', calSelTemp!=='custom');
+  $('qtcPadVal').textContent=calPadTemp+' px';
+}
+function abrirModalCalibrador(){
+  const cfg=leerCfgResolucion();
+  calSelTemp=cfg.id||'auto';
+  calPadTemp=Number(cfg.pad)||0;
+  $('qtcCalW').value=cfg.w||1920;
+  $('qtcCalH').value=cfg.h||1080;
+  $('qtcCalDetect').innerHTML=`Pantalla detectada: <b>${window.innerWidth} × ${window.innerHeight} px</b><br><span class="muted">Para TV INNOS elige <b>1600 × 900</b> o <b>1920 × 1080</b> y pulsa <b>Aceptar</b>.</span>`;
+  renderBotonesCalibrador();
   $('tvCalModal').classList.remove('hide');
 }
-
-$('qtcCalSel').addEventListener('change', () => {
-  $('qtcCalCustom').classList.toggle('hide', $('qtcCalSel').value !== 'custom');
+$('qtcCalPresets').addEventListener('click',e=>{
+  const b=e.target.closest('[data-calid]');if(!b)return;
+  calSelTemp=b.dataset.calid;
+  renderBotonesCalibrador();
 });
-$('btnTvCal').addEventListener('click', abrirModalCalibrador);
-$('tvCalFloatBtn').addEventListener('click', abrirModalCalibrador);
-$('qtcCalClose').onclick = () => $('tvCalModal').classList.add('hide');
-$('qtcCalCancel').onclick = () => $('tvCalModal').classList.add('hide');
-$('tvCalModal').onclick = e => { if (e.target === $('tvCalModal')) $('tvCalModal').classList.add('hide'); };
-
-$('qtcCalReset').onclick = () => {
-  const def = { id: 'auto', w: 0, h: 0, pad: 0 };
-  try { localStorage.setItem(KEY_TV_RES, JSON.stringify(def)); } catch (_) {}
+$('qtcPadMenos').onclick=()=>{calPadTemp=Math.max(0,calPadTemp-4);$('qtcPadVal').textContent=calPadTemp+' px'};
+$('qtcPadMas').onclick=()=>{calPadTemp=Math.min(60,calPadTemp+4);$('qtcPadVal').textContent=calPadTemp+' px'};
+$('btnTvCal').onclick=abrirModalCalibrador;
+$('tvCalFloatBtn').onclick=abrirModalCalibrador;
+$('qtcCalClose').onclick=()=>$('tvCalModal').classList.add('hide');
+$('qtcCalCancel').onclick=()=>$('tvCalModal').classList.add('hide');
+$('tvCalModal').onclick=e=>{if(e.target===$('tvCalModal'))$('tvCalModal').classList.add('hide')};
+$('qtcCalReset').onclick=()=>{
+  const def={id:'auto',w:0,h:0,pad:0};
+  try{localStorage.setItem(KEY_TV_RES,JSON.stringify(def))}catch(_){}
   aplicarResolucionPantalla(def);
   $('tvCalModal').classList.add('hide');
 };
-
-$('qtcCalOk').onclick = () => {
-  const chosen = TV_PRESETS.find(p => p.id === $('qtcCalSel').value) || TV_PRESETS[0];
-  const cfg = {
-    id: chosen.id,
-    w: chosen.id === 'custom' ? Math.max(800, parseInt($('qtcCalW').value, 10) || 1920) : chosen.w,
-    h: chosen.id === 'custom' ? Math.max(450, parseInt($('qtcCalH').value, 10) || 1080) : chosen.h,
-    pad: Math.max(0, Math.min(60, parseInt($('qtcCalPad').value, 10) || 0))
+$('qtcCalOk').onclick=()=>{
+  const chosen=TV_PRESETS.find(p=>p.id===calSelTemp)||TV_PRESETS[0];
+  const cfg={
+    id:chosen.id,
+    w:chosen.id==='custom'?Math.max(800,parseInt($('qtcCalW').value,10)||1920):chosen.w,
+    h:chosen.id==='custom'?Math.max(450,parseInt($('qtcCalH').value,10)||1080):chosen.h,
+    pad:calPadTemp
   };
-  try { localStorage.setItem(KEY_TV_RES, JSON.stringify(cfg)); } catch (_) {}
+  try{localStorage.setItem(KEY_TV_RES,JSON.stringify(cfg))}catch(_){}
   aplicarResolucionPantalla(cfg);
   $('tvCalModal').classList.add('hide');
 };
-
-window.addEventListener('resize', () => aplicarResolucionPantalla(leerCfgResolucion()));
+window.addEventListener('resize',()=>aplicarResolucionPantalla(leerCfgResolucion()));
 aplicarResolucionPantalla(leerCfgResolucion());
 
-/* ==================== 3. SESIÓN LOCAL + LOGIN + DESCIFRADO v3.3 ==================== */
+/* ==================== 3. DISPOSITIVO, SESIÓN, API Y DESCIFRADO ==================== */
+function obtenerDeviceId(){
+  try{
+    let id=localStorage.getItem(DEVICE_ID_KEY);
+    if(!id){
+      id='DEV-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+      localStorage.setItem(DEVICE_ID_KEY,id);
+    }
+    return id;
+  }catch(_){
+    return 'DEV-TMP-'+Math.random().toString(36).slice(2,10).toUpperCase();
+  }
+}
+function obtenerDeviceInfo(){
+  const ua=navigator.userAgent||'';
+  const tipo=/Android|TV|SmartTV|AFT|BRAVIA/i.test(ua)?'Smart TV / Android':(/Windows/i.test(ua)?'PC Windows':'Dispositivo');
+  return `${tipo} (${window.innerWidth}x${window.innerHeight})`;
+}
 function guardarSesionLocal(obj){
   const s=JSON.stringify(obj);
-  try{localStorage.setItem('ges_web_sess_v30',s)}catch(_){}
-  try{sessionStorage.setItem('ges_web_sess_v30',s)}catch(_){}
+  try{localStorage.setItem(SESS_STORAGE_KEY,s)}catch(_){}
+  try{sessionStorage.setItem(SESS_STORAGE_KEY,s)}catch(_){}
 }
 function leerSesionLocal(){
-  try{const a=localStorage.getItem('ges_web_sess_v30');if(a)return JSON.parse(a)}catch(_){}
-  try{const b=sessionStorage.getItem('ges_web_sess_v30');if(b)return JSON.parse(b)}catch(_){}
+  try{const a=localStorage.getItem(SESS_STORAGE_KEY);if(a)return JSON.parse(a)}catch(_){}
+  try{const b=sessionStorage.getItem(SESS_STORAGE_KEY);if(b)return JSON.parse(b)}catch(_){}
   return null;
 }
 function borrarSesionLocal(){
-  try{localStorage.removeItem('ges_web_sess_v30')}catch(_){}
-  try{sessionStorage.removeItem('ges_web_sess_v30')}catch(_){}
+  try{localStorage.removeItem(SESS_STORAGE_KEY)}catch(_){}
+  try{sessionStorage.removeItem(SESS_STORAGE_KEY)}catch(_){}
 }
 
-async function llamarLoginApi(usuario, clave){
-  if(!API_WEB_URL || API_WEB_URL.includes('PEGA_AQUI')){
-    throw new Error('Falta pegar tu enlace /exec en API_WEB_URL.');
-  }
+async function llamarApiWeb(bodyObj){
+  if(!API_WEB_URL || API_WEB_URL.includes('PEGA_AQUI')) throw new Error('Falta configurar API_WEB_URL.');
   const r=await fetch(API_WEB_URL,{
     method:'POST',
     redirect:'follow',
     headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({accion:'LOGIN', usuario, clave})
+    body:JSON.stringify(bodyObj)
   });
   const txt=await r.text();
   try{return JSON.parse(txt)}
@@ -992,7 +968,6 @@ async function descifrarJsonWeb(envuelto, claveSecreta){
   const enc=new TextEncoder();
   const hashBuf=await crypto.subtle.digest('SHA-256', enc.encode(claveSecreta+':'+envuelto.n));
   const keyBytes=new Uint8Array(hashBuf);
-
   const binStr=atob(envuelto.d);
   const dataBytes=new Uint8Array(binStr.length);
   for(let i=0;i<binStr.length;i++) dataBytes[i]=binStr.charCodeAt(i);
@@ -1004,7 +979,6 @@ async function descifrarJsonWeb(envuelto, claveSecreta){
     j=(j+S[i]+keyBytes[i%keyBytes.length])&255;
     const tmp=S[i]; S[i]=S[j]; S[j]=tmp;
   }
-
   let i=0; j=0;
   const out=new Uint8Array(dataBytes.length);
   for(let k=0;k<dataBytes.length;k++){
@@ -1013,11 +987,150 @@ async function descifrarJsonWeb(envuelto, claveSecreta){
     const tmp=S[i]; S[i]=S[j]; S[j]=tmp;
     out[k]=dataBytes[k]^S[(S[i]+S[j])&255];
   }
-
   return JSON.parse(new TextDecoder('utf-8').decode(out));
 }
 
-/* ==================== MOTOR DINÁMICO DE PLAZOS (HOJA ESTADOS) ==================== */
+/* ==================== 4. SINCRONIZACIÓN DE PREFERENCIAS Y CUPO POR CUENTA ==================== */
+function aplicarPreferenciasCuenta(prefs, mostrarAviso){
+  if(!prefs || typeof prefs!=='object') return;
+  const ts=Number(prefs.updatedAt)||0;
+  if(ts>0 && ts<=lastPrefsTs) return;
+  if(ts>0) lastPrefsTs=ts;
+
+  if(Array.isArray(prefs.sucs)){
+    salaSucCustom=true;
+    salaSucSel=new Set(prefs.sucs);
+  }else{
+    salaSucCustom=false;
+    salaSucSel=new Set(rows.map(r=>r.suc));
+  }
+
+  salaTecUI=(prefs.tecUI && typeof prefs.tecUI==='object') ? Object.assign({}, prefs.tecUI) : {};
+  dismissed=new Set(Array.isArray(prefs.dismissed) ? prefs.dismissed : []);
+
+  if(rows.length>0){
+    buildSalaSucList();
+    actualizarBadgeAuditoria();
+    if(activeTab==='sala') renderSala();
+    else if(activeTab==='auditoria') renderAuditoria();
+    if(mostrarAviso) mostrarToast('🔄 Cambios de tu cuenta sincronizados');
+  }
+}
+
+function programarGuardadoPrefsCuenta(){
+  if(!sesionWeb) return;
+  if(savePrefsTimer) clearTimeout(savePrefsTimer);
+  savePrefsTimer=setTimeout(async ()=>{
+    if(!sesionWeb) return;
+    const allSucs=[...new Set(rows.map(r=>r.suc))];
+    const sonTodas=!salaSucCustom || (allSucs.length>0 && salaSucSel.size>=allSucs.length);
+    const prefsPayload={
+      sucs: sonTodas ? null : [...salaSucSel],
+      tecUI: salaTecUI,
+      dismissed: [...dismissed]
+    };
+    try{
+      const res=await llamarApiWeb({
+        accion:'GUARDAR_PREFS',
+        usuario:sesionWeb.usuario,
+        deviceId:sesionWeb.deviceId,
+        dataKey:sesionWeb.dataKey,
+        prefs:prefsPayload
+      });
+      if(res && res.kicked){
+        expulsarPorOtroEquipo();
+        return;
+      }
+      if(res && res.ok){
+        if(res.updatedAt) lastPrefsTs=res.updatedAt;
+        mostrarToast('☁️ Guardado y sincronizado en tu cuenta', 2000);
+      }
+    }catch(_){}
+  }, 850);
+}
+
+function expulsarPorOtroEquipo(){
+  detenerModoTv();
+  sesionWeb=null;
+  borrarSesionLocal();
+  $('lPass').value='';
+  mostrarLogin('Sesión cerrada: esta cuenta superó el límite de equipos y se abrió en otro dispositivo.');
+}
+
+async function sincronizarCuenta(forzarDirecto){
+  if(sincronizandoCuenta || !sesionWeb) return;
+  if(!forzarDirecto && document.hidden) return;
+  sincronizandoCuenta=true;
+
+  try{
+    const uKey=String(sesionWeb.usuario||'').trim().toLowerCase();
+    const devId=sesionWeb.deviceId;
+
+    if(forzarDirecto){
+      // Al pulsar el botón ↻ manual, consulta directa al instante
+      const res=await llamarApiWeb({
+        accion:'SYNC_CUENTA',
+        usuario:sesionWeb.usuario,
+        deviceId:devId,
+        dataKey:sesionWeb.dataKey
+      });
+      if(res && res.kicked){ expulsarPorOtroEquipo(); return; }
+      if(res && res.ok){
+        if(res.maxEquipos){
+          sesionWeb.maxEquipos=res.maxEquipos;
+          actualizarUserBadge();
+        }
+        if(res.prefs) aplicarPreferenciasCuenta(res.prefs, true);
+      }
+      return;
+    }
+
+    // Sondeo automático ligero vía sesiones.enc.json en GitHub (0 cuota /exec)
+    const sUrl=sesionWeb.sessionsUrl || String(sesionWeb.dataUrl||'').replace('datos.enc.json','sesiones.enc.json');
+    if(!sUrl) return;
+    const resp=await fetch(sUrl+'?v='+Date.now(), {cache:'no-store'});
+    if(!resp.ok) return;
+    const env=await resp.json();
+    const data=await descifrarJsonWeb(env, sesionWeb.dataKey);
+    if(!data || !data.ok) return;
+
+    // Solo validar expulsión si el archivo en GitHub es igual o más reciente que nuestro login
+    const fileTs=Number(data.ts)||0;
+    const myTs=Number(sesionWeb.sessionTs)||0;
+    if(fileTs>=myTs && data.sesiones){
+      const listaAct=data.sesiones[uKey] || [];
+      if(!listaAct.includes(devId)){
+        expulsarPorOtroEquipo();
+        return;
+      }
+    }
+
+    if(data.limites && data.limites[uKey]){
+      sesionWeb.maxEquipos=data.limites[uKey];
+      actualizarUserBadge();
+    }
+    if(data.prefs && data.prefs[uKey]){
+      aplicarPreferenciasCuenta(data.prefs[uKey], true);
+    }
+  }catch(_){
+  }finally{
+    sincronizandoCuenta=false;
+  }
+}
+
+function actualizarUserBadge(){
+  const b=$('userBadge');
+  if(!b) return;
+  if(sesionWeb && sesionWeb.usuario){
+    const mx=sesionWeb.maxEquipos||1;
+    b.textContent=`👤 ${sesionWeb.usuario} (máx ${mx})`;
+    b.classList.remove('hide');
+  }else{
+    b.classList.add('hide');
+  }
+}
+
+/* ==================== 5. MOTOR DINÁMICO DE PLAZOS (HOJA ESTADOS) ==================== */
 function normArea(aStr){
   const a=norm(aStr);
   if(a.includes('ENTRADA')||a.includes('CHEQUEO')) return 'ENTRADA';
@@ -1093,7 +1206,7 @@ $('detailModal').onclick=e=>{if(e.target===$('detailModal'))$('detailModal').cla
 ['mMarca','mModelo'].forEach(id=>$(id).addEventListener('change',renderModalTable));
 $('mSearch').addEventListener('input',renderModalTable);
 
-/* ==================== INGESTA DE DATOS REALES ==================== */
+/* ==================== INGESTA DE DATOS + RENDER PEREZOSO (1 SOLA PESTAÑA) ==================== */
 function ingest(payload){
   L={};
   const es=payload.es||[];
@@ -1120,15 +1233,13 @@ function ingest(payload){
     if(r.dni){dniCount[r.dni]=(dniCount[r.dni]||0)+1;(dniNames[r.dni]||(dniNames[r.dni]=new Set())).add(norm(r.cliente))}
   });
 
-  const allSucs=[...new Set(rows.map(r=>r.suc))];
-  if(salaSucSel.size===0) allSucs.forEach(s=>salaSucSel.add(s));
-  rows.forEach(r=>{
-    const a=normArea(r.area);
-    if(!esEntregada(r)&&(a==='REPARACION'||a==='COTIZACION')&&salaTecUI[r.tec]==='cerrado') salaTecUI[r.tec]='activo';
-  });
+  if(!salaSucCustom){
+    salaSucSel=new Set(rows.map(r=>r.suc));
+  }
 
   const horaAct=String(payload.actualizadoEn||'').split(' ')[1]||payload.actualizadoEn||'';
   $('syncBadge').textContent=`En vivo ${horaAct}`;
+  $('totalBadge').textContent=`${rows.length} órd.`;
   if(capacidadInfo){
     const cb=$('capBadge');
     cb.classList.remove('hide','warn','bad');
@@ -1137,7 +1248,8 @@ function ingest(payload){
     else if(capacidadInfo.alerta80) cb.classList.add('warn');
   }
   populateAllFilters();
-  renderAll();
+  actualizarBadgeAuditoria();
+  renderActiveTab();
 }
 
 function fillSel(id,vals,ph,useL=true){
@@ -1159,9 +1271,25 @@ function updateRModel(){
   const mg=$('rMarca').value;
   fillSel('rModelo',[...new Set(rows.filter(r=>!mg||r.marca===mg).map(r=>r.modelo))].sort((a,b)=>L[a].localeCompare(L[b],'es')),'Todos');
 }
-function renderAll(){
-  $('totalBadge').textContent=`${rows.length} órd.`;
-  renderResumen(); renderRanking(); renderSala(); renderRepuestos(); renderAuditoria();
+function actualizarBadgeAuditoria(){
+  let nBadge=0;
+  for(let i=0;i<rows.length;i++){
+    const r=rows[i];
+    if(esEntregada(r)||dismissed.has(r.orden)) continue;
+    const ev=evaluarPlazoOrden(r);
+    const sCnt=r.serie&&r.serie.indexOf('@')===-1?(serieCount[K(r.serie)]||1):1;
+    const isDniDiff=Boolean(r.dni&&dniNames[r.dni]&&dniNames[r.dni].size>1);
+    if(ev.c==='bad'||sCnt>=2||isDniDiff||r.anomalias.length>0) nBadge++;
+  }
+  $('tabAudBadge').textContent=nBadge;
+  $('tabAudBadge').style.display=nBadge?'inline-flex':'none';
+}
+function renderActiveTab(){
+  if(activeTab==='resumen') renderResumen();
+  else if(activeTab==='ranking') renderRanking();
+  else if(activeTab==='sala') renderSala();
+  else if(activeTab==='repuestos') renderRepuestos();
+  else if(activeTab==='auditoria') renderAuditoria();
 }
 
 /* ==================== 1. RESUMEN ==================== */
@@ -1338,19 +1466,19 @@ function renderRanking(){
   $('rkOrds').innerHTML=ords.map(r=>{const kn=norm(L[r.estado]);return`<tr><td><b>#${esc(r.orden)}</b></td><td>${esc(L[r.tec])}</td><td><b>${esc(L[r.marca])} ${esc(L[r.modelo])}</b></td><td class="hm">${fdShort(r.ent)}</td><td><span class="badge ${REP.has(kn)?'ok':NOREP.has(kn)?'bad':'info'}">${esc(L[r.estado])}</span></td><td class="num hm">${fmtDur(diff(r.ent,r.sal||r.fin))}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted" style="text-align:center;padding:16px">Sin órdenes.</td></tr>';
 }
 
-/* ==================== 3. SALA DE CONTROL ==================== */
+/* ==================== 3. SALA DE CONTROL (SINCRONIZADA POR CUENTA) ==================== */
 function buildSalaSucList(){
   const sucs=[...new Set(rows.map(r=>r.suc))].sort((a,b)=>L[a].localeCompare(L[b],'es'));
-  $('sSucList').innerHTML=`<label class="opt"><input type="checkbox" id="sSucAll" ${salaSucSel.size>=sucs.length?'checked':''}><b>Todas</b></label>`
-    +sucs.map(k=>`<label class="opt"><input type="checkbox" class="s-sk" value="${esc(k)}" ${salaSucSel.has(k)?'checked':''}>${esc(L[k])}</label>`).join('');
+  $('sSucList').innerHTML=`<label class="opt"><input type="checkbox" id="sSucAll" ${!salaSucCustom||salaSucSel.size>=sucs.length?'checked':''}><b>Todas</b></label>`
+    +sucs.map(k=>`<label class="opt"><input type="checkbox" class="s-sk" value="${esc(k)}" ${!salaSucCustom||salaSucSel.has(k)?'checked':''}>${esc(L[k])}</label>`).join('');
   updateSalaSucSum(sucs.length);
 }
 function updateSalaSucSum(tot){
   const n=salaSucSel.size;
-  $('sSucSum').textContent=n>=tot?'Todas':(n===0?'Ninguna':(n===1?L[[...salaSucSel][0]]:n+' sel.'));
+  $('sSucSum').textContent=(!salaSucCustom||n>=tot)?'Todas':(n===0?'Ninguna':(n===1?L[[...salaSucSel][0]]:n+' sel.'));
 }
 function renderSala(){
-  const vivas=rows.filter(r=>!esEntregada(r)&&(!salaSucSel.size||salaSucSel.has(r.suc)));
+  const vivas=rows.filter(r=>!esEntregada(r)&&(!salaSucCustom||salaSucSel.has(r.suc)));
   const chq=vivas.filter(r=>normArea(r.area)==='ENTRADA').map(r=>({r,m:evaluarPlazoOrden(r)})).sort((a,b)=>b.m.rank-a.m.rank||b.m.dias-a.m.dias);
   const sal=vivas.filter(r=>normArea(r.area)==='SALIDA').map(r=>({r,m:evaluarPlazoOrden(r)})).sort((a,b)=>b.m.rank-a.m.rank||b.m.dias-a.m.dias);
   const enTec=vivas.filter(r=>!['ENTRADA','SALIDA','ENTREGA'].includes(normArea(r.area)));
@@ -1364,7 +1492,7 @@ function renderSala(){
   $('sSalList').innerHTML=sal.map(x=>cardItem(x,'Salió')).join('')||'<p class="muted">Sin equipos en Salida.</p>';
 
   const q=$('sTecQ').value.trim().toLowerCase(), tecInfo={};
-  rows.forEach(r=>{if(r.tec==='SIN TÉCNICO')return;if(!tecInfo[r.tec])tecInfo[r.tec]={k:r.tec,suc:r.suc,ordenes:[]};if(salaSucSel.has(r.suc))tecInfo[r.tec].suc=r.suc});
+  rows.forEach(r=>{if(r.tec==='SIN TÉCNICO')return;if(!tecInfo[r.tec])tecInfo[r.tec]={k:r.tec,suc:r.suc,ordenes:[]};if(!salaSucCustom||salaSucSel.has(r.suc))tecInfo[r.tec].suc=r.suc});
   enTec.forEach(r=>{if(!tecInfo[r.tec])tecInfo[r.tec]={k:r.tec,suc:r.suc,ordenes:[]};tecInfo[r.tec].ordenes.push(r)});
 
   const cerrados=Object.values(salaTecUI).filter(v=>v==='cerrado').length;
@@ -1372,7 +1500,7 @@ function renderSala(){
 
   const tecList=Object.values(tecInfo).filter(t=>{
     if(salaTecUI[t.k]==='cerrado')return false;
-    if(salaSucSel.size&&!salaSucSel.has(t.suc)&&t.ordenes.length===0)return false;
+    if(salaSucCustom&&!salaSucSel.has(t.suc)&&t.ordenes.length===0)return false;
     if(q&&!L[t.k].toLowerCase().includes(q))return false;
     return true;
   }).sort((a,b)=>{const pa=salaTecUI[a.k]==='pausa'?1:0,pb=salaTecUI[b.k]==='pausa'?1:0;return(pa-pb)||(a.ordenes.length-b.ordenes.length)||L[a.k].localeCompare(L[b.k],'es')});
@@ -1396,7 +1524,14 @@ function renderSala(){
 
 $('sTecGrid').addEventListener('click',e=>{
   const btn=e.target.closest('[data-stact]');
-  if(btn){e.stopPropagation();const tk=btn.dataset.tk,a=btn.dataset.stact;salaTecUI[tk]=a==='pausa'?'pausa':(a==='cerrar'?'cerrado':'activo');renderSala();return}
+  if(btn){
+    e.stopPropagation();
+    const tk=btn.dataset.tk, a=btn.dataset.stact;
+    salaTecUI[tk]=a==='pausa'?'pausa':(a==='cerrar'?'cerrado':'activo');
+    renderSala();
+    programarGuardadoPrefsCuenta();
+    return;
+  }
   const card=e.target.closest('[data-open-stec]');if(!card)return;
   const tk=card.dataset.openStec;
   const list=rows.filter(r=>!esEntregada(r)&&r.tec===tk&&!['ENTRADA','SALIDA','ENTREGA'].includes(normArea(r.area))).map(r=>({r,m:evaluarPlazoOrden(r)})).sort((a,b)=>b.m.rank-a.m.rank||b.m.dias-a.m.dias);
@@ -1438,7 +1573,7 @@ function renderRepuestos(){
   $('rpTopChart').innerHTML=top.map(x=>`<div class="row-bar"><div class="rb-top"><span>${esc(x.desc)}</span><b>${x.n} usos · ${money(x.rev)}</b></div><div class="rb-track ${x.isMO?'':'ok'}"><i style="width:${(x.n/mx*100).toFixed(1)}%"></i></div></div>`).join('')||'<p class="muted">Sin datos.</p>';
 }
 
-/* ==================== 5. AUDITORÍA ==================== */
+/* ==================== 5. AUDITORÍA (DESCARTES SINCRONIZADOS POR CUENTA) ==================== */
 function getAudItems(){
   return rows.filter(r=>!esEntregada(r)&&!dismissed.has(r.orden)).map(r=>{
     const ev=evaluarPlazoOrden(r);
@@ -1467,9 +1602,7 @@ function getAudItems(){
 
 function renderAuditoria(){
   const all=getAudItems();
-  const nBadge=all.filter(x=>x.sev==='bad'||x.isAnom).length;
-  $('tabAudBadge').textContent=nBadge;
-  $('tabAudBadge').style.display=nBadge?'inline-flex':'none';
+  actualizarBadgeAuditoria();
 
   const f=$('aFiltro').value,s=$('aSuc').value,tc=$('aTec').value,q=$('aSearch').value.trim().toLowerCase();
   const base=all.filter(x=>(!s||x.r.suc===s)&&(!tc||x.r.tec===tc)&&(!q||`${x.r.orden} ${L[x.r.tec]} ${L[x.r.marca]} ${L[x.r.modelo]} ${x.r.serie} ${x.r.cliente} ${x.r.dni}`.toLowerCase().includes(q)));
@@ -1507,12 +1640,16 @@ function renderAuditoria(){
   $('aMotChart').innerHTML=mot.map(([l,v,c])=>`<div class="row-bar"><div class="rb-top"><span>${l}</span><b>${v}</b></div><div class="rb-track ${c}"><i style="width:${(v/mxMot*100).toFixed(1)}%"></i></div></div>`).join('');
 
   $('aBody').innerHTML=vis.map(x=>`<tr><td style="text-align:center"><span class="sev-dot ${x.sev}"></span></td><td><b>#${esc(x.r.orden)}</b></td><td style="white-space:nowrap">${fdShort(x.ev.iniDate)} · <b style="color:${x.isCrit?'var(--bad)':'var(--head-text)'}">${x.dias}d${x.ev.plazo?'/'+x.ev.plazo+'d':''}</b></td><td>${esc(L[x.r.tec])}</td><td><b>${esc(L[x.r.marca])} ${esc(L[x.r.modelo])}</b><br><span class="muted">${esc(x.r.serie||'Sin serie')}</span></td><td class="hm"><b>${esc(x.r.cliente)}</b><br><span class="muted">${x.r.dni?'Doc: '+esc(x.r.dni):'Sin doc.'}</span></td><td><div class="badges">${x.alerts.map(a=>`<span class="badge ${a.cls}">${esc(a.txt)}</span>`).join('')}</div></td><td><span class="badge info">${esc(x.r.area||'—')} · ${esc(L[x.r.estado])}</span></td><td class="num"><button type="button" class="del-btn" data-del="${esc(x.r.orden)}">✕</button></td></tr>`).join('')||'<tr><td colspan="9" class="muted" style="text-align:center;padding:16px">Sin alertas activas.</td></tr>';
-  $('aClearVis').onclick=()=>{vis.forEach(x=>dismissed.add(x.r.orden));renderAuditoria()};
+  $('aClearVis').onclick=()=>{vis.forEach(x=>dismissed.add(x.r.orden));renderAuditoria();programarGuardadoPrefsCuenta()};
 }
 
-/* ==================== SINCRONIZACIÓN MODO FOTO CIFRADO (0 CUOTA POR F5) ==================== */
-function mostrarLogin(msg){
+/* ==================== 6. SINCRONIZACIÓN DE DATOS (0 CUOTA POR F5) ==================== */
+function detenerTimers(){
   if(autoRefreshTimer){clearInterval(autoRefreshTimer);autoRefreshTimer=null}
+  if(syncCuentaTimer){clearInterval(syncCuentaTimer);syncCuentaTimer=null}
+}
+function mostrarLogin(msg){
+  detenerTimers();
   $('appRoot').classList.add('hide');
   $('loginWrap').classList.remove('hide');
   $('lErr').textContent=msg||'';
@@ -1520,8 +1657,9 @@ function mostrarLogin(msg){
   $('lBtn').textContent='Ingresar al Panel';
 }
 
-async function cargarDatosNube(){
+async function cargarDatosNube(forzarManual=false){
   if(cargandoDatos || !sesionWeb || !sesionWeb.dataUrl || !sesionWeb.dataKey) return;
+  if(!forzarManual && document.hidden) return;
   cargandoDatos=true;
   $('btnRefresh').disabled=true;
   $('btnRefresh').textContent='⏳';
@@ -1534,6 +1672,7 @@ async function cargarDatosNube(){
     if(!payload || !payload.ok) throw new Error('Archivo de datos inválido.');
     $('loginWrap').classList.add('hide');
     $('appRoot').classList.remove('hide');
+    actualizarUserBadge();
     ingest(payload);
     aplicarResolucionPantalla(leerCfgResolucion());
   }catch(err){
@@ -1548,24 +1687,45 @@ async function cargarDatosNube(){
   }
 }
 
-function iniciarAutoRefresco(){
-  if(autoRefreshTimer) clearInterval(autoRefreshTimer);
-  autoRefreshTimer=setInterval(()=>cargarDatosNube(), AUTO_REFRESH_MS);
+function iniciarTimersNube(){
+  detenerTimers();
+  autoRefreshTimer=setInterval(()=>cargarDatosNube(false), AUTO_REFRESH_MS);
+  syncCuentaTimer=setInterval(()=>sincronizarCuenta(false), SYNC_CUENTA_MS);
 }
 
 $('loginForm').addEventListener('submit', async e=>{
   e.preventDefault();
-  activarAntiApagado();
+  activarWakeLock();
   const u=$('lUser').value.trim(), p=$('lPass').value.trim();
+  const devId=obtenerDeviceId();
   $('lErr').textContent=''; $('lBtn').disabled=true; $('lBtn').textContent='Validando...';
   try{
-    const res=await llamarLoginApi(u, p);
+    const res=await llamarApiWeb({
+      accion:'LOGIN',
+      usuario:u,
+      clave:p,
+      deviceId:devId,
+      deviceInfo:obtenerDeviceInfo()
+    });
     if(res && res.ok && res.dataKey && res.dataUrl){
-      sesionWeb={usuario:res.usuario||u, dataKey:res.dataKey, dataUrl:res.dataUrl};
+      sesionWeb={
+        usuario:res.usuario||u,
+        deviceId:res.deviceId||devId,
+        maxEquipos:res.maxEquipos||1,
+        sessionTs:res.sessionTs||Date.now(),
+        dataKey:res.dataKey,
+        dataUrl:res.dataUrl,
+        sessionsUrl:res.sessionsUrl||res.dataUrl.replace('datos.enc.json','sesiones.enc.json')
+      };
       guardarSesionLocal(sesionWeb);
+      lastPrefsTs=0;
+      if(res.prefs) aplicarPreferenciasCuenta(res.prefs, false);
       $('lBtn').textContent='Descifrando panel...';
-      iniciarAutoRefresco();
-      await cargarDatosNube();
+      iniciarTimersNube();
+      await cargarDatosNube(true);
+      if(res.desplazados>0){
+        mostrarToast(`ℹ Se cerró la sesión más antigua (máx. ${sesionWeb.maxEquipos} equipo(s))`, 3800);
+      }
     }else{
       $('lBtn').disabled=false; $('lBtn').textContent='Ingresar al Panel';
       $('lErr').textContent=(res&&res.msg)||'Usuario o contraseña incorrectos.';
@@ -1576,16 +1736,24 @@ $('loginForm').addEventListener('submit', async e=>{
   }
 });
 
-$('btnLogout').onclick=()=>{
+$('btnLogout').onclick=async ()=>{
   detenerModoTv();
+  const sPrev=sesionWeb;
   sesionWeb=null;
   borrarSesionLocal();
   $('lPass').value='';
   mostrarLogin('');
+  if(sPrev){
+    llamarApiWeb({accion:'LOGOUT',usuario:sPrev.usuario,deviceId:sPrev.deviceId,dataKey:sPrev.dataKey}).catch(()=>{});
+  }
 };
-$('btnRefresh').onclick=()=>cargarDatosNube();
 
-/* ==================== EVENTOS UI (PC + MÓVIL + TEMA PERSISTENTE) ==================== */
+$('btnRefresh').onclick=async ()=>{
+  await cargarDatosNube(true);
+  await sincronizarCuenta(true);
+};
+
+/* ==================== 7. EVENTOS UI (PESTAÑA INDEPENDIENTE POR PANTALLA) ==================== */
 document.querySelectorAll('[data-toggle-bar]').forEach(btn=>{
   btn.addEventListener('click',()=>{
     const bar=$(btn.dataset.toggleBar);
@@ -1597,26 +1765,35 @@ document.querySelectorAll('[data-toggle-bar]').forEach(btn=>{
 });
 
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-  const t=b.dataset.tab;
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
-  document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==t);
-  if(t==='sala') renderSala();
+  activeTab=b.dataset.tab;
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===activeTab));
+  document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==activeTab);
+  renderActiveTab();
 });
+
 $('salaSubNav').addEventListener('click',e=>{
   const b=e.target.closest('button[data-sp]');if(!b)return;
   const sp=b.dataset.sp;
   $('salaSubNav').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
   ['live','estados','politicas'].forEach(id=>$('sp-'+id).classList.toggle('hide',id!==sp));
 });
+
 $('sSucList').addEventListener('change',e=>{
   if(e.target.id==='sSucAll') document.querySelectorAll('.s-sk').forEach(c=>c.checked=e.target.checked);
   salaSucSel=new Set([...document.querySelectorAll('.s-sk:checked')].map(c=>c.value));
   const tot=document.querySelectorAll('.s-sk').length;
-  if($('sSucAll')) $('sSucAll').checked=salaSucSel.size===tot;
-  updateSalaSucSum(tot); renderSala();
+  salaSucCustom=salaSucSel.size<tot;
+  if($('sSucAll')) $('sSucAll').checked=!salaSucCustom;
+  updateSalaSucSum(tot);
+  renderSala();
+  programarGuardadoPrefsCuenta();
 });
 $('sTecQ').addEventListener('input',renderSala);
-$('sRestoreTec').onclick=()=>{Object.keys(salaTecUI).forEach(k=>{if(salaTecUI[k]==='cerrado')salaTecUI[k]='activo'});renderSala()};
+$('sRestoreTec').onclick=()=>{
+  Object.keys(salaTecUI).forEach(k=>{if(salaTecUI[k]==='cerrado') delete salaTecUI[k]});
+  renderSala();
+  programarGuardadoPrefsCuenta();
+};
 
 $('rMarca').addEventListener('change',()=>{updateRModel();renderResumen()});
 ['rFecha','rDesde','rHasta','rMes','rAnio','rSuc','rTec','rTipo','rModelo'].forEach(id=>$(id).addEventListener('change',renderResumen));
@@ -1636,11 +1813,11 @@ $('rpClear').onclick=()=>{['rpPeriodo','rpTipoCobro'].forEach(id=>$(id).value='a
 ['aFiltro','aSuc','aTec'].forEach(id=>$(id).addEventListener('change',renderAuditoria));
 $('aSearch').addEventListener('input',renderAuditoria);
 $('aKpis').addEventListener('click',e=>{const c=e.target.closest('[data-af]');if(c){$('aFiltro').value=c.dataset.af;renderAuditoria()}});
-$('aBody').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){dismissed.add(b.dataset.del);renderAuditoria()}});
-$('aRestore').onclick=()=>{dismissed.clear();renderAuditoria()};
+$('aBody').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){dismissed.add(b.dataset.del);renderAuditoria();programarGuardadoPrefsCuenta()}});
+$('aRestore').onclick=()=>{dismissed.clear();renderAuditoria();programarGuardadoPrefsCuenta()};
 
 $('expandAll').onclick=()=>{
-  activarAntiApagado();
+  activarWakeLock();
   if(document.fullscreenElement) document.exitFullscreen();
   else document.documentElement.requestFullscreen?.();
 };
@@ -1659,77 +1836,76 @@ function aplicarTema(tema){
 try{const tGuardado=localStorage.getItem('ges_theme_qtc');if(tGuardado==='dark'||tGuardado==='light')aplicarTema(tGuardado)}catch(_){}
 $('theme').onclick=()=>aplicarTema(document.documentElement.dataset.theme==='dark'?'light':'dark');
 
-const tick=()=>{$('clock').textContent=new Date().toLocaleString('es-PE',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})};
-tick(); setInterval(tick,1000);
+// Reloj cada 15s (evita repintados continuos cada segundo en Smart TV escalada)
+const tick=()=>{$('clock').textContent=new Date().toLocaleString('es-PE',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})};
+tick(); setInterval(tick,15000);
 
-/* ==================== MODO TV TALLER (ROTACIÓN SALA <-> RANKING) ==================== */
-let tvActive = false, tvTickTimer = null, tvSecLeft = 35, tvIdx = 0;
-const TV_INTERVAL_SEC = 35;
-const TV_VISTAS = [
-  { tab: 'sala',    nombre: 'Sala de Control' },
-  { tab: 'ranking', nombre: 'Ranking Técnico' }
+/* ==================== 8. MODO TV TALLER (ROTACIÓN SALA <-> RANKING) ==================== */
+let tvActive=false, tvTickTimer=null, tvSecLeft=35, tvIdx=0;
+const TV_INTERVAL_SEC=35;
+const TV_VISTAS=[
+  {tab:'sala',    nombre:'Sala de Control'},
+  {tab:'ranking', nombre:'Ranking Técnico'}
 ];
 
-function aplicarVistaTv(vista) {
-  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === vista.tab));
-  document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== vista.tab);
-  if (vista.tab === 'sala') {
-    ['live', 'estados', 'politicas'].forEach(id => $('sp-' + id).classList.toggle('hide', id !== 'live'));
-    renderSala();
-  } else {
-    renderRanking();
+function aplicarVistaTv(vista){
+  activeTab=vista.tab;
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===vista.tab));
+  document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==vista.tab);
+  if(vista.tab==='sala'){
+    ['live','estados','politicas'].forEach(id=>$('sp-'+id).classList.toggle('hide',id!=='live'));
   }
+  renderActiveTab();
 }
-
-function actualizarPillTv() {
-  const actual = TV_VISTAS[tvIdx];
-  const sig = TV_VISTAS[(tvIdx + 1) % TV_VISTAS.length];
-  $('tvExitBtn').textContent = `📺 TV: ${actual.nombre} · Cambia a ${sig.nombre} en ${tvSecLeft}s · Salir (ESC)`;
+function actualizarPillTv(){
+  const actual=TV_VISTAS[tvIdx];
+  const sig=TV_VISTAS[(tvIdx+1)%TV_VISTAS.length];
+  $('tvExitBtn').textContent=`📺 ${actual.nombre} → ${sig.nombre} (${tvSecLeft}s) · Salir`;
 }
-
-function iniciarModoTv() {
-  activarAntiApagado();
-  tvActive = true;
-  tvIdx = 0;
-  tvSecLeft = TV_INTERVAL_SEC;
+function iniciarModoTv(){
+  activarWakeLock();
+  tvActive=true;
+  tvIdx=0;
+  tvSecLeft=TV_INTERVAL_SEC;
   document.body.classList.add('tv-mode');
   $('tvFloatBar').classList.remove('hide');
   aplicarVistaTv(TV_VISTAS[0]);
   actualizarPillTv();
-  document.documentElement.requestFullscreen?.().catch?.(() => {});
-  setTimeout(() => aplicarResolucionPantalla(leerCfgResolucion()), 200);
+  document.documentElement.requestFullscreen?.().catch?.(()=>{});
+  setTimeout(()=>aplicarResolucionPantalla(leerCfgResolucion()), 200);
 
-  if (tvTickTimer) clearInterval(tvTickTimer);
-  tvTickTimer = setInterval(() => {
-    tvSecLeft--;
-    if (tvSecLeft <= 0) {
-      tvIdx = (tvIdx + 1) % TV_VISTAS.length;
-      tvSecLeft = TV_INTERVAL_SEC;
+  if(tvTickTimer) clearInterval(tvTickTimer);
+  tvTickTimer=setInterval(()=>{
+    tvSecLeft-=5;
+    if(tvSecLeft<=0){
+      tvIdx=(tvIdx+1)%TV_VISTAS.length;
+      tvSecLeft=TV_INTERVAL_SEC;
       aplicarVistaTv(TV_VISTAS[tvIdx]);
     }
     actualizarPillTv();
-  }, 1000);
+  }, 5000);
 }
-
-function detenerModoTv() {
-  if (!tvActive) return;
-  tvActive = false;
-  if (tvTickTimer) { clearInterval(tvTickTimer); tvTickTimer = null; }
+function detenerModoTv(){
+  if(!tvActive) return;
+  tvActive=false;
+  if(tvTickTimer){clearInterval(tvTickTimer);tvTickTimer=null}
   document.body.classList.remove('tv-mode');
   $('tvFloatBar').classList.add('hide');
-  if (document.fullscreenElement) document.exitFullscreen?.().catch?.(() => {});
-  setTimeout(() => aplicarResolucionPantalla(leerCfgResolucion()), 200);
+  if(document.fullscreenElement) document.exitFullscreen?.().catch?.(()=>{});
+  setTimeout(()=>aplicarResolucionPantalla(leerCfgResolucion()), 200);
 }
 
-$('btnTvMode').onclick = () => iniciarModoTv();
-$('tvExitBtn').onclick = () => detenerModoTv();
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && tvActive) detenerModoTv(); });
+$('btnTvMode').onclick=()=>iniciarModoTv();
+$('tvExitBtn').onclick=()=>detenerModoTv();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tvActive)detenerModoTv()});
 
+/* ==================== ARRANQUE AUTOMÁTICO ==================== */
 const savedSess=leerSesionLocal();
-if(savedSess && savedSess.dataKey && savedSess.dataUrl){
+if(savedSess && savedSess.dataKey && savedSess.dataUrl && savedSess.deviceId){
   sesionWeb=savedSess;
-  iniciarAutoRefresco();
-  cargarDatosNube();
+  actualizarUserBadge();
+  iniciarTimersNube();
+  cargarDatosNube(true).then(()=>sincronizarCuenta(true));
 }
 </script>
 </body>
