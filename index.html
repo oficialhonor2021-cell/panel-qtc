@@ -118,6 +118,7 @@ header::before{content:"";position:absolute;top:0;left:0;right:0;height:3.5px;ba
 .btn:disabled{opacity:.45;cursor:default}
 .btn.primary{background:linear-gradient(90deg,#1d4ed8 0%,#2563eb 100%);border-color:#1d4ed8;color:#ffffff}
 .btn.primary:hover:not(:disabled){color:#ffffff}
+.btn.ok-btn{background:var(--ok);border-color:#15803d;color:#ffffff}
 .btn.active{background:color-mix(in srgb,var(--info) 16%,var(--surface));border-color:var(--info);color:var(--info)}
 .btn.wake-on{background:color-mix(in srgb,var(--ok) 15%,var(--surface));border-color:color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ok)}
 .btn.danger{border-color:color-mix(in srgb,var(--bad) 55%,var(--line));color:var(--bad);background:color-mix(in srgb,var(--bad) 6%,var(--surface))}
@@ -293,27 +294,29 @@ tbody tr:last-child td{border-bottom:0}
 .donut-leg div{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .donut-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
 
-/* Sin backdrop-filter: blur() para máximo rendimiento en TV */
-.modal-bg{position:fixed;inset:0;z-index:250;background:rgba(9,18,36,.72);display:grid;place-items:center;padding:10px}
-.modal{width:100%;max-width:980px;max-height:92vh;background:var(--surface);border:1px solid var(--info);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 34px rgba(9,18,36,.35)}
-.modal.sm{max-width:480px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--head-bg);border-bottom:1px solid var(--line)}
-.modal-head h3{font-size:14px;font-weight:800;color:var(--head-text)}
-.modal-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:7px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
-.modal-body{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 12px;background:var(--surface)}
+.modal-bg{position:fixed;inset:0;z-index:250;background:rgba(9,18,36,.74);display:grid;place-items:center;padding:8px}
+.modal{width:100%;max-width:980px;max-height:94vh;background:var(--surface);border:1px solid var(--info);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 34px rgba(9,18,36,.35)}
+.modal.tv-cal-box{max-width:680px;width:95vw}
+.modal-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 13px;background:var(--head-bg);border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:13.5px;font-weight:800;color:var(--head-text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.modal-bar{flex:0 0 auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:7px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.modal-body{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:9px 12px;background:var(--surface)}
+.modal-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;background:var(--surface-2);border-top:1px solid var(--line)}
 
-/* ==================== CALIBRADOR TV CON BOTONES GRANDES ==================== */
-.cal-info{background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--info);border-radius:8px;padding:8px 10px;font-size:11.5px;margin-bottom:10px}
-.cal-lbl{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin:8px 0 5px}
-.cal-presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.cal-opt{padding:9px 8px;border-radius:8px;border:2px solid var(--line);background:var(--surface-2);color:var(--text);font-weight:700;font-size:12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:1px}
-.cal-opt small{font-size:10px;font-weight:500;color:var(--muted)}
-.cal-opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--head-text)}
-.cal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.cal-field{width:100%!important;height:34px!important;font-size:12.5px!important}
-.cal-pad-row{display:flex;align-items:center;gap:8px}
-.cal-pad-row .btn{padding:6px 14px;font-size:14px}
-.cal-acts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line-soft)}
+/* ==================== CALIBRADOR TV HORIZONTAL (0 SCROLL EN 853x480) ==================== */
+.cal-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.cal-opt{padding:8px 9px;border-radius:9px;border:2px solid var(--line);background:var(--surface-2);color:var(--text);font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left}
+.cal-opt:hover,.cal-opt:focus-visible{border-color:var(--accent);background:var(--surface)}
+.cal-opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--surface))}
+.cal-opt-txt{display:flex;flex-direction:column;min-width:0}
+.cal-opt-txt b{font-size:12.5px;color:var(--head-text);line-height:1.15}
+.cal-opt-txt small{font-size:10px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-ok-tag{flex:none;padding:4px 8px;border-radius:6px;font-size:10.5px;font-weight:800;background:var(--accent);color:#fff}
+.cal-opt.on .cal-ok-tag{background:var(--ok)}
+.cal-custom-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line)}
+.cal-custom-row input{width:90px;height:30px;font-size:12px}
+.cal-pad-row{display:flex;align-items:center;gap:6px}
+.cal-pad-row .btn{padding:4px 11px;font-size:13px}
 
 /* Toast discreto de sincronización */
 #syncToast{position:fixed;top:12px;right:14px;z-index:260;background:#0f1d36;color:#fff;border:1px solid #3b82f6;border-radius:8px;padding:7px 12px;font-size:11.5px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.28)}
@@ -348,6 +351,7 @@ body.tv-mode table{font-size:13px}
   html:not(.qtc-scaled),body:not(.qtc-scaled){overflow:auto;height:auto;font-size:13px}
   html:not(.qtc-scaled) #qtc-stage{height:auto;min-height:100vh}
   html:not(.qtc-scaled) .app{height:auto;min-height:100vh;padding:7px;gap:7px;padding-bottom:26px}
+  .cal-presets{grid-template-columns:repeat(2,minmax(0,1fr))}
   header{padding:9px 10px 7px;gap:7px}
   .brand-wrap{border-right:0;padding-right:0}
   .brand-logo-svg{height:26px}
@@ -429,7 +433,7 @@ body.tv-mode table{font-size:13px}
 
     <nav class="tabs" aria-label="Secciones">
       <button type="button" class="on" data-tab="resumen">Resumen</button>
-      <button type="button" data-tab="ranking">Ranking</button>
+      <button type="button" class="on-off" data-tab="ranking">Ranking</button>
       <button type="button" data-tab="sala">Sala de control</button>
       <button type="button" data-tab="repuestos">Repuestos</button>
       <button type="button" data-tab="auditoria">Auditoría <span id="tabAudBadge" class="badge bad">0</span></button>
@@ -696,40 +700,31 @@ body.tv-mode table{font-size:13px}
   </div>
 </div>
 
-<!-- MODAL CALIBRADOR DE PÍXELES TV / PC (BOTONES GRANDES PARA CONTROL REMOTO) -->
+<!-- MODAL CALIBRADOR TV HORIZONTAL (6 CELDAS CON OK INMEDIATO + PIE FIJO SIEMPRE VISIBLE) -->
 <div class="modal-bg hide" id="tvCalModal">
-  <div class="modal sm">
+  <div class="modal tv-cal-box">
     <div class="modal-head">
-      <h3>📐 Resolución de visualización (TV / PC)</h3>
+      <h3>📐 Tamaño de pantalla <span class="pill" id="qtcCalDetect">Detectando...</span></h3>
       <button type="button" class="btn" id="qtcCalClose">✕</button>
     </div>
     <div class="modal-body">
-      <div class="cal-info" id="qtcCalDetect">Detectando pantalla...</div>
-      <label class="cal-lbl">Elige una resolución y pulsa Aceptar:</label>
       <div class="cal-presets" id="qtcCalPresets"></div>
-      <div class="cal-grid hide" id="qtcCalCustom">
-        <div>
-          <label class="cal-lbl">Ancho (px)</label>
-          <input type="number" class="cal-field" id="qtcCalW" min="800" max="3840" value="1920">
-        </div>
-        <div>
-          <label class="cal-lbl">Alto (px)</label>
-          <input type="number" class="cal-field" id="qtcCalH" min="450" max="2160" value="1080">
-        </div>
+      <div class="cal-custom-row hide" id="qtcCalCustom">
+        <label class="f">Ancho <input type="number" id="qtcCalW" min="800" max="3840" value="1920"></label>
+        <label class="f">Alto <input type="number" id="qtcCalH" min="450" max="2160" value="1080"></label>
+        <button type="button" class="btn primary" id="qtcCalCustomOk">Aplicar medida</button>
       </div>
-      <label class="cal-lbl">Margen de bordes (Overscan TV):</label>
+    </div>
+    <div class="modal-foot">
       <div class="cal-pad-row">
+        <span class="muted" style="font-weight:700">Bordes:</span>
         <button type="button" class="btn" id="qtcPadMenos">−</button>
-        <b id="qtcPadVal" style="min-width:54px;text-align:center">0 px</b>
+        <b id="qtcPadVal" style="min-width:44px;text-align:center">0 px</b>
         <button type="button" class="btn" id="qtcPadMas">+</button>
-        <span class="muted">(0 = pantalla completa)</span>
       </div>
-      <div class="cal-acts">
-        <button type="button" class="btn" id="qtcCalReset">Auto</button>
-        <div style="display:flex;gap:6px">
-          <button type="button" class="btn" id="qtcCalCancel">Cancelar</button>
-          <button type="button" class="btn primary" id="qtcCalOk">Aceptar</button>
-        </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button type="button" class="btn" id="qtcCalManualBtn">⚙ Manual</button>
+        <button type="button" class="btn ok-btn" id="qtcCalOk">✓ Aceptar</button>
       </div>
     </div>
   </div>
@@ -818,23 +813,26 @@ document.addEventListener('visibilitychange',()=>{
   }
 });
 
-/* ==================== 2. CALIBRADOR DE PÍXELES TV (BOTONES GRANDES) ==================== */
+/* ==================== 2. CALIBRADOR TV HORIZONTAL (1 CLIC OK POR CELDA + 0 SCROLL) ==================== */
 const KEY_TV_RES='qtc_panel_tv_res_v3';
 const TV_PRESETS=[
-  {id:'auto',      title:'Automático', sub:'Nativo de esta pantalla', w:0,    h:0},
-  {id:'1920x1080', title:'1920 × 1080', sub:'Full HD · Igual que PC ⭐', w:1920, h:1080},
-  {id:'1600x900',  title:'1600 × 900',  sub:'HD+ Amplio (TV)',        w:1600, h:900},
-  {id:'1440x810',  title:'1440 × 810',  sub:'Laptop estándar',        w:1440, h:810},
-  {id:'1366x768',  title:'1366 × 768',  sub:'TV 32" HD',              w:1366, h:768},
-  {id:'1280x720',  title:'1280 × 720',  sub:'HD 720p',                w:1280, h:720},
-  {id:'1024x576',  title:'1024 × 576',  sub:'Letra grande',           w:1024, h:576},
-  {id:'custom',    title:'Personalizado', sub:'Escribir Ancho × Alto', w:1920, h:1080}
+  {id:'auto',      title:'Automático',  sub:'Nativo TV/PC',    w:0,    h:0},
+  {id:'1920x1080', title:'1920 × 1080', sub:'Full HD ⭐ PC',   w:1920, h:1080},
+  {id:'1600x900',  title:'1600 × 900',  sub:'HD+ TV Amplio',   w:1600, h:900},
+  {id:'1440x810',  title:'1440 × 810',  sub:'Laptop estándar', w:1440, h:810},
+  {id:'1366x768',  title:'1366 × 768',  sub:'TV 32" HD',       w:1366, h:768},
+  {id:'1280x720',  title:'1280 × 720',  sub:'HD 720p grande',  w:1280, h:720}
 ];
-let calSelTemp='auto', calPadTemp=0;
+let calCfgAct={id:'auto',w:0,h:0,pad:0};
 
 function leerCfgResolucion(){
   try{return JSON.parse(localStorage.getItem(KEY_TV_RES)||'null')||{id:'auto',w:0,h:0,pad:0}}
   catch(_){return {id:'auto',w:0,h:0,pad:0}}
+}
+function guardarYAplicarResolucion(cfg){
+  calCfgAct=cfg;
+  try{localStorage.setItem(KEY_TV_RES,JSON.stringify(cfg))}catch(_){}
+  aplicarResolucionPantalla(cfg);
 }
 function aplicarResolucionPantalla(cfg){
   const html=document.documentElement, body=document.body, stage=$('qtc-stage');
@@ -865,53 +863,68 @@ function aplicarResolucionPantalla(cfg){
   $('tvCalFloatBtn').textContent=lbl;
 }
 function renderBotonesCalibrador(){
-  $('qtcCalPresets').innerHTML=TV_PRESETS.map(p=>`
-    <button type="button" class="cal-opt${calSelTemp===p.id?' on':''}" data-calid="${p.id}">
-      <span>${p.title}</span><small>${p.sub}</small>
-    </button>`).join('');
-  $('qtcCalCustom').classList.toggle('hide', calSelTemp!=='custom');
-  $('qtcPadVal').textContent=calPadTemp+' px';
+  $('qtcCalPresets').innerHTML=TV_PRESETS.map(p=>{
+    const on=calCfgAct.id===p.id;
+    return`<button type="button" class="cal-opt${on?' on':''}" data-calid="${p.id}">
+      <span class="cal-opt-txt"><b>${p.title}</b><small>${p.sub}</small></span>
+      <span class="cal-ok-tag">${on?'✓ OK':'OK'}</span>
+    </button>`;
+  }).join('');
+  $('qtcPadVal').textContent=(calCfgAct.pad||0)+' px';
 }
 function abrirModalCalibrador(){
-  const cfg=leerCfgResolucion();
-  calSelTemp=cfg.id||'auto';
-  calPadTemp=Number(cfg.pad)||0;
-  $('qtcCalW').value=cfg.w||1920;
-  $('qtcCalH').value=cfg.h||1080;
-  $('qtcCalDetect').innerHTML=`Pantalla detectada: <b>${window.innerWidth} × ${window.innerHeight} px</b><br><span class="muted">Para TV INNOS elige <b>1600 × 900</b> o <b>1920 × 1080</b> y pulsa <b>Aceptar</b>.</span>`;
+  calCfgAct=leerCfgResolucion();
+  $('qtcCalW').value=calCfgAct.w||1920;
+  $('qtcCalH').value=calCfgAct.h||1080;
+  $('qtcCalCustom').classList.toggle('hide', calCfgAct.id!=='custom');
+  $('qtcCalDetect').textContent=`${window.innerWidth} × ${window.innerHeight} px`;
   renderBotonesCalibrador();
   $('tvCalModal').classList.remove('hide');
 }
+
+// Cada celda aplica y guarda al instante con 1 solo clic del control remoto
 $('qtcCalPresets').addEventListener('click',e=>{
   const b=e.target.closest('[data-calid]');if(!b)return;
-  calSelTemp=b.dataset.calid;
-  renderBotonesCalibrador();
+  const chosen=TV_PRESETS.find(p=>p.id===b.dataset.calid)||TV_PRESETS[0];
+  const nuevo={id:chosen.id, w:chosen.w, h:chosen.h, pad:Number(calCfgAct.pad)||0};
+  guardarYAplicarResolucion(nuevo);
+  $('tvCalModal').classList.add('hide');
+  mostrarToast(`📐 Pantalla: ${chosen.title}`, 2200);
 });
-$('qtcPadMenos').onclick=()=>{calPadTemp=Math.max(0,calPadTemp-4);$('qtcPadVal').textContent=calPadTemp+' px'};
-$('qtcPadMas').onclick=()=>{calPadTemp=Math.min(60,calPadTemp+4);$('qtcPadVal').textContent=calPadTemp+' px'};
+$('qtcPadMenos').onclick=()=>{
+  calCfgAct.pad=Math.max(0,(Number(calCfgAct.pad)||0)-4);
+  guardarYAplicarResolucion(calCfgAct);
+  $('qtcPadVal').textContent=calCfgAct.pad+' px';
+};
+$('qtcPadMas').onclick=()=>{
+  calCfgAct.pad=Math.min(60,(Number(calCfgAct.pad)||0)+4);
+  guardarYAplicarResolucion(calCfgAct);
+  $('qtcPadVal').textContent=calCfgAct.pad+' px';
+};
+$('qtcCalManualBtn').onclick=()=>$('qtcCalCustom').classList.toggle('hide');
+$('qtcCalCustomOk').onclick=()=>{
+  const nuevo={
+    id:'custom',
+    w:Math.max(800,parseInt($('qtcCalW').value,10)||1920),
+    h:Math.max(450,parseInt($('qtcCalH').value,10)||1080),
+    pad:Number(calCfgAct.pad)||0
+  };
+  guardarYAplicarResolucion(nuevo);
+  $('tvCalModal').classList.add('hide');
+  mostrarToast(`📐 Pantalla: ${nuevo.w} × ${nuevo.h}`, 2200);
+};
+$('qtcCalOk').onclick=()=>{
+  if(!$('qtcCalCustom').classList.contains('hide')){
+    $('qtcCalCustomOk').click();
+  }else{
+    guardarYAplicarResolucion(calCfgAct);
+    $('tvCalModal').classList.add('hide');
+  }
+};
 $('btnTvCal').onclick=abrirModalCalibrador;
 $('tvCalFloatBtn').onclick=abrirModalCalibrador;
 $('qtcCalClose').onclick=()=>$('tvCalModal').classList.add('hide');
-$('qtcCalCancel').onclick=()=>$('tvCalModal').classList.add('hide');
 $('tvCalModal').onclick=e=>{if(e.target===$('tvCalModal'))$('tvCalModal').classList.add('hide')};
-$('qtcCalReset').onclick=()=>{
-  const def={id:'auto',w:0,h:0,pad:0};
-  try{localStorage.setItem(KEY_TV_RES,JSON.stringify(def))}catch(_){}
-  aplicarResolucionPantalla(def);
-  $('tvCalModal').classList.add('hide');
-};
-$('qtcCalOk').onclick=()=>{
-  const chosen=TV_PRESETS.find(p=>p.id===calSelTemp)||TV_PRESETS[0];
-  const cfg={
-    id:chosen.id,
-    w:chosen.id==='custom'?Math.max(800,parseInt($('qtcCalW').value,10)||1920):chosen.w,
-    h:chosen.id==='custom'?Math.max(450,parseInt($('qtcCalH').value,10)||1080):chosen.h,
-    pad:calPadTemp
-  };
-  try{localStorage.setItem(KEY_TV_RES,JSON.stringify(cfg))}catch(_){}
-  aplicarResolucionPantalla(cfg);
-  $('tvCalModal').classList.add('hide');
-};
 window.addEventListener('resize',()=>aplicarResolucionPantalla(leerCfgResolucion()));
 aplicarResolucionPantalla(leerCfgResolucion());
 
@@ -1067,7 +1080,6 @@ async function sincronizarCuenta(forzarDirecto){
     const devId=sesionWeb.deviceId;
 
     if(forzarDirecto){
-      // Al pulsar el botón ↻ manual, consulta directa al instante
       const res=await llamarApiWeb({
         accion:'SYNC_CUENTA',
         usuario:sesionWeb.usuario,
@@ -1085,7 +1097,6 @@ async function sincronizarCuenta(forzarDirecto){
       return;
     }
 
-    // Sondeo automático ligero vía sesiones.enc.json en GitHub (0 cuota /exec)
     const sUrl=sesionWeb.sessionsUrl || String(sesionWeb.dataUrl||'').replace('datos.enc.json','sesiones.enc.json');
     if(!sUrl) return;
     const resp=await fetch(sUrl+'?v='+Date.now(), {cache:'no-store'});
@@ -1094,7 +1105,6 @@ async function sincronizarCuenta(forzarDirecto){
     const data=await descifrarJsonWeb(env, sesionWeb.dataKey);
     if(!data || !data.ok) return;
 
-    // Solo validar expulsión si el archivo en GitHub es igual o más reciente que nuestro login
     const fileTs=Number(data.ts)||0;
     const myTs=Number(sesionWeb.sessionTs)||0;
     if(fileTs>=myTs && data.sesiones){
@@ -1206,7 +1216,7 @@ $('detailModal').onclick=e=>{if(e.target===$('detailModal'))$('detailModal').cla
 ['mMarca','mModelo'].forEach(id=>$(id).addEventListener('change',renderModalTable));
 $('mSearch').addEventListener('input',renderModalTable);
 
-/* ==================== INGESTA DE DATOS + RENDER PEREZOSO (1 SOLA PESTAÑA) ==================== */
+/* ==================== INGESTA DE DATOS + RENDER PEREZOSO ==================== */
 function ingest(payload){
   L={};
   const es=payload.es||[];
@@ -1836,7 +1846,6 @@ function aplicarTema(tema){
 try{const tGuardado=localStorage.getItem('ges_theme_qtc');if(tGuardado==='dark'||tGuardado==='light')aplicarTema(tGuardado)}catch(_){}
 $('theme').onclick=()=>aplicarTema(document.documentElement.dataset.theme==='dark'?'light':'dark');
 
-// Reloj cada 15s (evita repintados continuos cada segundo en Smart TV escalada)
 const tick=()=>{$('clock').textContent=new Date().toLocaleString('es-PE',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})};
 tick(); setInterval(tick,15000);
 
