@@ -1308,7 +1308,89 @@ html[data-theme=dark] .sday-ms summary{
   border:1px dashed color-mix(in srgb,var(--info) 45%,var(--line));
   color:var(--head-text);line-height:1.25
 }
+/* ==================== CLON 1:1 DE PC PARA CUALQUIER SMART TV (TODAS LAS PESTAÑAS Y FICHAS) ==================== */
+.sala-live-layout{
+  grid-template-columns:minmax(0,1fr) clamp(340px,26.8%,430px);
+}
+body.tv-mode .sala-live-layout{
+  grid-template-columns:minmax(0,1fr) clamp(370px,28%,470px);
+}
 
+/* Cuando el autoprograma de píxeles está activo, mantener el diseño de escritorio PC en las 6 pestañas */
+html.qtc-scaled,html.qtc-scaled body{overflow:hidden!important}
+html.qtc-scaled header{padding:6px 11px 5px;gap:7px}
+html.qtc-scaled body.tv-mode header{padding:8px 14px}
+html.qtc-scaled .brand-wrap{border-right:1px solid var(--line-soft);padding-right:9px}
+html.qtc-scaled .brand-logo-svg{height:27px}
+html.qtc-scaled header .tabs{order:0;width:auto;margin-left:0;padding-top:0;border-top:0}
+html.qtc-scaled .tabs > button[data-tab]{padding:5px 10px;font-size:11.3px}
+html.qtc-scaled .mob-bar-toggle{display:none!important}
+html.qtc-scaled .bar.collapsible{display:flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important;padding:5px 10px!important}
+html.qtc-scaled body.tv-mode .bar,html.qtc-scaled body.tv-mode .bar.collapsible{display:none!important}
+html.qtc-scaled .bar.collapsible .f{justify-content:flex-start;width:auto;font-size:10.5px}
+html.qtc-scaled .bar.collapsible select,html.qtc-scaled .bar.collapsible input{height:26px;font-size:11px;width:auto}
+html.qtc-scaled .bar.collapsible input[type=search]{width:150px}
+html.qtc-scaled .bar.collapsible .sep{display:block}
+html.qtc-scaled .clock,html.qtc-scaled #expandAll{display:inline-flex!important}
+html.qtc-scaled th.hm,html.qtc-scaled td.hm{display:table-cell!important}
+html.qtc-scaled span.hm,html.qtc-scaled div.hm{display:inline!important}
+
+/* Grillas exactas de PC en Resumen, Ranking, Sala de Control, RTAT Gerencia, Repuestos y Auditoría */
+html.qtc-scaled .pipeline{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html.qtc-scaled .kpis{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+html.qtc-scaled .kpis.six{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html.qtc-scaled .kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html.qtc-scaled .kpis.four{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html.qtc-scaled .grid-res{grid-template-columns:1fr 1.18fr 1.05fr!important;grid-template-rows:minmax(0,1fr)!important}
+html.qtc-scaled .col-stack{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:1fr 1fr!important}
+html.qtc-scaled .comp-grid{grid-template-columns:1.15fr 1fr 1fr!important}
+html.qtc-scaled .split{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important}
+html.qtc-scaled .podium{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html.qtc-scaled .ger-split{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(230px,1.12fr) minmax(170px,.88fr)!important}
+html.qtc-scaled .ger-top{grid-template-columns:1.45fr 1fr!important}
+html.qtc-scaled .aud-charts{grid-template-columns:265px 1fr 1fr!important;height:116px!important}
+html.qtc-scaled .sala-live-layout,html.qtc-scaled body:not(.tv-mode) .sala-live-layout{
+  grid-template-columns:minmax(0,1fr) clamp(340px,26.8%,430px)!important;
+}
+html.qtc-scaled body.tv-mode .sala-live-layout{
+  grid-template-columns:minmax(0,1fr) clamp(370px,28%,470px)!important;
+}
+html.qtc-scaled .sala-day-col,html.qtc-scaled body:not(.tv-mode) .sala-day-col{max-height:none!important}
+html.qtc-scaled .s-tops{height:clamp(172px,27%,260px)!important;grid-template-columns:1fr 1fr!important}
+html.qtc-scaled .s-tg{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.qtc-scaled .s-master-wrap{max-width:440px!important;min-width:230px!important;width:auto!important;flex:1 1 280px!important}
+html.qtc-scaled .s-mdrop{max-height:760px!important}
+html.qtc-scaled .s-mcol-body{max-height:430px!important}
+html.qtc-scaled .s-mboard.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html.qtc-scaled .s-mboard.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html.qtc-scaled .s-mboard.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.qtc-scaled .box{min-height:0!important}
+html.qtc-scaled .box-body,html.qtc-scaled .tbl-wrap{max-height:none!important}
+html.qtc-scaled table{min-width:0!important}
+
+/* Ventanas flotantes (Ficha 5 pasos y Calibrador) escaladas igual que en PC */
+html.qtc-scaled #detailModal .modal{
+  position:fixed;left:50%;top:50%;
+  width:min(1360px,calc(95vw / var(--qtc-scale,1)));max-width:none;
+  max-height:calc(92vh / var(--qtc-scale,1));
+  transform:translate(-50%,-50%) scale(var(--qtc-scale,1));transform-origin:center center;
+}
+html.qtc-scaled #tvCalModal .modal.tv-cal-box{
+  position:fixed;left:50%;top:50%;
+  width:min(740px,calc(94vw / var(--qtc-cal-scale,1)));max-width:none;
+  max-height:calc(92vh / var(--qtc-cal-scale,1));
+  transform:translate(-50%,-50%) scale(var(--qtc-cal-scale,1));transform-origin:center center;
+}
+html.qtc-scaled .ficha-top-grid{grid-template-columns:1.05fr 1.35fr!important}
+html.qtc-scaled .ficha-split-4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html.qtc-scaled .ficha-hud-dual{grid-template-columns:1.08fr 1fr!important}
+html.qtc-scaled .ord-tl{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html.qtc-scaled .ord-tl-phases{grid-template-columns:3fr 2fr!important}
+html.qtc-scaled .s-od{grid-template-columns:1fr 1fr!important}
+html.qtc-scaled .cal-presets{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html.qtc-scaled .multi-eq-row.cnt-2{grid-template-columns:repeat(2,minmax(270px,450px))!important}
+html.qtc-scaled .multi-eq-row.cnt-3{grid-template-columns:repeat(3,minmax(260px,1fr))!important}
+html.qtc-scaled .multi-eq-row.cnt-4{grid-template-columns:repeat(4,minmax(245px,1fr))!important}
 </style>
 
 </head>
@@ -2863,15 +2945,15 @@ document.addEventListener('visibilitychange',()=>{
   }
 });
 
-/* ==================== 2. ADAPTADOR UNIVERSAL CUALQUIER SMART TV v4 ==================== */
-const KEY_TV_RES='qtc_panel_tv_res_v4';
-const KEY_TV_RES_LEGACY='qtc_panel_tv_res_v3';
+/* ==================== 2. ADAPTADOR UNIVERSAL CUALQUIER SMART TV v5 ==================== */
+const KEY_TV_RES='qtc_panel_tv_res_v5';
+const KEY_TV_RES_LEGACY='qtc_panel_tv_res_v4';
 const TV_PRESETS=[
   {id:'auto',          title:'Auto Nativo',       sub:'PC / Laptop / Móvil',  w:0,    h:0,    fit:'width'},
-  {id:'smart_tv_auto', title:'Auto-Fit Smart TV', sub:'★ Cualquier marca TV', w:1760, h:990,  fit:'contain'},
+  {id:'smart_tv_auto', title:'Auto-Fit Smart TV', sub:'★ Clon exacto PC en TV',w:1600,h:900,  fit:'contain'},
   {id:'2160p_uhd',     title:'TV 4K Ultra HD',    sub:'55"–85" Alta densidad',w:2240, h:1260, fit:'contain'},
-  {id:'1920x1080',     title:'1920 × 1080',       sub:'Full HD 1080p Estándar',w:1920,h:1080, fit:'contain'},
-  {id:'1600x900',      title:'1600 × 900',        sub:'TV 43"–50" Equilibrado',w:1600,h:900,  fit:'contain'},
+  {id:'1920x1080',     title:'1920 × 1080',       sub:'Full HD 1080p Amplio', w:1920, h:1080, fit:'contain'},
+  {id:'1600x900',      title:'1600 × 900',        sub:'TV 32"–55" Igual a PC',w:1600, h:900,  fit:'contain'},
   {id:'1440x810',      title:'1440 × 810',        sub:'Lectura a 4 metros',   w:1440, h:810,  fit:'contain'},
   {id:'1366x768',      title:'1366 × 768',        sub:'TV 32" HD Clásica',    w:1366, h:768,  fit:'contain'},
   {id:'1280x720',      title:'1280 × 720',        sub:'Zoom Máximo Taller',   w:1280, h:720,  fit:'contain'}
@@ -2880,16 +2962,26 @@ let calCfgAct={id:'auto',w:0,h:0,pad:0,fit:'contain'};
 
 function esNavegadorSmartTV(){
   const ua=navigator.userAgent||'';
-  return /SmartTV|SMART-TV|Web0S|WebOS|Tizen|BRAVIA|AFT|Android TV|GoogleTV|Hisense|VIDAA|TCL|Innos|HbbTV|NetCast/i.test(ua);
+  if(/SmartTV|SMART-TV|Web0S|WebOS|Tizen|BRAVIA|AFT|Android TV|GoogleTV|GTV|ATV|Hisense|VIDAA|TCL|Innos|HbbTV|NetCast|Viera|CrKey|PhilipsTV|Large Screen/i.test(ua)) return true;
+  // Nunca forzar modo TV en PC Windows, Mac o iPhone/iPad
+  if(/Windows NT|Macintosh|iPhone|iPad|iPod/i.test(ua)) return false;
+  const w=window.innerWidth||0, h=window.innerHeight||0;
+  // Android TV 11..14 (incluyendo User-Agent reducido de Chrome): tiene "Android" sin "Mobile" en pantalla horizontal
+  if(/Android/i.test(ua)) return !/Mobile/i.test(ua) && w>h*1.2;
+  // Navegador de TV con opción "Sitio para computadora / Desktop site" activada (envía Linux/X11 en viewport <= 1400)
+  if(/Linux|X11/i.test(ua) && w>h*1.2 && w<=1400) return true;
+  return false;
 }
 function leerCfgResolucion(){
   try{
-    const v4=JSON.parse(localStorage.getItem(KEY_TV_RES)||'null');
-    if(v4) return Object.assign({fit:'contain',pad:0}, v4);
-    const v3=JSON.parse(localStorage.getItem(KEY_TV_RES_LEGACY)||'null');
-    if(v3) return Object.assign({fit:'contain',pad:0}, v3);
+    const v5=JSON.parse(localStorage.getItem(KEY_TV_RES)||'null');
+    if(v5) return Object.assign({fit:'contain',pad:0}, v5);
   }catch(_){}
-  if(esNavegadorSmartTV()) return {id:'smart_tv_auto',w:1760,h:990,pad:8,fit:'contain'};
+  if(esNavegadorSmartTV()) return {id:'smart_tv_auto',w:1600,h:900,pad:4,fit:'contain'};
+  try{
+    const v4=JSON.parse(localStorage.getItem(KEY_TV_RES_LEGACY)||'null');
+    if(v4) return Object.assign({fit:'contain',pad:0}, v4);
+  }catch(_){}
   return {id:'auto',w:0,h:0,pad:0,fit:'width'};
 }
 function mostrarGuiaBordeSeguro(padVal){
@@ -2912,6 +3004,8 @@ function aplicarResolucionPantalla(cfg){
   if(!cfg||cfg.id==='auto'||!cfg.w||!cfg.h){
     html.classList.remove('qtc-scaled');
     body.classList.remove('qtc-scaled');
+    html.style.removeProperty('--qtc-scale');
+    html.style.removeProperty('--qtc-cal-scale');
     stage.style.cssText='';
     $('btnTvCal').textContent=t('btn_tvscreen');
     $('tvCalFloatBtn').textContent=t('btn_tvscreen');
@@ -2928,6 +3022,8 @@ function aplicarResolucionPantalla(cfg){
   }
   html.classList.add('qtc-scaled');
   body.classList.add('qtc-scaled');
+  html.style.setProperty('--qtc-scale', escala.toFixed(4));
+  html.style.setProperty('--qtc-cal-scale', Math.min(1, escala).toFixed(4));
   stage.style.left=padVal+'px';
   stage.style.top=padVal+'px';
   stage.style.width=stageW+'px';
