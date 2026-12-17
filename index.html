@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark" translate="no">
+<html lang="es" data-theme="light" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#060b16">
+<meta name="theme-color" content="#eaf1fa">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="google" content="notranslate">
-<title>Grupo QTC Perú · Gestioo Analytics Telemetry v3.8</title>
+<title>Grupo QTC Perú · Gestioo Analytics Telemetry v3.9</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ==================== SISTEMA VISUAL QTC TELEMETRY & FLIGHT DECK v3.8 ==================== */
+/* ==================== SISTEMA VISUAL QTC TELEMETRY & FLIGHT DECK v3.9 ==================== */
 :root{
   --qtc-purple:#843195; --qtc-orange:#f46317; --qtc-gold:#fcb813;
   --qtc-grad:linear-gradient(90deg,#843195 0%,#f46317 52%,#fcb813 100%);
@@ -40,8 +40,8 @@
   --info:#0284c7;
   --purple:#843195;
   --logo-sub:#475569;
-  --shadow:0 2px 8px rgba(11,25,46,.06);
-  --card-shadow:0 1px 3px rgba(11,25,46,.05);
+  --shadow:0 2px 8px rgba(11,25,46,.07);
+  --card-shadow:0 1px 3px rgba(11,25,46,.06);
   --r:10px;
   color-scheme:light;
 }
@@ -106,13 +106,13 @@ html.qtc-scaled .app{height:100%!important;max-width:none!important;margin:0!imp
 /* ==================== LOGIN CORPORATIVO QTC ==================== */
 .login-wrap{position:fixed;inset:0;z-index:200;background:var(--bg-grad);display:grid;place-items:center;padding:16px}
 .login-card{
-  width:100%;max-width:405px;background:var(--surface);border:1px solid var(--line);
-  border-radius:16px;padding:26px 24px 22px;box-shadow:0 18px 44px rgba(0,0,0,.38);
+  width:100%;max-width:410px;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:26px 24px 22px;box-shadow:0 18px 44px rgba(0,0,0,.22);
   display:flex;flex-direction:column;gap:13px;position:relative;overflow:hidden
 }
 .login-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--qtc-grad)}
 .login-card::after{content:"";position:absolute;top:10px;right:10px;width:16px;height:16px;border-top:2px solid var(--hud-corner);border-right:2px solid var(--hud-corner);pointer-events:none}
-.login-top-lang{display:flex;justify-content:flex-end;margin-bottom:-6px}
+.login-top-lang{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:-4px}
 .login-brand{display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--line-soft)}
 .login-brand svg{height:56px;width:auto}
 .login-brand .sub{font:800 11px/1.2 var(--font-mono);color:var(--info);letter-spacing:.9px;text-transform:uppercase}
@@ -125,10 +125,10 @@ html.qtc-scaled .app{height:100%!important;max-width:none!important;margin:0!imp
 .l-btn:hover:not(:disabled){filter:brightness(1.08)}
 .l-btn:disabled{opacity:.55;cursor:wait}
 
-/* ==================== CABECERA, IDIOMA Y BARRA GLOBAL GARANTÍA ==================== */
+/* ==================== CABECERA, CONTROLES RESALTADOS Y BARRA GLOBAL GARANTÍA ==================== */
 .app{width:100%;height:100%;display:flex;flex-direction:column;gap:6px;padding:6px 7px;max-width:1960px;margin:0 auto}
 header{
-  flex:0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  flex:0 0 auto;display:flex;align-items:center;gap:7px;flex-wrap:wrap;
   background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
   padding:6px 11px 5px;box-shadow:var(--shadow);position:relative;overflow:hidden
 }
@@ -203,7 +203,7 @@ header::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;back
 .btn{
   padding:4px 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);
   color:var(--text);cursor:pointer;font-size:11px;font-weight:700;white-space:nowrap;
-  display:inline-flex;align-items:center;gap:4px
+  display:inline-flex;align-items:center;gap:4px;transition:all .15s ease
 }
 .btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
 .btn:disabled{opacity:.45;cursor:default}
@@ -211,8 +211,72 @@ header::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;back
 .btn.primary:hover:not(:disabled){color:#ffffff;filter:brightness(1.08)}
 .btn.ok-btn{background:var(--ok);border-color:#059669;color:#ffffff}
 .btn.active{background:color-mix(in srgb,var(--accent) 18%,var(--surface));border-color:var(--accent);color:var(--accent)}
-.btn.wake-on{background:color-mix(in srgb,var(--ok) 15%,var(--surface));border-color:color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ok)}
 .btn.danger{border-color:color-mix(in srgb,var(--bad) 55%,var(--line));color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
+
+/* BOTÓN RESALTADO ANTI-APAGADO (PANTALLA ON / REPOSO) */
+.btn-wake{
+  padding:5px 11px;font-size:11.4px;font-weight:800;border-width:1.5px;
+  border-color:#94a3b8;background:var(--surface-2);color:var(--muted)
+}
+.btn-wake:hover:not(:disabled){border-color:#10b981;color:#059669}
+.btn-wake.wake-on{
+  background:linear-gradient(90deg,#059669 0%,#10b981 100%)!important;
+  border-color:#34d399!important;color:#ffffff!important;
+  box-shadow:0 2px 11px rgba(16,185,129,.44)!important
+}
+
+/* BOTONES RESALTADOS MODO TV (FIJO SALA Y ROTATIVO) */
+.btn-tv-fijo{
+  padding:5px 11px;font-size:11.4px;font-weight:800;border-width:1.5px;
+  border-color:color-mix(in srgb,var(--qtc-orange) 65%,var(--line));
+  background:color-mix(in srgb,var(--qtc-orange) 11%,var(--surface));
+  color:#c2410c
+}
+[data-theme=dark] .btn-tv-fijo{color:#fb923c}
+.btn-tv-fijo:hover:not(:disabled){background:linear-gradient(90deg,#ea580c 0%,#f59e0b 100%);color:#fff;border-color:#fbbf24}
+.btn-tv-fijo.tv-on{
+  background:linear-gradient(90deg,#ea580c 0%,#f59e0b 100%)!important;
+  border-color:#fde047!important;color:#ffffff!important;
+  box-shadow:0 2px 12px rgba(234,88,12,.5)!important
+}
+
+.btn-tv-rot{
+  padding:5px 11px;font-size:11.4px;font-weight:800;border-width:1.5px;
+  border-color:color-mix(in srgb,#7c3aed 62%,var(--line));
+  background:color-mix(in srgb,#7c3aed 10%,var(--surface));
+  color:#6d28d9
+}
+[data-theme=dark] .btn-tv-rot{color:#c084fc}
+.btn-tv-rot:hover:not(:disabled){background:linear-gradient(90deg,#7c3aed 0%,#2563eb 100%);color:#fff;border-color:#60a5fa}
+.btn-tv-rot.tv-on{
+  background:linear-gradient(90deg,#7c3aed 0%,#2563eb 100%)!important;
+  border-color:#93c5fd!important;color:#ffffff!important;
+  box-shadow:0 2px 12px rgba(124,58,237,.5)!important
+}
+
+/* BOTÓN GRANDE Y RESALTADO MODO CLARO / OSCURO */
+.btn-theme-toggle{
+  padding:5px 12px;border-radius:8px;font-size:11.6px;font-weight:800;border:1.5px solid var(--line);
+  letter-spacing:.15px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:all .15s ease
+}
+html[data-theme=light] .btn-theme-toggle{
+  background:linear-gradient(90deg,#fef3c7 0%,#fde68a 100%);
+  border-color:#f59e0b;color:#78350f;
+  box-shadow:0 2px 8px rgba(245,158,11,.28)
+}
+html[data-theme=light] .btn-theme-toggle:hover{
+  background:linear-gradient(90deg,#fde68a 0%,#fcd34d 100%);
+  border-color:#d97706;color:#451a03
+}
+html[data-theme=dark] .btn-theme-toggle{
+  background:linear-gradient(90deg,#312e81 0%,#4c1d95 100%);
+  border-color:#818cf8;color:#f8fafc;
+  box-shadow:0 2px 10px rgba(99,102,241,.44)
+}
+html[data-theme=dark] .btn-theme-toggle:hover{
+  filter:brightness(1.14);border-color:#c4b5fd;color:#ffffff
+}
+
 .btn-amp{padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--accent);font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
 .btn-amp:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
 
@@ -248,7 +312,7 @@ select:focus,input:focus{border-color:var(--accent);outline:none}
 input[type=search]{width:150px}
 .sep{width:1px;height:18px;background:var(--line);margin:0 2px}
 
-/* ==================== BUSCADOR MAESTRO FUTURISTA MULTI-COLUMNA v3.8 ==================== */
+/* ==================== BUSCADOR MAESTRO FUTURISTA MULTI-COLUMNA ==================== */
 .s-master-wrap{position:static;flex:1 1 280px;max-width:440px;min-width:230px}
 .s-master-box{
   display:flex;align-items:center;gap:5px;height:28px;padding:0 8px;
@@ -272,7 +336,7 @@ input[type=search]{width:150px}
   position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:95;
   max-height:calc(100vh - 150px);overflow-y:auto;overflow-x:hidden;
   background:var(--surface);border:1.5px solid var(--accent);border-radius:12px;
-  box-shadow:0 22px 54px rgba(0,0,0,.6);display:flex;flex-direction:column;
+  box-shadow:0 22px 54px rgba(0,0,0,.45);display:flex;flex-direction:column;
   backdrop-filter:blur(10px)
 }
 .s-mdrop::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--qtc-grad);z-index:6;pointer-events:none}
@@ -295,10 +359,7 @@ input[type=search]{width:150px}
 [data-theme=light] .s-ambig-note{color:#b45309}
 mark.q-hl{background:color-mix(in srgb,var(--qtc-gold) 42%,transparent);color:var(--head-text);padding:0 2.5px;border-radius:3px;font-weight:800}
 
-/* Tablero HUD Multi-Columna por Categorías (N° Orden | Serie/IMEI | Cliente/DNI | Técnico) */
-.s-mboard{
-  display:grid;gap:10px;padding:10px 12px;align-items:start;background:var(--surface-2)
-}
+.s-mboard{display:grid;gap:10px;padding:10px 12px;align-items:start;background:var(--surface-2)}
 .s-mboard.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .s-mboard.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .s-mboard.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -306,14 +367,9 @@ mark.q-hl{background:color-mix(in srgb,var(--qtc-gold) 42%,transparent);color:va
 
 .s-mcol{
   background:var(--surface);border:1px solid var(--line);border-top:3.5px solid var(--c,var(--info));
-  border-radius:10px;display:flex;flex-direction:column;min-width:0;overflow:hidden;
-  box-shadow:var(--card-shadow)
+  border-radius:10px;display:flex;flex-direction:column;min-width:0;overflow:hidden;box-shadow:var(--card-shadow)
 }
-.s-mcol.c-ord{--c:var(--info)}
-.s-mcol.c-ser{--c:var(--purple)}
-.s-mcol.c-cli{--c:var(--ok)}
-.s-mcol.c-tec{--c:var(--qtc-orange)}
-
+.s-mcol.c-ord{--c:var(--info)}.s-mcol.c-ser{--c:var(--purple)}.s-mcol.c-cli{--c:var(--ok)}.s-mcol.c-tec{--c:var(--qtc-orange)}
 .s-mcol-head{
   display:flex;align-items:center;justify-content:space-between;gap:6px;
   padding:7px 10px;background:var(--head-bg);border-bottom:1px solid var(--line);
@@ -325,13 +381,8 @@ mark.q-hl{background:color-mix(in srgb,var(--qtc-gold) 42%,transparent);color:va
   border:1px solid color-mix(in srgb,var(--c,var(--info)) 38%,transparent);
   color:var(--c,var(--info))
 }
-.s-mcol-body{
-  max-height:50vh;overflow-y:auto;padding:7px;display:flex;flex-direction:column;gap:6px
-}
-/* Cuando solo hay 1 categoría activa, sus tarjetas se distribuyen en 3-5 columnas dinámicas sin huecos */
-.s-mcol-body.grid-cards{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;max-height:56vh
-}
+.s-mcol-body{max-height:50vh;overflow-y:auto;padding:7px;display:flex;flex-direction:column;gap:6px}
+.s-mcol-body.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;max-height:56vh}
 
 .s-mcard{
   padding:8px 10px;border-radius:9px;border:1px solid var(--line-soft);
@@ -339,21 +390,13 @@ mark.q-hl{background:color-mix(in srgb,var(--qtc-gold) 42%,transparent);color:va
   cursor:pointer;display:flex;flex-direction:column;gap:5px;min-width:0;
   position:relative;transition:border-color .14s,transform .14s,box-shadow .14s
 }
-.s-mcard:hover{
-  border-color:var(--accent);transform:translateY(-1px);
-  box-shadow:0 4px 14px rgba(2,132,199,.18)
-}
-.s-mcard.is-active-dock{
-  border-color:var(--ok);box-shadow:0 0 0 1px var(--ok),0 4px 12px rgba(16,185,129,.18)
-}
+.s-mcard:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 14px rgba(2,132,199,.18)}
+.s-mcard.is-active-dock{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok),0 4px 12px rgba(16,185,129,.18)}
 .s-mc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .s-mc-id{font-size:12.5px;font-weight:800;color:var(--head-text);display:flex;align-items:center;gap:5px;min-width:0}
 .s-mc-eq{font-size:11.3px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s-mc-meta{font-size:10.2px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center;line-height:1.3}
-.s-mc-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
-  padding-top:4px;border-top:1px dashed var(--line-soft);margin-top:auto
-}
+.s-mc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding-top:4px;border-top:1px dashed var(--line-soft);margin-top:auto}
 
 .s-multi-btn{
   padding:3px 8px;border-radius:7px;border:1px solid var(--ok);
@@ -362,19 +405,12 @@ mark.q-hl{background:color-mix(in srgb,var(--qtc-gold) 42%,transparent);color:va
 }
 .s-multi-btn:hover,.s-multi-btn.on{background:var(--ok);color:#fff}
 
-/* Dock Horizontal Proporcional para Equipos del Cliente (1, 2, 3, 4, 5+ columnas sin estirarse de más) */
 .multi-eq-panel{
   padding:10px 12px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%,var(--surface-2)) 0%,var(--surface-2) 100%);
   border-bottom:1.5px solid var(--accent);position:relative
 }
-.multi-eq-hdr{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)
-}
-.multi-eq-row{
-  display:grid;gap:9px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;
-  grid-auto-flow:column;grid-auto-columns:minmax(275px,1fr)
-}
+.multi-eq-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.multi-eq-row{display:grid;gap:9px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;grid-auto-flow:column;grid-auto-columns:minmax(275px,1fr)}
 .multi-eq-row.cnt-1{grid-auto-flow:row;grid-template-columns:minmax(280px,460px)}
 .multi-eq-row.cnt-2{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(270px,450px))}
 .multi-eq-row.cnt-3{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(260px,1fr))}
@@ -385,53 +421,27 @@ mark.q-hl{background:color-mix(in srgb,var(--qtc-gold) 42%,transparent);color:va
   border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:6px;
   box-shadow:var(--card-shadow);min-width:0;position:relative
 }
-.multi-eq-col.is-main{
-  border-color:var(--accent);border-top-color:var(--qtc-gold);
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent),var(--shadow)
-}
-.multi-eq-col.st-ok{border-top-color:var(--ok)}
-.multi-eq-col.st-warn{border-top-color:var(--warn)}
-.multi-eq-col.st-bad{border-top-color:var(--bad)}
+.multi-eq-col.is-main{border-color:var(--accent);border-top-color:var(--qtc-gold);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent),var(--shadow)}
+.multi-eq-col.st-ok{border-top-color:var(--ok)}.multi-eq-col.st-warn{border-top-color:var(--warn)}.multi-eq-col.st-bad{border-top-color:var(--bad)}
 .meq-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
-.meq-where{
-  padding:4px 8px;border-radius:7px;font-size:10.6px;font-weight:800;
-  background:var(--surface-2);border:1px solid var(--line-soft);
-  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap
-}
-.meq-dates{
-  display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;padding:6px 8px;
-  border-radius:7px;background:var(--surface-2);font-size:10.3px;border:1px solid var(--line-soft)
-}
+.meq-where{padding:4px 8px;border-radius:7px;font-size:10.6px;font-weight:800;background:var(--surface-2);border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.meq-dates{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;padding:6px 8px;border-radius:7px;background:var(--surface-2);font-size:10.3px;border:1px solid var(--line-soft)}
 .meq-dates div span{display:block;font-size:9.1px;color:var(--muted);font-weight:700;text-transform:uppercase}
 .meq-dates div b{font-family:var(--font-mono);font-size:10.4px;color:var(--head-text)}
-.meq-work{
-  font-size:10.7px;line-height:1.35;padding:6px 8px;border-radius:7px;
-  background:color-mix(in srgb,var(--info) 7%,var(--surface-2));border-left:3px solid var(--accent);
-  max-height:74px;overflow-y:auto
-}
+.meq-work{font-size:10.7px;line-height:1.35;padding:6px 8px;border-radius:7px;background:color-mix(in srgb,var(--info) 7%,var(--surface-2));border-left:3px solid var(--accent);max-height:74px;overflow-y:auto}
 
-/* ==================== FICHA FUTURISTA v3.8: HUD DUAL (TÉCNICO vs ESPERA CLIENTE) + 5 TARJETAS CON DÍAS ==================== */
-.ficha-hud-dual{
-  display:grid;grid-template-columns:1.08fr 1fr;gap:9px;margin-bottom:10px
-}
+/* ==================== FICHA FUTURISTA: HUD DUAL + 5 TARJETAS CON DÍAS ==================== */
+.ficha-hud-dual{display:grid;grid-template-columns:1.08fr 1fr;gap:9px;margin-bottom:10px}
 .fh-zone{
   padding:10px 13px;border-radius:11px;border:1.5px solid var(--line);
   background:linear-gradient(155deg,var(--surface) 0%,var(--surface-2) 100%);
-  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  box-shadow:var(--card-shadow)
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--card-shadow)
 }
 .fh-zone::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4.5px;background:var(--zc,var(--info))}
 .fh-zone::after{content:"";position:absolute;top:7px;right:7px;width:12px;height:12px;border-top:2px solid color-mix(in srgb,var(--zc,var(--info)) 55%,transparent);border-right:2px solid color-mix(in srgb,var(--zc,var(--info)) 55%,transparent);pointer-events:none}
-.fh-zone.tec-done{
-  --zc:var(--ok);border-color:color-mix(in srgb,var(--ok) 52%,var(--line));
-  background:linear-gradient(155deg,color-mix(in srgb,var(--ok) 11%,var(--surface)) 0%,var(--surface-2) 100%)
-}
+.fh-zone.tec-done{--zc:var(--ok);border-color:color-mix(in srgb,var(--ok) 52%,var(--line));background:linear-gradient(155deg,color-mix(in srgb,var(--ok) 11%,var(--surface)) 0%,var(--surface-2) 100%)}
 .fh-zone.tec-live{--zc:var(--info);border-color:color-mix(in srgb,var(--info) 48%,var(--line))}
-.fh-zone.cli-wait{
-  --zc:var(--qtc-orange);border-color:var(--warn);
-  background:linear-gradient(155deg,color-mix(in srgb,var(--warn) 14%,var(--surface)) 0%,var(--surface-2) 100%);
-  box-shadow:0 0 18px rgba(245,158,11,.14)
-}
+.fh-zone.cli-wait{--zc:var(--qtc-orange);border-color:var(--warn);background:linear-gradient(155deg,color-mix(in srgb,var(--warn) 14%,var(--surface)) 0%,var(--surface-2) 100%);box-shadow:0 0 18px rgba(245,158,11,.14)}
 .fh-zone.cli-done{--zc:var(--purple);border-color:color-mix(in srgb,var(--purple) 45%,var(--line))}
 .fh-zone.cli-idle{--zc:var(--muted);opacity:.78}
 .fh-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
@@ -442,43 +452,16 @@ mark.q-hl{background:color-mix(in srgb,var(--qtc-gold) 42%,transparent);color:va
 .fh-big{display:block;font:800 20px/1.05 var(--font-mono);color:var(--zc,var(--head-text))}
 .fh-tag{display:block;font:700 9.6px/1.2 var(--font-mono);color:var(--muted);margin-top:2px}
 
-.ord-tl-phases{
-  display:grid;grid-template-columns:3fr 2fr;gap:8px;margin-bottom:4px
-}
-.ord-phase-bar{
-  padding:3.5px 10px;border-radius:7px;font:800 9.6px/1.2 var(--font-mono);
-  text-transform:uppercase;letter-spacing:.45px;display:flex;align-items:center;justify-content:space-between;gap:6px
-}
-.ord-phase-bar.ph-tec{
-  background:color-mix(in srgb,var(--info) 13%,var(--surface-2));
-  border:1px solid color-mix(in srgb,var(--info) 36%,var(--line));color:var(--info)
-}
-.ord-phase-bar.ph-cli{
-  background:color-mix(in srgb,var(--qtc-orange) 14%,var(--surface-2));
-  border:1px solid color-mix(in srgb,var(--qtc-orange) 42%,var(--line));color:var(--qtc-orange)
-}
+.ord-tl-phases{display:grid;grid-template-columns:3fr 2fr;gap:8px;margin-bottom:4px}
+.ord-phase-bar{padding:3.5px 10px;border-radius:7px;font:800 9.6px/1.2 var(--font-mono);text-transform:uppercase;letter-spacing:.45px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ord-phase-bar.ph-tec{background:color-mix(in srgb,var(--info) 13%,var(--surface-2));border:1px solid color-mix(in srgb,var(--info) 36%,var(--line));color:var(--info)}
+.ord-phase-bar.ph-cli{background:color-mix(in srgb,var(--qtc-orange) 14%,var(--surface-2));border:1px solid color-mix(in srgb,var(--qtc-orange) 42%,var(--line));color:var(--qtc-orange)}
 
-.ord-tl{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;
-  margin-bottom:10px;padding:9px 10px;border-radius:11px;
-  background:var(--surface-2);border:1px solid var(--line)
-}
-.ord-tl-step{
-  padding:8px 9px;border-radius:9px;border:1px solid var(--line-soft);
-  background:var(--surface);display:flex;flex-direction:column;gap:4px;position:relative;min-width:0;
-  transition:transform .14s,border-color .14s
-}
+.ord-tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:10px;padding:9px 10px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line)}
+.ord-tl-step{padding:8px 9px;border-radius:9px;border:1px solid var(--line-soft);background:var(--surface);display:flex;flex-direction:column;gap:4px;position:relative;min-width:0;transition:transform .14s,border-color .14s}
 .ord-tl-step.done{border-color:color-mix(in srgb,var(--ok) 48%,var(--line));border-top:3.5px solid var(--ok)}
-.ord-tl-step.curr{
-  border-color:var(--accent);border-top:4px solid var(--info);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 13%,var(--surface)) 0%,var(--surface) 100%);
-  box-shadow:0 4px 14px rgba(2,132,199,.2)
-}
-.ord-tl-step.wait-cli{
-  border-color:var(--warn);border-top:4px solid var(--qtc-orange);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--warn) 15%,var(--surface)) 0%,var(--surface) 100%);
-  box-shadow:0 4px 16px rgba(244,99,23,.2)
-}
+.ord-tl-step.curr{border-color:var(--accent);border-top:4px solid var(--info);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 13%,var(--surface)) 0%,var(--surface) 100%);box-shadow:0 4px 14px rgba(2,132,199,.2)}
+.ord-tl-step.wait-cli{border-color:var(--warn);border-top:4px solid var(--qtc-orange);background:linear-gradient(180deg,color-mix(in srgb,var(--warn) 15%,var(--surface)) 0%,var(--surface) 100%);box-shadow:0 4px 16px rgba(244,99,23,.2)}
 .ord-tl-step.custody-sep{box-shadow:inset 2px 0 0 color-mix(in srgb,var(--qtc-orange) 35%,transparent)}
 .ord-tl-step.pend{opacity:.58;border-top:3px dashed var(--line)}
 .ord-tl-hdr{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:9.8px;font-weight:800;text-transform:uppercase;color:var(--muted)}
@@ -486,26 +469,11 @@ mark.q-hl{background:color-mix(in srgb,var(--qtc-gold) 42%,transparent);color:va
 .ord-tl-step.curr .ord-tl-hdr{color:var(--accent)}
 .ord-tl-step.wait-cli .ord-tl-hdr{color:var(--qtc-orange)}
 
-/* Píldora destacada de DÍAS en cada una de las 5 tarjetas */
-.ord-tl-days{
-  align-self:flex-start;padding:2.5px 8px;border-radius:6px;
-  font:800 10.5px/1.15 var(--font-mono);
-  background:color-mix(in srgb,var(--info) 14%,var(--surface-2));
-  border:1px solid color-mix(in srgb,var(--info) 32%,var(--line));color:var(--head-text)
-}
-.ord-tl-step.done .ord-tl-days{
-  background:color-mix(in srgb,var(--ok) 15%,var(--surface-2));
-  border-color:color-mix(in srgb,var(--ok) 38%,var(--line));color:var(--ok)
-}
-.ord-tl-step.wait-cli .ord-tl-days{
-  background:color-mix(in srgb,var(--warn) 22%,var(--surface-2));
-  border-color:var(--warn);color:var(--warn)
-}
+.ord-tl-days{align-self:flex-start;padding:2.5px 8px;border-radius:6px;font:800 10.5px/1.15 var(--font-mono);background:color-mix(in srgb,var(--info) 14%,var(--surface-2));border:1px solid color-mix(in srgb,var(--info) 32%,var(--line));color:var(--head-text)}
+.ord-tl-step.done .ord-tl-days{background:color-mix(in srgb,var(--ok) 15%,var(--surface-2));border-color:color-mix(in srgb,var(--ok) 38%,var(--line));color:var(--ok)}
+.ord-tl-step.wait-cli .ord-tl-days{background:color-mix(in srgb,var(--warn) 22%,var(--surface-2));border-color:var(--warn);color:var(--warn)}
 [data-theme=light] .ord-tl-step.wait-cli .ord-tl-days{color:#9a3412}
-.ord-tl-step.pend .ord-tl-days{
-  background:var(--surface-2);border-color:var(--line-soft);color:var(--muted)
-}
-
+.ord-tl-step.pend .ord-tl-days{background:var(--surface-2);border-color:var(--line-soft);color:var(--muted)}
 .ord-tl-dt{font:800 11.2px/1.2 var(--font-mono);color:var(--head-text)}
 .ord-tl-dur{font:600 9.6px/1.2 var(--font-sans);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
@@ -522,7 +490,8 @@ mark.q-hl{background:color-mix(in srgb,var(--qtc-gold) 42%,transparent);color:va
 .pipe-step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3.5px;background:var(--c,var(--info))}
 .pipe-step::after{content:"▸";position:absolute;right:5px;top:4px;font-size:10px;color:var(--muted);opacity:.55}
 .pipe-step:last-child::after{content:"✓"}
-.pipe-step.st-ent{--c:#38bdf8}.pipe-step.st-rep{--c:#818cf8}.pipe-step.st-cot{--c:var(--warn)}.pipe-step.st-sal{--c:var(--qtc-orange)}.pipe-step.st-fin{--c:var(--ok)}
+.pipe-step.st-ent{--c:#0284c7}.pipe-step.st-rep{--c:#6366f1}.pipe-step.st-cot{--c:var(--warn)}.pipe-step.st-sal{--c:var(--qtc-orange)}.pipe-step.st-fin{--c:var(--ok)}
+[data-theme=dark] .pipe-step.st-ent{--c:#38bdf8}[data-theme=dark] .pipe-step.st-rep{--c:#818cf8}
 .pipe-step.bottleneck{border-color:color-mix(in srgb,var(--c) 65%,var(--line));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 28%,transparent)}
 .pipe-info{min-width:0;flex:1}
 .pipe-lbl{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.35px;color:var(--muted);white-space:nowrap}
@@ -545,11 +514,7 @@ mark.q-hl{background:color-mix(in srgb,var(--qtc-gold) 42%,transparent);color:va
   transition:border-color .15s,transform .15s,box-shadow .15s
 }
 .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3.5px;background:var(--c,var(--info))}
-.kpi::after{
-  content:"";position:absolute;top:0;right:0;width:12px;height:12px;
-  background:linear-gradient(225deg,color-mix(in srgb,var(--c,var(--info)) 32%,transparent) 50%,transparent 50%);
-  pointer-events:none
-}
+.kpi::after{content:"";position:absolute;top:0;right:0;width:12px;height:12px;background:linear-gradient(225deg,color-mix(in srgb,var(--c,var(--info)) 32%,transparent) 50%,transparent 50%);pointer-events:none}
 .kpi.click{cursor:pointer}
 .kpi.click:hover,.kpi.selected{border-color:var(--c,var(--accent));transform:translateY(-1px);box-shadow:0 4px 12px rgba(2,132,199,.2)}
 .kpi.selected{box-shadow:inset 0 0 0 1px var(--c,var(--accent)),0 4px 12px rgba(2,132,199,.22)}
@@ -573,10 +538,7 @@ mark.q-hl{background:color-mix(in srgb,var(--qtc-gold) 42%,transparent);color:va
 .box-head.qtc-p::before{background:var(--purple)}
 .box-head.qtc-o::before{background:var(--qtc-orange)}
 .box-head.qtc-g::before{background:var(--ok)}
-.box-head h2{
-  font-size:10.8px;font-weight:800;color:var(--head-text);text-transform:uppercase;
-  letter-spacing:.45px;display:flex;align-items:center;gap:6px;padding-left:3px
-}
+.box-head h2{font-size:10.8px;font-weight:800;color:var(--head-text);text-transform:uppercase;letter-spacing:.45px;display:flex;align-items:center;gap:6px;padding-left:3px}
 .box-body{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:7px 10px;background:var(--surface)}
 .box-body.zone{background:var(--surface-2)}
 
@@ -694,18 +656,24 @@ tbody tr:last-child td{border-bottom:0}
 .bar-rk{flex:1;max-width:75px;height:6px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line-soft);overflow:hidden}
 .bar-rk i{display:block;height:100%;background:var(--ok);border-radius:6px}
 
-/* ==================== SALA DE CONTROL EN VIVO ==================== */
+/* ==================== SALA DE CONTROL EN VIVO + COLUMNA DERECHA PULSO DEL DÍA ==================== */
 .s-subnav{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
 .s-subnav::-webkit-scrollbar{display:none}
 .s-subnav button{padding:4px 10px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
 .s-subnav button.on{background:linear-gradient(90deg,#0284c7 0%,#2563eb 100%);border-color:#38bdf8;color:#ffffff}
+
+.sala-live-layout{
+  flex:1 1 auto;min-height:0;display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(340px,26.8vw,430px);gap:7px
+}
+.sala-live-main{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px}
 
 .s-leg{display:flex;gap:11px;font-size:10.8px;font-weight:600;color:var(--head-text);align-items:center;flex-wrap:wrap;flex:0 0 auto;padding:4px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
 .s-leg span{display:inline-flex;align-items:center;gap:5px}
 .s-sem{width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;font:900 9.5px/1 var(--font-mono);color:#fff;flex:none}
 .s-sem.ok{background:#10b981}.s-sem.warn{background:#fbbf24;color:#1c1917}.s-sem.bad{background:#f43f5e}.s-sem.neut{background:#64748b}
 
-.s-tops{height:clamp(175px,27%,265px);display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:0 0 auto}
+.s-tops{height:clamp(172px,27%,260px);display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:0 0 auto}
 .s-tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-content:start}
 .s-it{
   display:flex;flex-direction:column;gap:3px;padding:7px 9px;border-radius:8px;
@@ -723,7 +691,7 @@ tbody tr:last-child td{border-bottom:0}
 .s-cn{min-width:24px;text-align:center;padding:2px 7px;border-radius:99px;font-size:10.5px;font-weight:800}
 .s-cn.ok{background:#10b981;color:#fff}.s-cn.warn{background:#fbbf24;color:#1c1917}.s-cn.bad{background:#f43f5e;color:#fff}
 
-.s-tec{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px;align-content:start}
+.s-tec{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;align-content:start}
 .s-tc{
   padding:9px 11px;background:linear-gradient(180deg,var(--surface) 0%,var(--surface-2) 100%);
   border:1px solid var(--line);border-top:3px solid var(--info);border-radius:10px;
@@ -755,6 +723,94 @@ tbody tr:last-child td{border-bottom:0}
 .s-tbtn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface)}
 .s-tbtn.cont{border-color:var(--ok);color:var(--ok)}
 .s-tbtn.cls:hover{border-color:var(--bad);color:var(--bad)}
+
+/* COLUMNA DERECHA: PULSO Y SALIDAS DEL DÍA (REINICIO AUTOMÁTICO A 0 CADA DÍA) */
+.sala-day-col{
+  border-top:3.5px solid var(--qtc-orange);
+  background:var(--surface);display:flex;flex-direction:column;min-height:0;min-width:0
+}
+.sday-head{flex-wrap:wrap;gap:6px;padding:6px 10px}
+.sday-suc-sel{
+  height:25px;max-width:170px;padding:1px 7px;border-radius:6px;
+  border:1.5px solid color-mix(in srgb,var(--accent) 55%,var(--line));
+  background:var(--surface);color:var(--head-text);font-size:10.5px;font-weight:800;cursor:pointer
+}
+.sday-kpis{
+  flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
+  padding:6px 8px;background:var(--surface-2);border-bottom:1px solid var(--line)
+}
+.sday-kpi{
+  padding:5px 3px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  cursor:pointer;position:relative;overflow:hidden;transition:all .14s ease
+}
+.sday-kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--kc,var(--info))}
+.sday-kpi.k-ent{--kc:#0284c7}.sday-kpi.k-rep{--kc:#6366f1}.sday-kpi.k-cot{--kc:var(--warn)}.sday-kpi.k-sal{--kc:var(--qtc-orange)}.sday-kpi.k-fin{--kc:var(--ok)}
+[data-theme=dark] .sday-kpi.k-ent{--kc:#38bdf8}[data-theme=dark] .sday-kpi.k-rep{--kc:#818cf8}
+.sday-kpi:hover{border-color:var(--kc);transform:translateY(-1px)}
+.sday-kpi.on{
+  border-color:var(--kc);
+  background:color-mix(in srgb,var(--kc) 14%,var(--surface));
+  box-shadow:0 2px 8px color-mix(in srgb,var(--kc) 25%,transparent)
+}
+.sday-kpi .sk-ico{font-size:11px;line-height:1}
+.sday-kpi .sk-num{font:800 16px/1.1 var(--font-mono);color:var(--kc,var(--head-text))}
+.sday-kpi .sk-lbl{font-size:8.5px;font-weight:800;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+.sday-subbar{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:5px 10px;background:var(--head-bg);border-bottom:1px solid var(--line-soft);
+  font-size:10px;font-weight:800;color:var(--head-text);text-transform:uppercase;letter-spacing:.3px
+}
+.sday-feed{
+  flex:1 1 auto;min-height:120px;overflow-y:auto;padding:7px 8px;
+  background:var(--surface-2);display:flex;flex-direction:column;gap:6px
+}
+.sday-row{
+  padding:7px 9px;border-radius:9px;border:1px solid var(--line);
+  border-left:4px solid var(--rc,var(--qtc-orange));background:var(--surface);
+  display:flex;flex-direction:column;gap:3px;cursor:pointer;
+  box-shadow:var(--card-shadow);transition:border-color .14s,transform .14s
+}
+.sday-row:hover{border-color:var(--accent);transform:translateX(-1px)}
+.sday-row.r-ent{--rc:#0284c7}.sday-row.r-rep{--rc:#6366f1}.sday-row.r-cot{--rc:var(--warn)}.sday-row.r-sal{--rc:var(--qtc-orange)}.sday-row.r-fin{--rc:var(--ok)}
+.sdr-top{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.sdr-time{
+  font:800 10.5px/1.1 var(--font-mono);padding:2px 6px;border-radius:5px;
+  background:color-mix(in srgb,var(--rc,var(--qtc-orange)) 16%,var(--surface-2));
+  color:var(--rc,var(--qtc-orange));border:1px solid color-mix(in srgb,var(--rc,var(--qtc-orange)) 35%,transparent)
+}
+.sdr-eq{font-size:11.3px;font-weight:800;color:var(--head-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sdr-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;color:var(--muted)}
+.sdr-tec{font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.sday-tecs-wrap{
+  flex:0 0 auto;max-height:34%;display:flex;flex-direction:column;
+  border-top:1.5px solid var(--line);background:var(--surface)
+}
+.sday-tecs-hdr{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:5px 10px;background:var(--head-bg);border-bottom:1px solid var(--line-soft);
+  font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.35px;color:var(--head-text)
+}
+.sday-tecs-list{overflow-y:auto;padding:6px 8px;display:flex;flex-direction:column;gap:4px}
+.sday-tec-row{
+  display:flex;align-items:center;justify-content:space-between;gap:7px;
+  padding:4.5px 8px;border-radius:7px;border:1px solid var(--line-soft);
+  background:var(--surface-2);cursor:pointer;transition:border-color .12s,background .12s
+}
+.sday-tec-row:hover{border-color:var(--accent);background:var(--surface-3)}
+.sdt-left{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.sdt-av{
+  width:22px;height:22px;border-radius:6px;flex:none;display:grid;place-items:center;
+  font:800 9.5px/1 var(--font-mono);color:#fff;background:linear-gradient(135deg,#f46317 0%,#843195 100%)
+}
+.sdt-nm{font-size:11px;font-weight:800;color:var(--head-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sdt-suc{font-size:9.3px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sdt-cnt{
+  font:800 12px/1 var(--font-mono);padding:3px 9px;border-radius:99px;
+  background:linear-gradient(90deg,#059669,#10b981);color:#fff;flex:none
+}
 
 .s-od{border:1px solid var(--line);border-left:5px solid var(--info);border-radius:10px;padding:11px 14px;margin-bottom:8px;display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;font-size:13px;line-height:1.45;background:var(--surface-2)}
 .s-od.ok{border-left-color:var(--ok)}.s-od.warn{border-left-color:var(--warn)}.s-od.bad{border-left-color:var(--bad)}.s-od.neut{border-left-color:#64748b}
@@ -817,20 +873,43 @@ body.tv-mode header{padding:8px 14px}
 body.tv-mode .brand-txt b{font-size:16px}
 body.tv-mode .live{font-size:12px;padding:5px 12px}
 body.tv-mode .tv-hdr-info{display:flex!important;margin-left:auto;align-items:center;gap:10px}
+body.tv-mode .sala-live-layout{grid-template-columns:minmax(0,1fr) clamp(370px,28vw,470px)}
 body.tv-mode .s-nm{font-size:14.5px}
 body.tv-mode .s-cnt{font-size:24px}
 body.tv-mode .s-st span{font-size:11.5px;padding:4px 10px}
 body.tv-mode .s-it{font-size:13px;padding:9px 11px}
+body.tv-mode .sday-kpi .sk-num{font-size:19px}
+body.tv-mode .sday-kpi .sk-lbl{font-size:9.3px}
+body.tv-mode .sdr-eq{font-size:12.8px}
+body.tv-mode .sdt-nm{font-size:12.5px}
+body.tv-mode .sdt-cnt{font-size:13.5px}
 body.tv-mode .kpi strong{font-size:22px}
 body.tv-mode .pipe-num{font-size:23px}
 body.tv-mode .pod .pn{font-size:25px}
 body.tv-mode table{font-size:13px}
 .tv-hdr-info{display:none}
-.tv-float-bar{position:fixed;right:14px;bottom:14px;z-index:180;display:flex;align-items:center;gap:6px;opacity:.88;transition:opacity .2s}
-.tv-float-bar:hover{opacity:1}
-.tv-exit-btn{padding:7px 13px;border-radius:99px;border:1px solid var(--accent);background:rgba(8,16,32,.94);color:#f8fafc;font-weight:800;font-size:11.5px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.tv-float-bar{position:fixed;left:14px;bottom:14px;z-index:180;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 28px);opacity:.82;transition:opacity .2s}
+.tv-float-bar:hover,.tv-float-bar.open{opacity:1}
+.tv-fab-toggle{
+  width:38px;height:38px;border-radius:50%;border:2px solid var(--accent);
+  background:rgba(8,16,32,.94);color:#f8fafc;font-size:16px;font-weight:800;
+  cursor:pointer;display:inline-grid;place-items:center;flex:none;
+  box-shadow:0 6px 18px rgba(0,0,0,.48);transition:transform .15s,border-color .15s,background .15s
+}
+.tv-fab-toggle:hover,.tv-fab-toggle:focus-visible{border-color:var(--qtc-gold);color:var(--qtc-gold);transform:scale(1.06)}
+.tv-float-bar.open .tv-fab-toggle{background:linear-gradient(135deg,#0284c7,#2563eb);border-color:#fde047;color:#ffffff}
+.tv-float-items{display:none;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 8px;border-radius:99px;background:rgba(5,10,20,.82);border:1px solid rgba(56,189,248,.35);backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.tv-float-bar.open .tv-float-items{display:flex}
+.tv-exit-btn{padding:6px 12px;border-radius:99px;border:1.5px solid var(--accent);background:rgba(8,16,32,.94);color:#f8fafc;font-weight:800;font-size:11.5px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:all .15s}
 .tv-exit-btn:hover{border-color:var(--qtc-gold);color:var(--qtc-gold)}
-
+.tv-exit-btn.mode-fijo{background:linear-gradient(90deg,#ea580c,#f59e0b);border-color:#fde047;color:#fff}
+.tv-exit-btn.mode-rot{background:linear-gradient(90deg,#7c3aed,#2563eb);border-color:#93c5fd;color:#fff}
+.tv-exit-btn.is-paused{background:linear-gradient(90deg,#f59e0b,#fbbf24);border-color:#fef08a;color:#1c1917}
+.tv-suc-float{
+  height:31px;max-width:195px;padding:0 11px;border-radius:99px;
+  border:1.5px solid var(--accent);background:rgba(8,16,32,.94);color:#f8fafc;
+  font-weight:800;font-size:11.3px;cursor:pointer
+}
 @media (max-width:1280px){
   .kpis,.kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))}
   .grid-res,.comp-grid,.split,.ger-top,.ficha-hud-dual{grid-template-columns:1fr 1fr}
@@ -839,6 +918,10 @@ body.tv-mode table{font-size:13px}
   .cal-presets{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ord-tl{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ord-tl-phases{grid-template-columns:1fr}
+}
+@media (max-width:1020px){
+  body:not(.tv-mode) .sala-live-layout{grid-template-columns:1fr}
+  body:not(.tv-mode) .sala-day-col{max-height:470px}
 }
 @media (max-width:780px){
   html:not(.qtc-scaled),body:not(.qtc-scaled){overflow:auto;height:auto;font-size:13px}
@@ -860,7 +943,7 @@ body.tv-mode table{font-size:13px}
   .bar.collapsible input[type=search]{width:100%}
   .bar.collapsible .sep{display:none}
   .s-master-wrap{max-width:100%;width:100%;flex:1 1 100%}
-  .s-mboard.cols-4,.s-mboard.cols-3,.s-mboard.cols-2,.ficha-hud-dual,.multi-eq-row.cnt-2,.multi-eq-row.cnt-3,.multi-eq-row.cnt-4{grid-template-columns:1fr}
+  .s-mboard.cols-4,.s-mboard.cols-3,.s-mboard.cols-2,.ficha-hud-dual,.multi-eq-row.cnt-2,.multi-eq-row.cnt-3,.multi-eq-row.cnt-4,.sala-live-layout{grid-template-columns:1fr}
   .pipeline,.ord-tl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kpis,.kpis.six,.kpis.five,.kpis.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .kpi{padding:8px 10px}
@@ -872,7 +955,362 @@ body.tv-mode table{font-size:13px}
   table{min-width:520px;font-size:12px}
   .clock,.hm,#expandAll{display:none!important}
 }
+/* ==================== ZONIFICACIÓN VISUAL POR COLORES DE BLOQUE (CLARO Y OSCURO) ==================== */
+:root{
+  --bg:#dce5f2;
+  --bg-grad:linear-gradient(180deg,#d8e2f0 0%,#e4ebf5 100%);
+}
+/* Barras superiores en tono pizarra neutro para que destaquen los bloques operativos */
+html[data-theme=light] .gar-global-bar,
+html[data-theme=light] .bar,
+html[data-theme=light] .s-leg{
+  background:#eef2f7;
+  border-color:#cbd5e1;
+}
+html[data-theme=dark] .gar-global-bar,
+html[data-theme=dark] .bar,
+html[data-theme=dark] .s-leg{
+  background:#0d1526;
+  border-color:#233554;
+}
+
+/* Separación más clara entre zonas de Sala de Control */
+.sala-live-layout{gap:10px}
+.sala-live-main,.s-tops{gap:9px}
+
+/* Base común de bloques con cabeceras de alto contraste */
+.box{
+  border-width:2px;
+  border-radius:11px;
+  --blk-border:#3b82f6;
+  --blk-head:linear-gradient(90deg,#1e3a8a 0%,#0284c7 100%);
+  --blk-floor:#e6f0ff;
+  border-color:var(--blk-border);
+  box-shadow:0 4px 14px rgba(15,23,42,.09);
+}
+html[data-theme=dark] .box{
+  --blk-border:#2563eb;
+  --blk-floor:#08162b;
+  box-shadow:0 6px 18px rgba(0,0,0,.45);
+}
+.box > .box-head{
+  background:var(--blk-head)!important;
+  border-bottom:1px solid rgba(255,255,255,.18);
+  padding:7px 11px;
+  --info:#7dd3fc;
+  --ok:#6ee7b7;
+}
+.box > .box-head::before{background:rgba(255,255,255,.45)!important;width:4px}
+.box > .box-head h2{color:#ffffff!important;font-size:11.2px;letter-spacing:.5px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.box > .box-head .muted{
+  color:#f8fafc!important;
+  background:rgba(0,0,0,.24);
+  padding:2px 8px;
+  border-radius:99px;
+}
+.box > .box-head .pill,
+.box > .box-head .badge.info,
+.box > .box-head .badge.purple,
+.box > .box-head .badge.neut{
+  background:rgba(255,255,255,.2)!important;
+  color:#ffffff!important;
+  border-color:rgba(255,255,255,.4)!important;
+}
+.box > .box-head .s-cn{border:1px solid rgba(255,255,255,.55)}
+.box > .box-head .btn-amp{
+  background:rgba(255,255,255,.94)!important;
+  color:#0f172a!important;
+  border-color:transparent!important;
+  box-shadow:0 1px 4px rgba(0,0,0,.2);
+}
+.box > .box-head .btn-amp:hover{background:#fde047!important;color:#1c1917!important}
+html[data-theme=light] .box > .box-head select{
+  background:#ffffff!important;color:#0f172a!important;border-color:rgba(255,255,255,.7)!important;
+}
+html[data-theme=dark] .box > .box-head select{
+  background:#091324!important;color:#f8fafc!important;border-color:rgba(255,255,255,.38)!important;
+}
+.box > .box-body,
+.box > .box-body.zone{
+  background:var(--blk-floor)!important;
+}
+
+/* Temas automáticos por familia para Resumen, Ranking, Gerencia, Repuestos y Auditoría */
+.box:has(> .box-head.qtc-p){
+  --blk-border:#8b5cf6;
+  --blk-head:linear-gradient(90deg,#581c87 0%,#7e22ce 100%);
+  --blk-floor:#f3ecff;
+}
+html[data-theme=dark] .box:has(> .box-head.qtc-p){--blk-border:#7c3aed;--blk-floor:#160f29}
+
+.box:has(> .box-head.qtc-o){
+  --blk-border:#f97316;
+  --blk-head:linear-gradient(90deg,#9a3412 0%,#ea580c 100%);
+  --blk-floor:#fff1e6;
+}
+html[data-theme=dark] .box:has(> .box-head.qtc-o){--blk-border:#ea580c;--blk-floor:#211209}
+
+.box:has(> .box-head.qtc-g){
+  --blk-border:#10b981;
+  --blk-head:linear-gradient(90deg,#065f46 0%,#059669 100%);
+  --blk-floor:#e6f9f0;
+}
+html[data-theme=dark] .box:has(> .box-head.qtc-g){--blk-border:#059669;--blk-floor:#071e17}
+
+/* Variedad adicional en Resumen para que ningún bloque vecino repita color */
+.grid-res > .col-stack:nth-child(2) > .box:nth-child(2){
+  --blk-border:#0d9488;
+  --blk-head:linear-gradient(90deg,#115e59 0%,#0d9488 100%);
+  --blk-floor:#e6f7f6;
+}
+html[data-theme=dark] .grid-res > .col-stack:nth-child(2) > .box:nth-child(2){--blk-border:#14b8a6;--blk-floor:#071d1f}
+
+.grid-res > .col-stack:nth-child(3) > .box:nth-child(2){
+  --blk-border:#6366f1;
+  --blk-head:linear-gradient(90deg,#312e81 0%,#4f46e5 100%);
+  --blk-floor:#eef0ff;
+}
+html[data-theme=dark] .grid-res > .col-stack:nth-child(3) > .box:nth-child(2){--blk-border:#6366f1;--blk-floor:#10132b}
+
+/* ==================== LOS 4 BLOQUES DE SALA DE CONTROL (100% DIFERENCIADOS) ==================== */
+/* 1. CHEQUEO INICIAL (ENTRADA) -> VIOLETA / ÍNDIGO */
+#sp-live .s-tops > .box:first-child{
+  --blk-border:#8b5cf6;
+  --blk-head:linear-gradient(90deg,#4c1d95 0%,#7c3aed 100%);
+  --blk-floor:#f1ebff;
+}
+html[data-theme=dark] #sp-live .s-tops > .box:first-child{
+  --blk-border:#8b5cf6;
+  --blk-floor:#150f2b;
+}
+
+/* 2. LISTOS POR ENTREGAR (SALIDA) -> VERDE ESMERALDA */
+#sp-live .s-tops > .box:last-child{
+  --blk-border:#10b981;
+  --blk-head:linear-gradient(90deg,#065f46 0%,#059669 100%);
+  --blk-floor:#e4f9ef;
+}
+html[data-theme=dark] #sp-live .s-tops > .box:last-child{
+  --blk-border:#10b981;
+  --blk-floor:#061f18;
+}
+
+/* 3. TÉCNICOS ACTIVOS (MESA DE TALLER) -> AZUL COBALTO (tarjetas limpias sin halo rojo) */
+#sp-live .sala-live-main > .box{
+  --blk-border:#2563eb;
+  --blk-head:linear-gradient(90deg,#1e3a8a 0%,#0284c7 100%);
+  --blk-floor:#e3effd;
+}
+html[data-theme=dark] #sp-live .sala-live-main > .box{
+  --blk-border:#3b82f6;
+  --blk-floor:#081529;
+}
+.s-tc{
+  background:var(--surface)!important;
+  border:1px solid color-mix(in srgb,var(--line) 85%,#94a3b8)!important;
+  border-top:4px solid var(--info)!important;
+  box-shadow:0 2px 7px rgba(15,23,42,.08)!important;
+}
+.s-tc.sev-ok{border-top-color:var(--ok)!important}
+.s-tc.sev-warn{border-top-color:var(--warn)!important}
+.s-tc.sev-bad{border-top-color:var(--bad)!important}
+
+/* 4. PULSO DEL DÍA (COLUMNA DERECHA) -> NARANJA QTC + PIE PIZARRA ESMERALDA */
+#salaDayCol{
+  --blk-border:#f97316;
+  --blk-head:linear-gradient(90deg,#9a3412 0%,#ea580c 60%,#d97706 100%);
+  border:2.5px solid var(--blk-border)!important;
+  box-shadow:-4px 0 16px rgba(234,88,12,.12),0 4px 14px rgba(15,23,42,.1)!important;
+}
+html[data-theme=light] #salaDayCol .sday-kpis{background:#fff7ed;border-bottom-color:#fed7aa}
+html[data-theme=dark]  #salaDayCol .sday-kpis{background:#1b1108;border-bottom-color:#43240d}
+
+html[data-theme=light] #salaDayCol .sday-subbar{background:#ffedd5;color:#9a3412;border-bottom-color:#fdba74}
+html[data-theme=dark]  #salaDayCol .sday-subbar{background:#2b1708;color:#fdba74;border-bottom-color:#5c2d0e}
+
+html[data-theme=light] #salaDayCol .sday-feed{background:#fff3e3}
+html[data-theme=dark]  #salaDayCol .sday-feed{background:#170e06}
+
+/* Sub-bloque inferior: Salidas por Técnico (Hoy) con identidad propia */
+#salaDayCol .sday-tecs-wrap{border-top:2px solid #0f766e}
+#salaDayCol .sday-tecs-hdr{
+  background:linear-gradient(90deg,#0f172a 0%,#134e4a 100%)!important;
+  color:#ffffff!important;
+  border-bottom:0;
+}
+html[data-theme=light] #salaDayCol .sday-tecs-list{background:#ecfdf5}
+html[data-theme=dark]  #salaDayCol .sday-tecs-list{background:#071917}
+/* ==================== NÚMERO "0" LIMPIO (SIN PUNTO CENTRAL) + HUD DE TIEMPOS POR ETAPA ==================== */
+:root,[data-theme=dark]{
+  --font-mono:"IBM Plex Sans","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+}
+.mono,.num,.kpi strong,.s-cnt,.pod .pn,.pill,.clock,.s-pl2,.s-cn,.pipe-num,
+.fh-big,.fh-tag,.ord-tl-days,.ord-tl-dt,.sday-kpi .sk-num,.sdr-time,.sdt-cnt,
+.rtat-svg text,#aDonut text{
+  font-family:var(--font-sans)!important;
+  font-variant-numeric:tabular-nums!important;
+  font-feature-settings:"tnum" 1,"zero" 0!important;
+  letter-spacing:0!important;
+}
+
+/* Cabecera Superior de Ficha: Contador General Permanente + 4 Indicadores Separados */
+.ficha-top-grid{
+  display:grid;grid-template-columns:1.05fr 1.35fr;gap:9px;margin-bottom:8px
+}
+.ficha-perm-card{
+  padding:10px 13px;border-radius:11px;border:2px solid var(--accent);
+  background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 11%,var(--surface)) 0%,var(--surface-2) 100%);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;overflow:hidden;
+  box-shadow:var(--card-shadow)
+}
+.ficha-perm-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent)}
+.ficha-perm-card.is-closed{
+  border-color:var(--ok);
+  background:linear-gradient(155deg,color-mix(in srgb,var(--ok) 12%,var(--surface)) 0%,var(--surface-2) 100%)
+}
+.ficha-perm-card.is-closed::before{background:var(--ok)}
+
+.ficha-split-4{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px
+}
+.f-ind{
+  padding:7px 9px;border-radius:9px;border:1.5px solid var(--line);
+  border-top:3.5px solid var(--ic,var(--info));background:var(--surface);
+  display:flex;flex-direction:column;justify-content:space-between;gap:2px;min-width:0
+}
+.f-ind.i-tec{--ic:#0284c7}
+.f-ind.i-esp{--ic:#d97706}
+.f-ind.i-com{--ic:#7c3aed}
+.f-ind.i-sal{--ic:#059669}
+[data-theme=dark] .f-ind.i-tec{--ic:#38bdf8}
+[data-theme=dark] .f-ind.i-esp{--ic:#fbbf24}
+[data-theme=dark] .f-ind.i-com{--ic:#c084fc}
+[data-theme=dark] .f-ind.i-sal{--ic:#34d399}
+.f-ind-lbl{font-size:9px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:.3px;line-height:1.15}
+.f-ind-val{font-size:13.5px;font-weight:800;color:var(--ic,var(--head-text));line-height:1.15}
+.f-ind-sub{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Barra de Auditoría de Etapas Vencidas */
+.ficha-sla-strip{
+  padding:5px 10px;border-radius:8px;margin-bottom:8px;font-size:10.6px;font-weight:700;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap
+}
+.ficha-sla-strip.all-ok{
+  background:color-mix(in srgb,var(--ok) 14%,var(--surface-2));
+  border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line));color:var(--ok)
+}
+[data-theme=light] .ficha-sla-strip.all-ok{color:#065f46}
+.ficha-sla-strip.has-bad{
+  background:color-mix(in srgb,var(--bad) 13%,var(--surface-2));
+  border:1.5px solid color-mix(in srgb,var(--bad) 48%,var(--line));color:var(--bad)
+}
+[data-theme=light] .ficha-sla-strip.has-bad{color:#be123c}
+
+/* Semáforo de 3 Colores en las 5 Tarjetas de Etapa */
+.ord-tl-step.sla-ok{
+  border-color:color-mix(in srgb,var(--ok) 52%,var(--line));
+  border-top:4px solid var(--ok)
+}
+.ord-tl-step.sla-warn{
+  border-color:var(--warn);
+  border-top:4px solid var(--warn);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--warn) 12%,var(--surface)) 0%,var(--surface) 100%)
+}
+.ord-tl-step.sla-bad{
+  border-color:var(--bad);
+  border-top:4px solid var(--bad);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bad) 12%,var(--surface)) 0%,var(--surface) 100%)
+}
+.ord-tl-step.is-curr{
+  box-shadow:0 0 0 1.5px var(--sc,var(--accent)),0 5px 14px rgba(2,132,199,.18)
+}
+.ord-tl-step.sla-ok.is-curr{--sc:var(--ok)}
+.ord-tl-step.sla-warn.is-curr{--sc:var(--warn)}
+.ord-tl-step.sla-bad.is-curr{--sc:var(--bad)}
+
+.ord-tl-step.sla-ok .ord-tl-hdr{color:var(--ok)}
+.ord-tl-step.sla-warn .ord-tl-hdr{color:var(--warn)}
+[data-theme=light] .ord-tl-step.sla-warn .ord-tl-hdr{color:#b45309}
+.ord-tl-step.sla-bad .ord-tl-hdr{color:var(--bad)}
+
+.ord-tl-step.sla-ok .ord-tl-days{background:color-mix(in srgb,var(--ok) 15%,var(--surface-2));border-color:color-mix(in srgb,var(--ok) 40%,var(--line));color:var(--ok)}
+[data-theme=light] .ord-tl-step.sla-ok .ord-tl-days{color:#047857}
+.ord-tl-step.sla-warn .ord-tl-days{background:color-mix(in srgb,var(--warn) 22%,var(--surface-2));border-color:var(--warn);color:#92400e}
+[data-theme=dark] .ord-tl-step.sla-warn .ord-tl-days{color:var(--warn)}
+.ord-tl-step.sla-bad .ord-tl-days{background:color-mix(in srgb,var(--bad) 18%,var(--surface-2));border-color:var(--bad);color:var(--bad)}
+
+.ord-tl-sla{
+  font-size:9.3px;font-weight:800;padding:2px 6px;border-radius:5px;
+  display:inline-flex;align-items:center;gap:3px;align-self:flex-start
+}
+.ord-tl-sla.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+[data-theme=light] .ord-tl-sla.ok{color:#065f46}
+.ord-tl-sla.warn{background:color-mix(in srgb,var(--warn) 20%,transparent);color:#92400e}
+[data-theme=dark] .ord-tl-sla.warn{color:var(--warn)}
+.ord-tl-sla.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.ord-tl-sla.neut{background:var(--surface-2);color:var(--muted)}
+
+/* Insignia destacada para Fecha_Aprobacion_Cliente en Tarjeta 3 */
+.ord-tl-apr{
+  padding:3px 7px;border-radius:6px;font-size:9.6px;font-weight:800;
+  background:color-mix(in srgb,#7c3aed 14%,var(--surface-2));
+  border:1px solid color-mix(in srgb,#7c3aed 40%,var(--line));
+  color:#6d28d9;line-height:1.25
+}
+[data-theme=dark] .ord-tl-apr{color:#ddd6fe}
+
+@media (max-width:1180px){
+  .ficha-top-grid{grid-template-columns:1fr}
+  .ficha-split-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* ==================== MULTI-SELECTOR DE SUCURSALES (2, 3, 4, 5+) + MINI-HISTORIAL COTIZACIÓN ==================== */
+#salaDayCol{overflow:visible!important}
+#salaDayCol > .box-head{border-radius:9px 9px 0 0}
+#salaDayCol > .sday-tecs-wrap{border-radius:0 0 9px 9px;overflow:hidden}
+
+.sday-ms summary{
+  height:26px;max-width:195px;padding:3px 10px;border-radius:7px;
+  font-size:10.6px;font-weight:800;line-height:18px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 1px 4px rgba(0,0,0,.18)
+}
+html[data-theme=light] .sday-ms summary{
+  background:#ffffff!important;color:#0f172a!important;border:1.5px solid rgba(255,255,255,.9)!important
+}
+html[data-theme=dark] .sday-ms summary{
+  background:#091324!important;color:#f8fafc!important;border:1.5px solid rgba(255,255,255,.38)!important
+}
+.sday-ms .ms-list{
+  right:0;left:auto;min-width:235px;max-height:280px;z-index:95;
+  background:var(--surface)!important;color:var(--text)!important;
+  border:1.5px solid var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.38)
+}
+.sday-ms .opt{color:var(--text)!important;font-weight:700}
+
+.tv-ms summary{
+  height:31px;max-width:210px;padding:0 12px;border-radius:99px;
+  border:1.5px solid var(--accent);background:rgba(8,16,32,.94);color:#f8fafc;
+  font-weight:800;font-size:11.3px;line-height:28px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.tv-ms .ms-list{
+  bottom:calc(100% + 8px);top:auto;left:0;min-width:240px;max-height:300px;z-index:210;
+  background:#0c1628!important;color:#f8fafc!important;
+  border:1.5px solid var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.6)
+}
+.tv-ms .opt{color:#f8fafc!important;font-weight:700}
+.tv-ms .opt:hover{background:#172a46!important}
+
+/* Mini-historial de cuánto tardó el cliente en aceptar la cotización */
+.ord-tl-hist{
+  padding:3px 7px;border-radius:6px;font-size:9.3px;font-weight:700;
+  background:color-mix(in srgb,var(--info) 12%,var(--surface-2));
+  border:1px dashed color-mix(in srgb,var(--info) 45%,var(--line));
+  color:var(--head-text);line-height:1.25
+}
+
 </style>
+
 </head>
 <body translate="no">
 
@@ -884,6 +1322,7 @@ body.tv-mode table{font-size:13px}
 <div class="login-wrap" id="loginWrap">
   <form class="login-card" id="loginForm">
     <div class="login-top-lang">
+      <button type="button" class="btn-theme-toggle" id="loginThemeBtn" data-i18n-title="btn_theme_t" title="Alternar Modo Claro / Modo Oscuro">🌙 Oscuro</button>
       <div class="lang-tabs-sw" id="loginLangSw" title="Idioma local de este equipo / 语言 / Language">
         <span class="lang-ico">🌐</span>
         <button type="button" class="lang-btn on" data-lang="es">ES</button>
@@ -905,7 +1344,7 @@ body.tv-mode table{font-size:13px}
         <path d="M214 34c14.2 0 25.5 5.8 32 15.2l-13.8 10.2c-4-5.4-10.3-8.6-18-8.6-11.4 0-19.5 7.8-19.5 17.8s8.1 17.8 19.5 17.8c7.8 0 14.3-3.4 18.4-9l13.8 10c-6.6 9.8-18 15.8-32.4 15.8-21.5 0-37-14.6-37-34.6S192.5 34 214 34z" fill="url(#qtcY)"/>
         <text x="214" y="117" text-anchor="middle" fill="var(--logo-sub)" font-family="IBM Plex Sans,sans-serif" font-size="22" font-weight="700">Perú</text>
       </svg>
-      <div class="sub">GESTIOO ANALYTICS · TELEMETRY DECK v3.8</div>
+      <div class="sub">GESTIOO ANALYTICS · TELEMETRY DECK v3.9</div>
       <p data-i18n="login_sub">Centro de Control Sincronizado · Servicio Técnico QTC</p>
     </div>
     <label class="l-field"><span data-i18n="login_user">Usuario Corporativo</span><input type="text" id="lUser" autocomplete="username" data-i18n-ph="login_user_ph" placeholder="Tu usuario QTC" required></label>
@@ -964,11 +1403,12 @@ body.tv-mode table{font-size:13px}
       <span class="pill click hide" id="dataHealthBadge" data-i18n-title="dh_title" title="Ver estado de poblamiento y trazabilidad de la hoja"></span>
       <span class="pill hide" id="capBadge"></span>
       <button class="btn primary" id="btnRefresh" type="button" data-i18n-title="btn_refresh_t" title="Actualizar datos descargados de GitHub">↻</button>
-      <button class="btn" id="btnWakeLock" type="button" data-i18n-title="btn_wake_t" title="Mantener pantalla encendida sin suspensión">☀️ ON</button>
+      <button class="btn btn-wake" id="btnWakeLock" type="button" data-i18n-title="btn_wake_t" title="Anti-Apagado Smart TV: mantiene pantalla siempre encendida">💤 Reposo</button>
       <button class="btn" id="btnTvCal" type="button" data-i18n-title="btn_tvcal_t" title="Adaptador Universal Smart TV / Resolución y Bordes">📐 Pantalla TV</button>
-      <button class="btn" id="btnTvMode" type="button" data-i18n-title="btn_tvmode_t" title="Modo TV Taller (rotación automática sin distracciones)"><span data-i18n="btn_tvmode">📺 Modo TV</span></button>
+      <button class="btn btn-tv-fijo" id="btnTvFijo" type="button" data-i18n-title="btn_tvfijo_t" title="Modo TV Fijo: deja permanente Sala de Control + Salidas del Día"><span data-i18n="btn_tvfijo">📌 TV Fijo</span></button>
+      <button class="btn btn-tv-rot" id="btnTvMode" type="button" data-i18n-title="btn_tvmode_t" title="Modo TV Rotativo: rota cada 35s entre Sala, Gerencia, Ranking y Resumen"><span data-i18n="btn_tvmode">📺 TV Rotativo</span></button>
       <button class="btn" id="expandAll" type="button">⛶ Full</button>
-      <button class="btn" id="theme" type="button" data-i18n-title="btn_theme_t" title="Alternar tema Cyber-Oscuro / Oficina Claro">◐</button>
+      <button class="btn-theme-toggle" id="theme" type="button" data-i18n-title="btn_theme_t" title="Alternar entre Modo Claro y Modo Oscuro">🌙 Oscuro</button>
       <button class="btn danger" id="btnLogout" type="button" data-i18n="btn_logout">Salir</button>
     </div>
 
@@ -1113,7 +1553,7 @@ body.tv-mode table{font-size:13px}
       </div>
     </section>
 
-    <!-- 3. SALA DE CONTROL (BUSCADOR MAESTRO MULTI-COLUMNA + FILTRO 3 DÍAS HÁBILES L-V) -->
+    <!-- 3. SALA DE CONTROL + COLUMNA DERECHA DE ACTIVIDAD Y SALIDAS DEL DÍA -->
     <section class="panel" data-panel="sala" hidden>
       <div class="bar" id="barSala">
         <div class="s-subnav" id="salaSubNav">
@@ -1140,27 +1580,54 @@ body.tv-mode table{font-size:13px}
         <span class="muted mono" id="sInfo" style="margin-left:auto;font-weight:700"></span>
       </div>
 
-      <div id="sp-live" style="flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px">
-        <div class="s-leg">
-          <span><b class="s-sem ok">✓</b><span data-i18n="leg_ok">En plazo (&lt;50%)</span></span>
-          <span><b class="s-sem warn">!</b><span data-i18n="leg_warn">Por vencer (50–99%)</span></span>
-          <span><b class="s-sem bad">✕</b><span data-i18n="leg_bad">Vencido Gar. (≥100%)</span></span>
-          <span><b class="s-sem neut">•</b><span data-i18n="leg_neut">Chequeo inicial (no alarma Gar.) / Comercial</span></span>
-        </div>
-        <div class="s-tops">
-          <section class="box">
-            <div class="box-head qtc-o"><h2 data-i18n="sala_h_chq">📥 Chequeo Inicial (ENTRADA · No cuenta alarma Gar.)</h2><div class="s-cnts" id="sChqCnt"></div></div>
-            <div class="box-body zone"><div class="s-tg" id="sChqList"></div></div>
+      <!-- DISEÑO DIVIDIDO: ZONA IZQUIERDA (TALLER EN VIVO) + COLUMNA DERECHA (PULSO Y SALIDAS DEL DÍA) -->
+      <div id="sp-live" class="sala-live-layout">
+        <div class="sala-live-main">
+          <div class="s-leg">
+            <span><b class="s-sem ok">✓</b><span data-i18n="leg_ok">En plazo (&lt;50%)</span></span>
+            <span><b class="s-sem warn">!</b><span data-i18n="leg_warn">Por vencer (50–99%)</span></span>
+            <span><b class="s-sem bad">✕</b><span data-i18n="leg_bad">Vencido Gar. (≥100%)</span></span>
+            <span><b class="s-sem neut">•</b><span data-i18n="leg_neut">Chequeo inicial (no alarma Gar.) / Comercial</span></span>
+          </div>
+          <div class="s-tops">
+            <section class="box">
+              <div class="box-head qtc-o"><h2 data-i18n="sala_h_chq">📥 Chequeo Inicial (ENTRADA · No cuenta alarma Gar.)</h2><div class="s-cnts" id="sChqCnt"></div></div>
+              <div class="box-body zone"><div class="s-tg" id="sChqList"></div></div>
+            </section>
+            <section class="box">
+              <div class="box-head qtc-g"><h2 data-i18n="sala_h_sal">📦 Listos por Entregar (SALIDA)</h2><div class="s-cnts" id="sSalCntWrap"><span class="pill" id="sSalCnt">0</span></div></div>
+              <div class="box-body zone"><div class="s-tg" id="sSalList"></div></div>
+            </section>
+          </div>
+          <section class="box" style="flex:1 1 auto">
+            <div class="box-head"><h2 data-i18n="sala_h_tec">🔧 Técnicos Activos (0 Equipos Primero · Reparación &amp; Cotización)</h2><span class="muted mono" id="sTecSum" style="font-weight:700"></span></div>
+            <div class="box-body zone"><div class="s-tec" id="sTecGrid"></div></div>
           </section>
-          <section class="box">
-            <div class="box-head qtc-g"><h2 data-i18n="sala_h_sal">📦 Listos por Entregar (SALIDA)</h2><div class="s-cnts" id="sSalCntWrap"><span class="pill" id="sSalCnt">0</span></div></div>
-            <div class="box-body zone"><div class="s-tg" id="sSalList"></div></div>
-          </section>
         </div>
-        <section class="box" style="flex:1 1 auto">
-          <div class="box-head"><h2 data-i18n="sala_h_tec">🔧 Técnicos Activos (0 Equipos Primero · Reparación &amp; Cotización)</h2><span class="muted mono" id="sTecSum" style="font-weight:700"></span></div>
-          <div class="box-body zone"><div class="s-tec" id="sTecGrid"></div></div>
-        </section>
+
+        <!-- NUEVA COLUMNA DERECHA: ACTIVIDAD ACUMULADA Y SALIDAS DEL DÍA (REINICIO A 0 CADA MEDIANOCHE) -->
+        <aside class="box sala-day-col" id="salaDayCol">
+          <div class="box-head qtc-o sday-head">
+            <h2><span data-i18n="sday_h_title">⚡ Pulso del Día (Hoy)</span> <span class="badge info mono" id="sDayDateTag">--/--</span></h2>
+            <details class="ms sday-ms" id="sDaySucDet">
+              <summary id="sDaySucSum">🏢 Todas las sucursales</summary>
+              <div class="ms-list" id="sDaySucList"></div>
+            </details>
+          </div>
+          <div class="sday-kpis" id="sDayKpis"></div>
+          <div class="sday-subbar">
+            <span id="sDayFeedLbl">📦 Salidas Técnicas de Hoy</span>
+            <span class="badge ok mono" id="sDayFeedCnt">0</span>
+          </div>
+          <div class="sday-feed" id="sDayFeed"></div>
+          <div class="sday-tecs-wrap">
+            <div class="sday-tecs-hdr">
+              <span data-i18n="sday_tecs_h">👨‍🔧 Salidas por Técnico (Hoy)</span>
+              <span class="pill ok mono" id="sDayTecsCnt">0</span>
+            </div>
+            <div class="sday-tecs-list" id="sDayTecsList"></div>
+          </div>
+        </aside>
       </div>
 
       <div id="sp-estados" class="box hide" style="flex:1 1 auto">
@@ -1386,17 +1853,24 @@ body.tv-mode table{font-size:13px}
     </div>
   </div>
 </div>
-
-<!-- BARRA FLOTANTE MODO TV -->
+<!-- BARRA FLOTANTE MODO TV (IZQUIERDA + MODO ÍCONO RETRÁCTIL) -->
 <div class="tv-float-bar hide" id="tvFloatBar">
-  <button type="button" id="tvPauseBtn" class="tv-exit-btn">⏸ Pausar</button>
-  <button type="button" id="tvNextBtn" class="tv-exit-btn" data-i18n="tv_next">⏭ Sig.</button>
-  <button type="button" id="tvCalFloatBtn" class="tv-exit-btn">📐 Pantalla TV</button>
-  <button type="button" id="tvExitBtn" class="tv-exit-btn">📺 Salir TV (ESC)</button>
+  <button type="button" id="tvFabToggle" class="tv-fab-toggle" title="Mostrar / Ocultar controles TV" aria-expanded="false">⚙️</button>
+  <div class="tv-float-items" id="tvFloatItems">
+    <details class="ms tv-ms" id="tvSucDet">
+      <summary id="tvSucSum">🏢 Todas las sucursales</summary>
+      <div class="ms-list" id="tvSucList"></div>
+    </details>
+    <button type="button" id="tvModeToggleBtn" class="tv-exit-btn mode-rot">📺 TV Rotativo</button>
+    <button type="button" id="tvPauseBtn" class="tv-exit-btn">⏸ Pausar</button>
+    <button type="button" id="tvNextBtn" class="tv-exit-btn" data-i18n="tv_next">⏭ Sig.</button>
+    <button type="button" id="tvThemeFloatBtn" class="tv-exit-btn">🌙 Oscuro</button>
+    <button type="button" id="tvCalFloatBtn" class="tv-exit-btn">📐 Pantalla TV</button>
+    <button type="button" id="tvExitBtn" class="tv-exit-btn">📺 Salir TV (ESC)</button>
+  </div>
 </div>
-
 <script>
-// ==================== PARTE 1 DEL MOTOR JS v3.8 (3 DÍAS HÁBILES L-V + HUD DUAL + DÍAS POR TARJETA) ====================
+// ==================== PARTE 1 DEL MOTOR JS v3.9 (MOVIMIENTO DÍA CALENDARIO + ANTI-APAGADO TV + PULSO DIARIO) ====================
 const API_WEB_URL = 'https://script.google.com/macros/s/AKfycbw8kvgssgds2E4nf8NqOMpupqKKXe_qVaJtaibqAHQLOyyBL2OSy7IbS7pQVG3ZPUJXTA/exec';
 
 const REPARADO=['Reparado','Cambio de equipo','Cambio de equipo autorizado','Cambio de accesorio','Cambio de cámara','Cambio de Control Remoto','Software update','Reparación mecánica','Reparación QTC Care','Reemplazo QTC Care','Reemplazo Flyaway','Mantenimiento QTC Care','Mantenimiento Drone de Consumo','Mantenimiento Drone Enterprise','DOA/DAP Aprobado','Entrega de equipo en préstamo','Gestión de venta de repuestos'];
@@ -1405,11 +1879,12 @@ const EN_ESPERA=['Esperando repuesto','Esperando respuesta','Esperando aprobaci�
 const DEV_SET=new Set(['DEVOLUCION','DEVOLUCION APROBADA','DEVOLUCION RECHAZADA']);
 const MAX_ORD=400, DAY=864e5;
 const MAX_DIAS_HAB_TEC_CERO=3; // Lunes a Viernes (sin contar sábado ni domingo)
-const AUTO_REFRESH_MS=10*60*1000;
+const AUTO_REFRESH_MS=3*60*1000; // Lectura gratuita de GitHub cada 3 min (0 gasto de cuota Google Apps Script)
 const SYNC_CUENTA_MS=40*1000;
 const SESS_STORAGE_KEY='ges_web_sess_v34';
 const DEVICE_ID_KEY='ges_web_devid_v34';
 const LANG_STORAGE_PREFIX='qtc_local_lang_v37';
+const THEME_STORAGE_KEY='ges_theme_qtc_v39';
 
 const METAS_RTAT_DEFAULT=[
   {bloque:'XIAOMI',marca:'XIAOMI',linea:'CELULAR',metaDias:3,metaPct:90},
@@ -1430,7 +1905,8 @@ const METAS_RTAT_DEFAULT=[
 ];
 
 const $=id=>document.getElementById(id);
-const norm=s=>String(s??'').trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
+const sinTildes=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+const norm=s=>sinTildes(s).trim().replace(/\s+/g,' ');
 const K=s=>String(s??'').trim().toUpperCase();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const debounce=(fn,ms=100)=>{let tm=null;return(...args)=>{if(tm)clearTimeout(tm);tm=setTimeout(()=>fn(...args),ms)}};
@@ -1441,6 +1917,8 @@ let sesionWeb=null;
 let activeTab='resumen';
 let globalGarFilter='all';
 let tecSortMode='zero';
+let sDayStage='sal'; // Etapa activa en Columna Derecha del Día: 'sal' | 'ent' | 'rep' | 'cot' | 'fin' | 'all'
+let lastRenderedDayStamp=0;
 let rows=[], estK=[], L={}, estadosReglas=[], politicas=[], metasRtat=[], equiposDir=[], capacidadInfo=null;
 let recepcionNombresSet=new Set(), bajasNombresSet=new Set();
 let dismissed=new Set(), compareMode=false, soloTrazables=false;
@@ -1457,7 +1935,13 @@ const UI_DICT={
     login_sub:'Centro de Control Sincronizado · Servicio Técnico QTC',login_user:'Usuario Corporativo',login_user_ph:'Tu usuario QTC',login_pass:'Contraseña',login_btn:'Iniciar Telemetría ➤',login_auth:'Autenticando...',login_dec:'Descifrando telemetría...',
     live_badge:'En vivo',offline_badge:'Sin red',
     tab_resumen:'📊 Resumen',tab_ranking:'🏆 Ranking',tab_sala:'📡 Sala de control',tab_gerencia:'📈 RTAT Gerencia',tab_repuestos:'🔩 Repuestos',tab_auditoria:'🛡️ Auditoría',
-    dh_title:'Ver estado de poblamiento y trazabilidad de la hoja',btn_refresh_t:'Actualizar datos descargados de GitHub',btn_wake_t:'Mantener pantalla encendida sin suspensión',btn_tvcal_t:'Adaptador Universal Smart TV / Resolución y Bordes',btn_tvmode_t:'Modo TV Taller (rotación automática sin distracciones)',btn_tvmode:'📺 Modo TV',btn_theme_t:'Alternar tema Cyber-Oscuro / Oficina Claro',btn_logout:'Salir',btn_tvscreen:'📐 Pantalla TV',
+    dh_title:'Ver estado de poblamiento y trazabilidad de la hoja',btn_refresh_t:'Actualizar datos descargados de GitHub',
+    btn_wake_t:'Anti-Apagado Smart TV: mantiene la pantalla encendida sin suspenderse',wake_on:'☀️ Pantalla ON',wake_off:'💤 Reposo',
+    btn_tvcal_t:'Adaptador Universal Smart TV / Resolución y Bordes',
+    btn_tvfijo:'📌 TV Fijo',btn_tvfijo_t:'Modo TV Fijo: mantiene permanente Sala de Control + Salidas del Día',
+    btn_tvmode:'📺 TV Rotativo',btn_tvmode_t:'Modo TV Rotativo: rota cada 35s entre Sala, Gerencia, Ranking y Resumen',
+    btn_theme_t:'Alternar entre Modo Claro y Modo Oscuro',theme_to_dark:'🌙 Modo Oscuro',theme_to_light:'☀️ Modo Claro',
+    btn_logout:'Salir',btn_tvscreen:'📐 Pantalla TV',
     gar_lane_lbl:'Carril Taller:',gf_all:'🌐 Todos',gf_gar:'🛡️ Garantía (Rápido)',gf_gar_t:'Prioridad rápida: Garantía marcada + Equipos en Reparación sin cotización',gf_oow:'💰 Fuera de Garantía',gf_oow_t:'Prioridad comercial: Equipos con presupuesto, cotización o fuera de garantía',gf_rtat_t:'Cumplimiento RTAT en Reparaciones SSTT según hoja Metas_RTAT',gf_sinchk_t:'Clic para ver equipos en Reparación sin cotización donde faltó marcar Garantía',gf_fuga_t:'Clic para ver equipos cuya Fecha de Compra supera el límite de garantía',gf_chq_t:'Equipos en ENTRADA/CHEQUEO o REPARACION/CHEQUEO (no disparan alarma de garantía)',
     q_sinchk:'⚠ {n} Gar. sin check',q_fuga:'🚨 {n} Compra vencida',q_chq:'🔍 {n} en Chequeo',
     tv_gar_only:'🛡️ Solo Garantía',tv_oow_only:'💰 Fuera Garantía',tv_all_eq:'🌐 Todos los equipos',
@@ -1475,6 +1959,10 @@ const UI_DICT={
     sala_master_ph:'Buscar N° orden, cliente, DNI/RUC, SN/IMEI o técnico...',btn_restore_tec:'Mostrar ocultos',
     leg_ok:'En plazo (<50%)',leg_warn:'Por vencer (50–99%)',leg_bad:'Vencido Gar. (≥100%)',leg_neut:'Chequeo inicial (no alarma Gar.) / Comercial',
     sala_h_chq:'📥 Chequeo Inicial (ENTRADA · No cuenta alarma Gar.)',sala_h_sal:'📦 Listos por Entregar (SALIDA)',sala_h_tec:'🔧 Técnicos Activos (0 Equipos Primero · Filtro ≤3d háb. L-V)',
+    sday_h_title:'⚡ Pulso del Día (Hoy)',sday_tecs_h:'👨‍🔧 Salidas por Técnico (Hoy)',sday_all_suc:'🏢 Todas las sucursales',
+    sday_k_ent:'Entrada',sday_k_rep:'Reparac.',sday_k_cot:'Cotizac.',sday_k_sal:'Salida',sday_k_fin:'Entrega',
+    sday_fl_all:'⚡ Todo el Movimiento de Hoy',sday_fl_ent:'📥 Ingresos / Chequeo de Hoy',sday_fl_rep:'🔧 En Reparación Hoy',sday_fl_cot:'💬 Cotizaciones de Hoy',sday_fl_sal:'📦 Salidas Técnicas de Hoy',sday_fl_fin:'🤝 Entregados al Cliente Hoy',
+    sday_empty_sal:'Aún no hay salidas técnicas hoy (reinicia a 0 cada día).',sday_empty_gen:'Sin movimientos en esta etapa hoy.',sday_empty_tecs:'Sin salidas técnicas registradas hoy.',
     sala_h_reglas:'Reglas de Plazos Vigentes (Hoja Estados · Libro 1)',th_area_f1:'Área (Filtro 1)',th_est_f2:'Estado (Filtro 2)',th_plazo_gar:'Plazo Garantía',th_como_gar:'¿Cómo cuenta Garantía?',th_desde_fecha:'¿Desde qué fecha se cuenta?',
     sala_h_metas:'Metas RTAT por Marca y Bloque (Editable en Libro 2 ➜ Hoja Metas_RTAT)',btn_sync_excel_now:'☁️ Aplicar cambios de Excel ahora',th_bloque_col:'Bloque Gerencia (Col A)',th_marca_col:'Marca (Col B)',th_linea_tipo:'Línea / Tipo',th_meta_dias:'Meta Días RTAT',th_meta_pct:'Meta % RTAT',th_est_excel:'Estado en Excel',
     sala_h_pol:'Políticas de Garantía Vigentes QTC',th_dias_doa:'Días DOA',th_dias_eq:'Días Equipo',th_dias_acc:'Días Acc.',
@@ -1488,7 +1976,7 @@ const UI_DICT={
     cal_h_title:'📐 Adaptador Universal Smart TV & Monitor',cal_desc:'Compatible con cualquier TV (LG, Samsung, Sony, TCL, Hisense, Xiaomi, Innos). Usa el mouse o las flechas del control remoto:',cal_w:'Ancho Virtual',cal_h:'Alto Virtual',cal_fit:'Ajuste',cal_fit_contain:'Proporcional Exacto (0 cortes en cualquier TV)',cal_fit_width:'Ajustar al Ancho Exacto',cal_apply:'Aplicar medida',cal_overscan:'Margen Anti-Recorte TV (Overscan):',cal_manual:'⚙ Medida Manual',cal_done:'✓ Listo',
     tv_next:'⏭ Sig.',tv_pause:'⏸ Pausar',tv_resume:'▶ Reanudar',tv_exit:'📺 Salir TV',
     pipe_1:'1. Entrada',pipe_1s:'Chequeo inicial',pipe_2:'2. Reparación',pipe_3:'3. Cotización',pipe_3s:'Carril comercial',pipe_4:'4. Salida',pipe_4s:'Listos por recoger',pipe_5:'5. Entregado',pipe_5s:'Cerrados con cliente',pipe_foco:'Foco',
-    kpi_ord_fil:'Órdenes Filtradas',kpi_sal_tec:'Con Salida Téc.',kpi_sal_sub:'% listos de taller',kpi_entreg:'Entregadas',kpi_ent_sub:'% recogido cliente',kpi_act_tal:'Activos Taller',kpi_rep_ok:'Reparados OK',kpi_ciclo:'Ciclo Técnico',kpi_fact_oow:'Facturación OOW',
+    kpi_ord_fil:'Órdenes del Periodo',kpi_sal_tec:'Con Salida Téc.',kpi_sal_sub:'% listos de taller',kpi_entreg:'Entregadas',kpi_ent_sub:'% recogido cliente',kpi_act_tal:'Activos Taller',kpi_rep_ok:'Reparados OK',kpi_ciclo:'Ciclo Técnico',kpi_fact_oow:'Facturación OOW',
     stg_1:'Ingreso → Atención Reparación',stg_2:'Ingreso → Atención Cotización',stg_3:'Cotización → Aprobación Cliente',stg_4:'Atención Téc. → Salida',stg_5:'Salida → Entrega Cliente',stg_6:'Ciclo RTAT (Ingreso → Salida)',
     kpi_ord_eval:'Órdenes Evaluadas',kpi_norep:'No Reparados',kpi_norep_s:'Sin falla / irrep. / dev.',kpi_tprom:'Tiempo Promedio',kpi_con_sal:'con salida/entrega',
     mc_orden:'Orden',mc_tipo:'Tipo',mc_eq_ser:'Equipo / Serie',mc_carril:'Carril',mc_tec_suc:'Técnico / Suc.',mc_ing_aten:'Ingreso → Atención',mc_area_est:'Área / Estado',mc_tiempo_pct:'Tiempo / %',mc_lin_tipo:'Línea / Tipo',mc_mod_ser:'Modelo / Serie',mc_ing_sal:'Ingreso → Salida',mc_dias_meta:'Días / Meta (%)',mc_causa:'Causa / Estado',
@@ -1522,7 +2010,13 @@ const UI_DICT={
     login_sub:'同步控制中心 · QTC 售后服务部',login_user:'企业账号',login_user_ph:'请输入 QTC 账号',login_pass:'密码',login_btn:'启动遥测系统 ➤',login_auth:'正在验证...',login_dec:'正在解密遥测数据...',
     live_badge:'实时在线',offline_badge:'离线',
     tab_resumen:'📊 总览',tab_ranking:'🏆 技师排名',tab_sala:'📡 实时监控室',tab_gerencia:'📈 RTAT 管理层',tab_repuestos:'🔩 配件与服务',tab_auditoria:'🛡️ 审计预警',
-    dh_title:'查看数据完整度与可追溯性状态',btn_refresh_t:'立即从云端刷新数据',btn_wake_t:'保持屏幕常亮不休眠',btn_tvcal_t:'智能电视通用分辨率与防裁切校准',btn_tvmode_t:'车间电视轮播模式（自动切换视图）',btn_tvmode:'📺 电视模式',btn_theme_t:'切换深色赛博 / 浅色办公主题',btn_logout:'退出',btn_tvscreen:'📐 电视屏幕',
+    dh_title:'查看数据完整度与可追溯性状态',btn_refresh_t:'立即从云端刷新数据',
+    btn_wake_t:'智能电视防休眠：保持屏幕常亮不息屏',wake_on:'☀️ 常亮已开',wake_off:'💤 防休眠关',
+    btn_tvcal_t:'智能电视通用分辨率与防裁切校准',
+    btn_tvfijo:'📌 固定电视',btn_tvfijo_t:'固定电视模式：常驻显示实时监控室与今日出库列',
+    btn_tvmode:'📺 轮播电视',btn_tvmode_t:'轮播电视模式：每35秒自动轮播各视图',
+    btn_theme_t:'切换浅色办公 / 深色赛博主题',theme_to_dark:'🌙 深色模式',theme_to_light:'☀️ 浅色模式',
+    btn_logout:'退出',btn_tvscreen:'📐 电视屏幕',
     gar_lane_lbl:'维修通道:',gf_all:'🌐 全部',gf_gar:'🛡️ 保修内 (快速)',gf_gar_t:'快速通道：已勾选保修 + 维修中无报价单设备',gf_oow:'💰 保修外 (商业)',gf_oow_t:'商业通道：有报价、预算或保修外设备',gf_rtat_t:'售后维修 RTAT 达标率（依据 Metas_RTAT 目标表）',gf_sinchk_t:'点击查看：保修维修中但漏勾保修标记的设备',gf_fuga_t:'点击查看：购机日期已超保修期但处于保修通道的设备',gf_chq_t:'初检阶段设备（不触发保修超时警报）',
     q_sinchk:'⚠ {n} 保修漏勾选',q_fuga:'🚨 {n} 购机超期',q_chq:'🔍 {n} 初检中',
     tv_gar_only:'🛡️ 仅保修内',tv_oow_only:'💰 仅保修外',tv_all_eq:'🌐 全部设备',
@@ -1540,6 +2034,10 @@ const UI_DICT={
     sala_master_ph:'搜索工单号、客户姓名、证件/税号(DNI/RUC)、SN/IMEI 或技师...',btn_restore_tec:'显示已隐藏技师',
     leg_ok:'正常时效 (<50%)',leg_warn:'即将超时 (50–99%)',leg_bad:'保修已超时 (≥100%)',leg_neut:'初检阶段 (不计保修警报) / 商业报价',
     sala_h_chq:'📥 初检待分派 (入口 · 不触发保修警报)',sala_h_sal:'📦 完工待取机 (出口)',sala_h_tec:'🔧 在岗技师实时工位 (0台空闲优先 · 周一至周五≤3工作日活跃)',
+    sday_h_title:'⚡ 今日实时动态',sday_tecs_h:'👨‍🔧 今日技师完修榜',sday_all_suc:'🏢 全部门店',
+    sday_k_ent:'进机',sday_k_rep:'维修',sday_k_cot:'报价',sday_k_sal:'完修',sday_k_fin:'交付',
+    sday_fl_all:'⚡ 今日全部动态',sday_fl_ent:'📥 今日进机初检',sday_fl_rep:'🔧 今日维修接修',sday_fl_cot:'💬 今日商业报价',sday_fl_sal:'📦 今日技师完修出库',sday_fl_fin:'🤝 今日客户已取机',
+    sday_empty_sal:'今日暂无技师完修出库记录（每日0点自动归零）。',sday_empty_gen:'今日该环节暂无记录。',sday_empty_tecs:'今日暂无技师出库记录。',
     sala_h_reglas:'现行时效规则表 (表1 · Estados)',th_area_f1:'区域 (一级)',th_est_f2:'状态 (二级)',th_plazo_gar:'保修时限',th_como_gar:'保修计入规则',th_desde_fecha:'起算时间基准',
     sala_h_metas:'各品牌与板块 RTAT 目标 (可在表2 Metas_RTAT 编辑)',btn_sync_excel_now:'☁️ 立即同步 Excel 更改',th_bloque_col:'管理板块 (A列)',th_marca_col:'品牌 (B列)',th_linea_tipo:'产品线 / 品类',th_meta_dias:'RTAT 目标天数',th_meta_pct:'RTAT 达标率目标',th_est_excel:'Excel 状态',
     sala_h_pol:'QTC 现行品牌保修政策',th_dias_doa:'DOA换新天数',th_dias_eq:'整机保修天数',th_dias_acc:'配件保修天数',
@@ -1553,7 +2051,7 @@ const UI_DICT={
     cal_h_title:'📐 智能电视与显示器通用校准器',cal_desc:'兼容所有电视品牌 (LG, Samsung, Sony, TCL, Hisense, Xiaomi, Innos)。支持鼠标或遥控器方向键：',cal_w:'虚拟宽度',cal_h:'虚拟高度',cal_fit:'缩放模式',cal_fit_contain:'等比完整显示 (零裁切)',cal_fit_width:'按宽度铺满',cal_apply:'应用尺寸',cal_overscan:'电视防裁切安全边距 (Overscan):',cal_manual:'⚙ 手动尺寸',cal_done:'✓ 完成',
     tv_next:'⏭ 下一屏',tv_pause:'⏸ 暂停',tv_resume:'▶ 继续',tv_exit:'📺 退出电视模式',
     pipe_1:'1. 进机初检',pipe_1s:'前台接机与初检',pipe_2:'2. 维修工位',pipe_3:'3. 商业报价',pipe_3s:'保修外报价审批',pipe_4:'4. 完工待取',pipe_4s:'等待客户取机',pipe_5:'5. 已交付',pipe_5s:'客户已签收完结',pipe_foco:'瓶颈焦点',
-    kpi_ord_fil:'筛选工单总数',kpi_sal_tec:'技术完修出库',kpi_sal_sub:'% 车间已完工',kpi_entreg:'已交付客户',kpi_ent_sub:'% 客户已取走',kpi_act_tal:'车间在修留存',kpi_rep_ok:'成功修复数',kpi_ciclo:'平均维修周期',kpi_fact_oow:'保修外营收',
+    kpi_ord_fil:'周期活跃工单',kpi_sal_tec:'技术完修出库',kpi_sal_sub:'% 车间已完工',kpi_entreg:'已交付客户',kpi_ent_sub:'% 客户已取走',kpi_act_tal:'车间在修留存',kpi_rep_ok:'成功修复数',kpi_ciclo:'平均维修周期',kpi_fact_oow:'保修外营收',
     stg_1:'进机 → 开始检测/维修',stg_2:'进机 → 发送报价单',stg_3:'发送报价 → 客户确认',stg_4:'开始维修 → 完工出库',stg_5:'完工出库 → 客户取机',stg_6:'RTAT 总周期 (进机 → 完工)',
     kpi_ord_eval:'评估工单数',kpi_norep:'未修复 / 退回',kpi_norep_s:'无故障 / 不可修 / 退回',kpi_tprom:'平均处理耗时',kpi_con_sal:'已完工/已交付样本',
     mc_orden:'工单号',mc_tipo:'品类',mc_eq_ser:'设备 / 序列号',mc_carril:'保修通道',mc_tec_suc:'技师 / 门店',mc_ing_aten:'进机 → 接修时间',mc_area_est:'区域 / 状态',mc_tiempo_pct:'耗时 / 时效%',mc_lin_tipo:'产品线 / 品类',mc_mod_ser:'型号 / 序列号',mc_ing_sal:'进机 → 完工出库',mc_dias_meta:'实际天数 / 目标 (%)',mc_causa:'超时根因 / 状态',
@@ -1587,7 +2085,13 @@ const UI_DICT={
     login_sub:'Synchronized Mission Control · QTC Technical Service',login_user:'Corporate User',login_user_ph:'Your QTC username',login_pass:'Password',login_btn:'Launch Telemetry ➤',login_auth:'Authenticating...',login_dec:'Decrypting telemetry...',
     live_badge:'Live',offline_badge:'Offline',
     tab_resumen:'📊 Overview',tab_ranking:'🏆 Ranking',tab_sala:'📡 Control Room',tab_gerencia:'📈 RTAT Management',tab_repuestos:'🔩 Spare Parts',tab_auditoria:'🛡️ Audit & SLA',
-    dh_title:'View sheet population and traceability health',btn_refresh_t:'Refresh cloud data from GitHub',btn_wake_t:'Keep screen awake without sleep',btn_tvcal_t:'Universal Smart TV Adapter / Resolution & Overscan',btn_tvmode_t:'Workshop TV Mode (auto-rotating views)',btn_tvmode:'📺 TV Mode',btn_theme_t:'Toggle Cyber-Dark / Office-Light theme',btn_logout:'Logout',btn_tvscreen:'📐 TV Screen',
+    dh_title:'View sheet population and traceability health',btn_refresh_t:'Refresh cloud data from GitHub',
+    btn_wake_t:'Smart TV Anti-Sleep: keeps screen awake permanently',wake_on:'☀️ Screen ON',wake_off:'💤 Sleep Off',
+    btn_tvcal_t:'Universal Smart TV Adapter / Resolution & Overscan',
+    btn_tvfijo:'📌 Fixed TV',btn_tvfijo_t:'Fixed TV Mode: locks Control Room + Today Outputs permanently',
+    btn_tvmode:'📺 Rotating TV',btn_tvmode_t:'Rotating TV Mode: cycles views every 35s',
+    btn_theme_t:'Toggle Light / Dark theme',theme_to_dark:'🌙 Dark Mode',theme_to_light:'☀️ Light Mode',
+    btn_logout:'Logout',btn_tvscreen:'📐 TV Screen',
     gar_lane_lbl:'Workshop Lane:',gf_all:'🌐 All',gf_gar:'🛡️ In Warranty (Fast)',gf_gar_t:'Fast priority: Checked Warranty + In-Repair units without quote',gf_oow:'💰 Out of Warranty',gf_oow_t:'Commercial priority: Units with budget, quote, or out of warranty',gf_rtat_t:'SSTT Repair RTAT compliance per Metas_RTAT sheet',gf_sinchk_t:'Click to view In-Repair units missing the Warranty check',gf_fuga_t:'Click to view units in Warranty lane with expired Purchase Date',gf_chq_t:'Units in ENTRY/CHECKUP or REPAIR/CHECKUP (do not trigger warranty alarm)',
     q_sinchk:'⚠ {n} Warr. unchecked',q_fuga:'🚨 {n} Expired purchase',q_chq:'🔍 {n} in Checkup',
     tv_gar_only:'🛡️ Warranty Only',tv_oow_only:'💰 Out of Warranty',tv_all_eq:'🌐 All Units',
@@ -1605,6 +2109,10 @@ const UI_DICT={
     sala_master_ph:'Search Order #, client, ID/RUC, SN/IMEI or technician...',btn_restore_tec:'Show hidden',
     leg_ok:'On time (<50%)',leg_warn:'Due soon (50–99%)',leg_bad:'Overdue Warr. (≥100%)',leg_neut:'Initial checkup (no Warr. alarm) / Commercial',
     sala_h_chq:'📥 Initial Checkup (ENTRY · No Warr. alarm)',sala_h_sal:'📦 Ready for Pickup (EXIT)',sala_h_tec:'🔧 Active Technicians (0 Units First · ≤3 Mon-Fri Workdays)',
+    sday_h_title:'⚡ Today Live Pulse',sday_tecs_h:'👨‍🔧 Tech Outputs (Today)',sday_all_suc:'🏢 All branches',
+    sday_k_ent:'Entry',sday_k_rep:'Repair',sday_k_cot:'Quote',sday_k_sal:'Exit',sday_k_fin:'Pickup',
+    sday_fl_all:'⚡ All Today Activity',sday_fl_ent:'📥 Today Intake / Checkup',sday_fl_rep:'🔧 Today Repair Activity',sday_fl_cot:'💬 Today Quotations',sday_fl_sal:'📦 Today Tech Outputs',sday_fl_fin:'🤝 Today Client Pickups',
+    sday_empty_sal:'No tech outputs logged today yet (resets to 0 daily).',sday_empty_gen:'No activity in this stage today.',sday_empty_tecs:'No tech outputs today.',
     sala_h_reglas:'Active SLA Rules (Statuses Sheet · Book 1)',th_area_f1:'Area (Filter 1)',th_est_f2:'Status (Filter 2)',th_plazo_gar:'Warranty SLA',th_como_gar:'Warranty Impact',th_desde_fecha:'Counted From Date',
     sala_h_metas:'RTAT Targets by Brand & Block (Editable in Book 2 ➜ Metas_RTAT)',btn_sync_excel_now:'☁️ Apply Excel changes now',th_bloque_col:'Mgmt Block (Col A)',th_marca_col:'Brand (Col B)',th_linea_tipo:'Line / Type',th_meta_dias:'RTAT Target Days',th_meta_pct:'RTAT Target %',th_est_excel:'Excel Status',
     sala_h_pol:'Current QTC Warranty Policies',th_dias_doa:'DOA Days',th_dias_eq:'Device Days',th_dias_acc:'Acc. Days',
@@ -1618,7 +2126,7 @@ const UI_DICT={
     cal_h_title:'📐 Universal Smart TV & Monitor Adapter',cal_desc:'Compatible with any TV (LG, Samsung, Sony, TCL, Hisense, Xiaomi, Innos). Use mouse or remote arrows:',cal_w:'Virtual Width',cal_h:'Virtual Height',cal_fit:'Scaling',cal_fit_contain:'Exact Proportional (0 clipping)',cal_fit_width:'Fit Exact Width',cal_apply:'Apply size',cal_overscan:'TV Anti-Clip Margin (Overscan):',cal_manual:'⚙ Manual Size',cal_done:'✓ Done',
     tv_next:'⏭ Next',tv_pause:'⏸ Pause',tv_resume:'▶ Resume',tv_exit:'📺 Exit TV',
     pipe_1:'1. Entry',pipe_1s:'Initial checkup',pipe_2:'2. Repair',pipe_3:'3. Quotation',pipe_3s:'Commercial lane',pipe_4:'4. Exit',pipe_4s:'Ready for pickup',pipe_5:'5. Delivered',pipe_5s:'Closed with client',pipe_foco:'Focus',
-    kpi_ord_fil:'Filtered Orders',kpi_sal_tec:'Tech Completed',kpi_sal_sub:'% ready from shop',kpi_entreg:'Delivered',kpi_ent_sub:'% picked up',kpi_act_tal:'Active in Shop',kpi_rep_ok:'Repaired OK',kpi_ciclo:'Tech Cycle',kpi_fact_oow:'OOW Billing',
+    kpi_ord_fil:'Active Orders',kpi_sal_tec:'Tech Completed',kpi_sal_sub:'% ready from shop',kpi_entreg:'Delivered',kpi_ent_sub:'% picked up',kpi_act_tal:'Active in Shop',kpi_rep_ok:'Repaired OK',kpi_ciclo:'Tech Cycle',kpi_fact_oow:'OOW Billing',
     stg_1:'Intake → Repair Attention',stg_2:'Intake → Quote Sent',stg_3:'Quote → Client Approval',stg_4:'Tech Attention → Exit',stg_5:'Exit → Client Delivery',stg_6:'RTAT Cycle (Intake → Exit)',
     kpi_ord_eval:'Evaluated Orders',kpi_norep:'Not Repaired',kpi_norep_s:'No fault / irrep. / return',kpi_tprom:'Average Time',kpi_con_sal:'with exit/delivery',
     mc_orden:'Order',mc_tipo:'Type',mc_eq_ser:'Device / Serial',mc_carril:'Lane',mc_tec_suc:'Tech / Branch',mc_ing_aten:'Intake → Attention',mc_area_est:'Area / Status',mc_tiempo_pct:'Time / %',mc_lin_tipo:'Line / Type',mc_mod_ser:'Model / Serial',mc_ing_sal:'Intake → Exit',mc_dias_meta:'Days / Target (%)',mc_causa:'Cause / Status',
@@ -1773,6 +2281,19 @@ function guardarCacheGT(lg){
   }catch(_){}
 }
 
+function encodeUtf8B64(str){
+  const bytes=new TextEncoder().encode(str);
+  let bin='';
+  for(let i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function decodeUtf8B64(b64){
+  const bin=atob(b64);
+  const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
 async function traducirTextoLibreAsync(txt, targetLang){
   const clean=String(txt||'').trim();
   if(!clean || clean==='—' || targetLang==='es' || (/^[\d\s#.,:/\-+A-Z0-9]+$/.test(clean) && clean.length<6)) return clean;
@@ -1796,28 +2317,42 @@ function renderTextoLibreHTML(raw){
   if(curLang==='es') return esc(clean);
   const cached=gtMemCache[curLang]?.get(clean);
   if(cached) return esc(cached);
-  const b64=btoa(unescape(encodeURIComponent(clean.slice(0,900))));
+  const b64=encodeUtf8B64(clean.slice(0,900));
   return `<span data-gt-b64="${b64}">${esc(td(clean))}</span>`;
 }
 
 let gtHydrateRunning=false;
+const gtPendingRoots=new Set();
 async function hidratarTraduccionesLibres(rootEl=document){
-  if(curLang==='es' || gtHydrateRunning) return;
-  const nodes=[...rootEl.querySelectorAll('[data-gt-b64]')];
-  if(!nodes.length) return;
+  if(curLang==='es') return;
+  gtPendingRoots.add(rootEl||document);
+  if(gtHydrateRunning) return;
   gtHydrateRunning=true;
-  const langSnap=curLang;
   try{
-    for(const el of nodes.slice(0,45)){
-      if(curLang!==langSnap) break;
-      let orig='';
-      try{orig=decodeURIComponent(escape(atob(el.dataset.gtB64)))}catch(_){}
-      el.removeAttribute('data-gt-b64');
-      if(!orig) continue;
-      const tr=await traducirTextoLibreAsync(orig, langSnap);
-      if(curLang===langSnap && el.isConnected && tr) el.textContent=tr;
+    while(gtPendingRoots.size>0 && curLang!=='es'){
+      const nextRoot=gtPendingRoots.values().next().value;
+      gtPendingRoots.delete(nextRoot);
+      const nodes=[...nextRoot.querySelectorAll('[data-gt-b64]')];
+      if(!nodes.length) continue;
+      const langSnap=curLang;
+      const slice=nodes.slice(0,60);
+      for(let i=0;i<slice.length;i+=4){
+        if(curLang!==langSnap) break;
+        const batch=slice.slice(i,i+4);
+        await Promise.allSettled(batch.map(async el=>{
+          let orig='';
+          try{orig=decodeUtf8B64(el.dataset.gtB64)}catch(_){}
+          el.removeAttribute('data-gt-b64');
+          if(!orig) return;
+          const tr=await traducirTextoLibreAsync(orig, langSnap);
+          if(curLang===langSnap && el.isConnected && tr) el.textContent=tr;
+        }));
+      }
     }
-  }finally{gtHydrateRunning=false}
+  }finally{
+    gtHydrateRunning=false;
+    gtPendingRoots.clear();
+  }
 }
 
 function obtenerClaveStorageIdioma(){
@@ -1860,6 +2395,9 @@ function aplicarIdiomaDOM(){
     const sp=btn.querySelector('.muted');
     if(sp && bar) sp.textContent=bar.classList.contains('open')?t('mob_tap_close'):t('mob_tap_open');
   });
+  actualizarBotonWake();
+  if(typeof actualizarBotonesTema==='function') actualizarBotonesTema();
+  if(typeof actualizarBotonesModoTvUI==='function') actualizarBotonesModoTvUI();
 }
 
 function cambiarIdiomaLocal(lang, mostrarAviso=true){
@@ -1880,13 +2418,70 @@ function cambiarIdiomaLocal(lang, mostrarAviso=true){
   if(mostrarAviso) mostrarToast(t('lang_toast'), 2500);
 }
 
-/* ==================== UTILIDADES DE TIEMPO, DÍAS EN TARJETA Y DÍAS HÁBILES LUNES-VIERNES ==================== */
+/* ==================== UTILIDADES DE FECHA CALENDARIO (00:00–23:59) Y MOVIMIENTO DE ÓRDENES ==================== */
 const getLocale=()=>curLang==='zh'?'zh-CN':(curLang==='en'?'en-US':'es-PE');
 const lab=(v,fb)=>{const tVal=String(v??'').trim()||fb,k=tVal.toUpperCase();if(!L[k])L[k]=tVal;return k};
 const toDate=v=>v?new Date(v):null;
 const diff=(a,b)=>a&&b&&b>=a?b-a:null;
 const day0=d=>{const x=new Date(d);return new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime()};
 const pad=n=>String(n).padStart(2,'0');
+const hfmt=d=>d?`${pad(d.getHours())}:${pad(d.getMinutes())}`:'--:--';
+
+function parseLocalYMD(ymdStr){
+  if(!ymdStr) return null;
+  const [y,m,d]=String(ymdStr).split('-').map(Number);
+  if(!y||!m||!d) return null;
+  return new Date(y, m-1, d).getTime();
+}
+
+/* Devuelve todas las marcas de tiempo reales de actividad de la orden (Entrada, Reparación, Cotización, Aprobación, Salida, Entrega) */
+function obtenerFechasMovimiento(r){
+  const arr=[];
+  if(r.ent) arr.push(r.ent);
+  if(r.rep) arr.push(r.rep);
+  if(r.cot) arr.push(r.cot);
+  if(r.apr) arr.push(r.apr);
+  if(r.sal) arr.push(r.sal);
+  if(r.fin) arr.push(r.fin);
+  return arr;
+}
+
+/* Evalúa por DÍA CALENDARIO REAL (00:00:00 a 23:59:59) si la orden tuvo cualquier movimiento en el periodo elegido */
+function ordenTuvoMovimientoEnPeriodo(r, modo, opts={}){
+  if(!modo || modo==='all') return true;
+  const fechas=obtenerFechasMovimiento(r);
+  if(!fechas.length) return false;
+
+  const hoyIni=day0(new Date());
+  const hoyFin=hoyIni + DAY - 1;
+
+  if(modo==='hoy')  return fechas.some(d=>{const tm=d.getTime(); return tm>=hoyIni && tm<=hoyFin});
+  if(modo==='ayer'){const ayIni=hoyIni-DAY, ayFin=hoyIni-1; return fechas.some(d=>{const tm=d.getTime(); return tm>=ayIni && tm<=ayFin})}
+  if(modo==='3d')   return fechas.some(d=>{const tm=d.getTime(); return tm>=(hoyIni-2*DAY) && tm<=hoyFin});
+  if(modo==='7d')   return fechas.some(d=>{const tm=d.getTime(); return tm>=(hoyIni-6*DAY) && tm<=hoyFin});
+  if(modo==='15d')  return fechas.some(d=>{const tm=d.getTime(); return tm>=(hoyIni-14*DAY) && tm<=hoyFin});
+  if(modo==='30d')  return fechas.some(d=>{const tm=d.getTime(); return tm>=(hoyIni-29*DAY) && tm<=hoyFin});
+  if(modo==='dia'){
+    if(!opts.dia) return true;
+    const dIni=parseLocalYMD(opts.dia);
+    if(dIni==null) return true;
+    return fechas.some(d=>day0(d)===dIni);
+  }
+  if(modo==='rango'){
+    const tIni=opts.desde ? parseLocalYMD(opts.desde) : -Infinity;
+    const tFin=opts.hasta ? (parseLocalYMD(opts.hasta) + DAY - 1) : Infinity;
+    return fechas.some(d=>{const tm=d.getTime(); return tm>=tIni && tm<=tFin});
+  }
+  if(modo==='mes'){
+    if(!opts.mes) return true;
+    return fechas.some(d=>ym(d)===opts.mes);
+  }
+  if(modo==='anio'){
+    if(!opts.anio) return true;
+    return fechas.some(d=>String(d.getFullYear())===String(opts.anio));
+  }
+  return true;
+}
 
 const fmtDur=ms=>{
   if(ms==null)return'—';
@@ -1901,7 +2496,6 @@ const fmtDur=ms=>{
   return Math.floor(m/1440)+'d '+Math.floor(m%1440/60)+'h';
 };
 
-/* Formato explícito de DÍAS para cada una de las 5 tarjetas de la Ficha */
 function fmtDiasCard(ms){
   if(ms==null || ms<0) return '—';
   const d=Math.floor(ms/DAY);
@@ -1919,7 +2513,6 @@ function fmtDiasCard(ms){
   return h>=1 ? `0 días (${h}h ${m}m)` : `0 días (${m}m)`;
 }
 
-/* Cuenta EXCLUSIVAMENTE Lunes a Viernes (ignora Sábado=6 y Domingo=0) */
 function contarDiasHabilesLunVie(dPasada, dActual){
   if(!dPasada || !dActual) return 999;
   let tCur=day0(dPasada);
@@ -1928,17 +2521,15 @@ function contarDiasHabilesLunVie(dPasada, dActual){
   let hab=0;
   while(tCur<tEnd){
     tCur+=DAY;
-    const dow=new Date(tCur).getDay(); // 0=Domingo, 6=Sábado
+    const dow=new Date(tCur).getDay();
     if(dow>=1 && dow<=5) hab++;
   }
   return hab;
 }
 
-/* Obtiene la última fecha real de intervención técnica (IGNORA r.fin / Entrega al cliente) */
 function obtenerUltimoPulsoOrdenTec(r){
   const topeMax=Date.now()+2*DAY;
   const cands=[r.rep, r.cot, r.apr, r.sal];
-  // Si la orden aún está activa y asignada al técnico (no entregada ni estancada en Salida antigua), cuenta su ingreso
   if(!esEntregada(r) && normArea(r.area)!=='SALIDA' && r.ent) cands.push(r.ent);
   let best=null;
   for(const d of cands){
@@ -1981,22 +2572,34 @@ function iconoEquipo(tipoKey, marcaKey, modeloKey){
   if(/MICROFONO|DJI\s*MIC/.test(tStr)) return '🎙️';
   if(/ESTACION|BATERIA|POWER\s*BANK|CARGADOR|ECOFLOW|UGREEN/.test(tStr)) return '🔋';
   if(/IMPRESORA\s*3D|CREALITY|BAMBU/.test(tStr)) return '🖨️';
-  if(/CELULAR|SMARTPHONE|BLACKVIEW|TABLET|PAD|POCO|REDMI|SPARK|TECNO/.test(tStr)) return '📱';
+  if(/CELULAR|SMARTPHONE|BLACKVIEW|TABLET|PAD|POCO|REDMI|SPARK|TECNO|HONOR/.test(tStr)) return '📱';
   if(/SSD|DISCO|BIWIN|MEMORIA/.test(tStr)) return '💾';
   if(/MINIPC|MONITOR|LAPTOP|PC|INNOS/.test(tStr)) return '💻';
   return '🔧';
 }
-
 function normArea(aStr){
   const a=norm(aStr);
-  if(a.includes('ENTRADA')||a.includes('CHEQUEO')) return 'ENTRADA';
-  if(a.includes('REPARACION')) return 'REPARACION';
-  if(a.includes('COTIZACION')) return 'COTIZACION';
-  if(a.includes('SALIDA')) return 'SALIDA';
   if(a.includes('ENTREGA')) return 'ENTREGA';
+  if(a.includes('SALIDA')) return 'SALIDA';
+  if(a.includes('COTIZACION')) return 'COTIZACION';
+  if(a.includes('REPARACION')) return 'REPARACION';
+  if(a.includes('ENTRADA')||a.includes('CHEQUEO')) return 'ENTRADA';
   return a;
 }
 function esEntregada(r){return Boolean(r.fin)||normArea(r.area)==='ENTREGA'||norm(r.estFin)==='ENTREGADO'}
+function obtenerEtapaActualOrden(r){
+  if(esEntregada(r)) return 'ENTREGA';
+  const a=normArea(r.area);
+  if(a==='SALIDA') return 'SALIDA';
+  if(a==='COTIZACION') return 'COTIZACION';
+  if(a==='REPARACION') return 'REPARACION';
+  if(a==='ENTRADA') return 'ENTRADA';
+  const e=norm(L[r.estado]||r.estado);
+  if(e==='CHEQUEO') return 'ENTRADA';
+  const reg=estadosReglas.find(x=>norm(x.estado)===e);
+  return reg ? normArea(reg.area) : 'REPARACION';
+}
+function esSinTecnico(tecKey){const n=norm(L[tecKey]||tecKey||'');return !n||n==='SIN TECNICO'}
 
 function normalizarMarcaRTAT(marcaRaw){
   const m=norm(marcaRaw);
@@ -2149,34 +2752,113 @@ function esOrdenTrazable(r){
 
 function mostrarToast(msg, ms=2600){
   const el=$('syncToast');
+  if(!el) return;
   el.textContent=msg;
   el.classList.remove('hide');
   if(toastTimer) clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>el.classList.add('hide'), ms);
 }
 
-/* ==================== 1. ANTI-APAGADO NATIVO (0% CPU PARA SMART TVs) ==================== */
+/* ==================== 1. MOTOR TRIPLE ANTI-APAGADO SMART TV (WAKELOCK + VIDEO STREAM + AUDIO SILENCIOSO) ==================== */
+let wakeActive=false;
 let wakeLockObj=null;
+let keepAliveVideo=null, keepAliveCanvas=null, keepAliveFlipTimer=null, keepAliveAudioCtx=null, keepAliveAudioTimer=null;
+
 function actualizarBotonWake(){
   const b=$('btnWakeLock');
   if(!b) return;
-  const on=Boolean(wakeLockObj);
-  b.classList.toggle('wake-on', on);
-  b.textContent=on ? '☀️ ON' : '💤 Eco';
+  b.classList.toggle('wake-on', wakeActive);
+  b.textContent=wakeActive ? t('wake_on') : t('wake_off');
 }
-async function activarWakeLock(){
+
+function iniciarKeepAliveMultimedia(){
+  try{
+    if(!keepAliveVideo){
+      keepAliveCanvas=document.createElement('canvas');
+      keepAliveCanvas.width=2; keepAliveCanvas.height=2;
+      const ctx=keepAliveCanvas.getContext('2d');
+      let toggle=false;
+      const draw=()=>{if(ctx){ctx.fillStyle=toggle?'#010101':'#020202';ctx.fillRect(0,0,2,2);toggle=!toggle}};
+      draw();
+      keepAliveVideo=document.createElement('video');
+      keepAliveVideo.setAttribute('playsinline','');
+      keepAliveVideo.setAttribute('muted','');
+      keepAliveVideo.muted=true;
+      keepAliveVideo.loop=true;
+      keepAliveVideo.style.cssText='position:fixed;left:-99px;top:-99px;width:1px;height:1px;opacity:0.01;pointer-events:none';
+      document.body.appendChild(keepAliveVideo);
+      if(typeof keepAliveCanvas.captureStream==='function'){
+        keepAliveVideo.srcObject=keepAliveCanvas.captureStream(1);
+      }
+      if(keepAliveFlipTimer) clearInterval(keepAliveFlipTimer);
+      keepAliveFlipTimer=setInterval(()=>{if(wakeActive)draw()}, 12000);
+    }
+    keepAliveVideo.play?.().catch?.(()=>{});
+  }catch(_){}
+
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){
+      if(!keepAliveAudioCtx) keepAliveAudioCtx=new AC();
+      if(keepAliveAudioCtx.state==='suspended') keepAliveAudioCtx.resume?.().catch?.(()=>{});
+      const pingSilent=()=>{
+        if(!wakeActive || !keepAliveAudioCtx) return;
+        try{
+          if(keepAliveAudioCtx.state==='suspended') keepAliveAudioCtx.resume?.().catch?.(()=>{});
+          const buf=keepAliveAudioCtx.createBuffer(1, 1, 22050);
+          const src=keepAliveAudioCtx.createBufferSource();
+          src.buffer=buf;
+          src.connect(keepAliveAudioCtx.destination);
+          src.start(0);
+        }catch(_){}
+      };
+      pingSilent();
+      if(keepAliveAudioTimer) clearInterval(keepAliveAudioTimer);
+      keepAliveAudioTimer=setInterval(pingSilent, 18000);
+    }
+  }catch(_){}
+}
+
+function detenerKeepAliveMultimedia(){
+  if(keepAliveFlipTimer){clearInterval(keepAliveFlipTimer);keepAliveFlipTimer=null}
+  if(keepAliveAudioTimer){clearInterval(keepAliveAudioTimer);keepAliveAudioTimer=null}
+  try{keepAliveVideo?.pause?.()}catch(_){}
+}
+
+async function solicitarWakeLockNativo(){
   try{
     if('wakeLock' in navigator && !wakeLockObj){
       wakeLockObj=await navigator.wakeLock.request('screen');
-      wakeLockObj.addEventListener('release',()=>{wakeLockObj=null;actualizarBotonWake()});
+      wakeLockObj.addEventListener('release',()=>{
+        wakeLockObj=null;
+        if(wakeActive && document.visibilityState==='visible') solicitarWakeLockNativo();
+      });
     }
   }catch(_){}
+}
+
+async function activarAntiApagado(encender, mostrarAviso=false){
+  wakeActive=Boolean(encender);
+  if(wakeActive){
+    await solicitarWakeLockNativo();
+    iniciarKeepAliveMultimedia();
+    if(mostrarAviso){
+      mostrarToast(curLang==='zh'?'☀️ 防休眠常亮已开启（电视屏幕将保持常亮）':(curLang==='en'?'☀️ Smart TV Anti-Sleep ON (Screen stays awake)':'☀️ Anti-Apagado ACTIVADO (La TV no entrará en suspensión)'), 2600);
+    }
+  }else{
+    try{if(wakeLockObj){await wakeLockObj.release();wakeLockObj=null}}catch(_){wakeLockObj=null}
+    detenerKeepAliveMultimedia();
+    if(mostrarAviso){
+      mostrarToast(curLang==='zh'?'💤 防休眠已关闭':(curLang==='en'?'💤 Anti-Sleep turned OFF':'💤 Anti-Apagado desactivado (Modo Reposo normal)'), 2200);
+    }
+  }
   actualizarBotonWake();
 }
-$('btnWakeLock').onclick=()=>activarWakeLock();
+
+$('btnWakeLock').onclick=()=>activarAntiApagado(!wakeActive, true);
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'){
-    activarWakeLock();
+    if(wakeActive){solicitarWakeLockNativo();iniciarKeepAliveMultimedia()}
     if(sesionWeb) sincronizarCuenta(false);
   }
 });
@@ -2538,103 +3220,175 @@ function actualizarUserBadge(){
   }else b.classList.add('hide');
 }
 
-/* ==================== 5. MOTOR DE PLAZOS SLA MULTI-IDIOMA ==================== */
+/* ==================== 5. MOTOR DE PLAZOS SLA DINÁMICO (HOJA ESTADOS · FECHA Y HORA EXACTAS · 3 COLORES) ==================== */
+const ESTADOS_ESPERA_TECNICA=new Set([
+  'ESPERANDO REPUESTO','ESPERANDO RESPUESTA','ESPERANDO PRUEBA DE VUELO',
+  'POR DATOS PARA ANALISIS DE VUELO','POR RESPUESTA ANALISIS DE VUELO'
+]);
+
 function buscarReglaEstado(areaStr,estadoStr){
   const a=normArea(areaStr), e=norm(estadoStr);
-  return estadosReglas.find(x=>normArea(x.area)===a&&norm(x.estado)===e)||estadosReglas.find(x=>norm(x.estado)===e)||null;
+  if(a && e){
+    const exact=estadosReglas.find(x=>normArea(x.area)===a && norm(x.estado)===e);
+    if(exact) return exact;
+  }
+  if(e && !a){
+    const byEst=estadosReglas.find(x=>norm(x.estado)===e);
+    if(byEst) return byEst;
+  }
+  if(a){
+    const byArea=estadosReglas.find(x=>normArea(x.area)===a && Number(x.plazoDias)>0);
+    if(byArea) return byArea;
+  }
+  return e ? (estadosReglas.find(x=>norm(x.estado)===e)||null) : null;
 }
+
+function obtenerPlazoEstadoDias(areaStr,estadoStr){
+  const reg=buscarReglaEstado(areaStr,estadoStr);
+  const p=reg&&reg.plazoDias!=null ? Number(reg.plazoDias) : NaN;
+  if(!isNaN(p) && p>0) return p;
+  const a=normArea(areaStr);
+  if(a){
+    const alt=estadosReglas.find(x=>normArea(x.area)===a && Number(x.plazoDias)>0);
+    if(alt) return Number(alt.plazoDias);
+  }
+  return null;
+}
+
+function resolverEstadoCotizacion(r){
+  const ent=r.ent;
+  const cot=(ent&&r.cot&&Math.abs(r.cot.getTime()-ent.getTime())<60000)?ent:r.cot;
+  const apr=(ent&&r.apr&&Math.abs(r.apr.getTime()-ent.getTime())<60000)?ent:r.apr;
+  const etapa=typeof obtenerEtapaActualOrden==='function'?obtenerEtapaActualOrden(r):(esEntregada(r)?'ENTREGA':normArea(r.area));
+  const estN=norm(L[r.estado]||r.estado||'');
+  const esAceptaCot=estN.includes('CLIENTE ACEPTA COTIZACION');
+  const esGarPura=(r.garState==='SI' && r.presupuesto<=0 && etapa!=='COTIZACION');
+  const tieneCot=!esGarPura && Boolean(etapa==='COTIZACION' || cot || apr || r.presupuesto>0);
+
+  const aprEsReciente=Boolean(apr && (!cot || apr.getTime()+60000>=cot.getTime()));
+  const noRechazada=!estN.includes('NO ACEPTA') && !NOREP.has(estN);
+  const tieneAprValida=tieneCot && (
+    esAceptaCot ||
+    (['REPARACION','SALIDA','ENTREGA'].includes(etapa) && aprEsReciente && noRechazada && (!ent || Math.abs(apr.getTime()-ent.getTime())>=60000))
+  );
+
+  let fechaAceptacion=null, fechaEnvioCot=null;
+  if(tieneCot){
+    if(esAceptaCot){
+      if(apr && cot){
+        fechaAceptacion=(apr.getTime()+60000>=cot.getTime()) ? apr : cot;
+        if(apr.getTime()-cot.getTime()>60000) fechaEnvioCot=cot;
+        else if(cot.getTime()-apr.getTime()>60000 && (!ent || Math.abs(apr.getTime()-ent.getTime())>=60000)) fechaEnvioCot=apr;
+      }else{
+        fechaAceptacion=apr||cot;
+      }
+    }else if(tieneAprValida){
+      fechaAceptacion=apr;
+      if(cot && apr.getTime()-cot.getTime()>60000) fechaEnvioCot=cot;
+    }else{
+      fechaEnvioCot=cot||apr;
+    }
+  }
+
+  const msDemoraAceptar=(fechaAceptacion && fechaEnvioCot && fechaAceptacion>=fechaEnvioCot)
+    ? Math.max(0, fechaAceptacion.getTime()-fechaEnvioCot.getTime())
+    : null;
+
+  return {cot, apr, etapa, estN, esAceptaCot, tieneCot, tieneAprValida, fechaAceptacion, fechaEnvioCot, msDemoraAceptar};
+}
+
 function fechaInicioRegla(r){
-  const a=normArea(r.area), e=norm(L[r.estado]||r.estado);
-  if(a==='ENTRADA') return r.ent||r.rep||r.cot||r.apr||r.sal||null;
-  if(a==='REPARACION') return r.rep||r.ent||r.cot||r.apr||null;
-  if(a==='COTIZACION') return e.includes('CLIENTE ACEPTA COTIZACION')?(r.apr||r.cot||r.rep||r.ent||null):(r.cot||r.rep||r.ent||r.apr||null);
-  if(a==='SALIDA') return r.sal||r.ent||r.rep||null;
-  if(a==='ENTREGA') return r.fin||r.sal||r.ent||null;
+  const etapa=typeof obtenerEtapaActualOrden==='function'?obtenerEtapaActualOrden(r):normArea(r.area);
+  if(etapa==='ENTRADA') return r.ent||r.rep||r.cot||r.apr||r.sal||null;
+  if(etapa==='REPARACION'){
+    const tope=Date.now()+60000;
+    const cands=[r.rep,r.apr,r.cot].filter(d=>d && d.getTime()<=tope);
+    if(cands.length) return cands.reduce((a,b)=>a.getTime()>=b.getTime()?a:b);
+    return r.rep||r.ent||null;
+  }
+  if(etapa==='COTIZACION'){
+    const C=resolverEstadoCotizacion(r);
+    return C.esAceptaCot
+      ? (C.fechaAceptacion||r.cot||r.apr||r.rep||r.ent||null)
+      : (r.cot||r.apr||r.rep||r.ent||null);
+  }
+  if(etapa==='SALIDA') return r.sal||r.rep||r.ent||null;
+  if(etapa==='ENTREGA') return r.fin||r.sal||r.ent||null;
   return r.ent||r.rep||r.cot||r.sal||null;
 }
 
+function fmtUnidadCortaPlazo(ms){
+  const abs=Math.max(0,ms);
+  const d=Math.floor(abs/DAY);
+  const h=Math.max(1,Math.floor((abs%DAY)/36e5));
+  if(curLang==='zh') return d>=1 ? `${d}天` : `${h}小时`;
+  return d>=1 ? `${d}d` : `${h}h`;
+}
+
 function evaluarPlazoOrden(r, modoCajaEntrada=false){
-  const aN=normArea(r.area), eN=norm(L[r.estado]||r.estado);
-  const regla=buscarReglaEstado(r.area,L[r.estado]||r.estado);
-  const iniDate=fechaInicioRegla(r);
   const atenDate=obtenerFechaAtencion(r);
-  const dUnit=curLang==='zh'?'天':'d';
-  if(!iniDate){
-    const lblNo=curLang==='zh'?'无基准日期':(curLang==='en'?'No base date':'Sin fecha base');
-    return {c:'neut',ico:'•',lab:t('en_poblamiento'),rank:0,dias:0,left:null,plazo:null,lim:null,pct:0,iniDate:null,atenDate,esCritGar:false,esWarnGar:false,txt:lblNo};
-  }
-
-  const today=day0(Date.now());
-  const dias=Math.max(0,Math.floor((today-day0(iniDate))/DAY));
-
-  if(aN==='REPARACION' && eN==='CHEQUEO'){
-    const pDiag=(regla&&regla.plazoDias!=null)?Number(regla.plazoDias):6;
-    const pctDiag=pDiag>0?Math.round((dias/pDiag)*100):0;
-    const chqL=curLang==='zh'?'初检':(curLang==='en'?'Checkup':'Chequeo');
+  if(esEntregada(r)){
+    const msTot=(r.ent&&(r.fin||r.sal))?Math.max(0,(r.fin||r.sal).getTime()-r.ent.getTime()):0;
     return {
-      c:'neut',ico:'🔍',lab:curLang==='zh'?'初检 (不计保修警报)':(curLang==='en'?'Checkup (No Warr. alarm)':'Chequeo (No alarma Gar.)'),rank:0,dias,left:pDiag-dias,
-      plazo:pDiag,lim:new Date(day0(iniDate)+pDiag*DAY),pct:pctDiag,iniDate,atenDate,
-      esCritGar:false,esWarnGar:false,txt:`${chqL} ${dias}${dUnit} (${pctDiag}%)`
+      c:'ok',ico:'✓',lab:td('ENTREGADO'),rank:0,dias:Math.floor(msTot/DAY),elapsedMs:msTot,
+      left:null,plazo:null,lim:null,pct:0,iniDate:r.fin||r.sal||r.ent,atenDate,
+      esCritGar:false,esWarnGar:false,txt:td('ENTREGADO')
     };
   }
 
-  if(aN==='ENTRADA'){
-    const pEnt=(regla&&regla.plazoDias!=null)?Number(regla.plazoDias):3;
-    const pctEnt=pEnt>0?Math.round((dias/pEnt)*100):0;
-    const leftEnt=pEnt-dias;
-    if(!modoCajaEntrada){
-      const entL=curLang==='zh'?'进机':(curLang==='en'?'Entry':'Entrada');
-      return {
-        c:'neut',ico:'📥',lab:curLang==='zh'?'进机 (不计保修警报)':(curLang==='en'?'Entry (No Warr. alarm)':'Entrada (No alarma Gar.)'),rank:0,dias,left:leftEnt,
-        plazo:pEnt,lim:new Date(day0(iniDate)+pEnt*DAY),pct:pctEnt,iniDate,atenDate,
-        esCritGar:false,esWarnGar:false,txt:`${entL} ${dias}${dUnit}`
-      };
-    }
-    let cE='ok',icE='✓',rkE=1;
-    if(pctEnt>=100){cE='bad';icE='✕';rkE=3}else if(pctEnt>=50){cE='warn';icE='!';rkE=2}
-    const txE=leftEnt>0
-      ? (curLang==='zh'?`剩 ${leftEnt}天 (${pctEnt}%)`:(curLang==='en'?`${leftEnt}d left (${pctEnt}%)`:`Faltan ${leftEnt}d (${pctEnt}%)`))
-      : (leftEnt===0
-          ? (curLang==='zh'?`今日到期 (${pctEnt}%)`:(curLang==='en'?`Due today (${pctEnt}%)`:`Hoy (${pctEnt}%)`))
-          : `+${-leftEnt}${dUnit} (${pctEnt}%)`);
-    return {c:cE,ico:icE,lab:curLang==='zh'?'进机初检':(curLang==='en'?'Entry Checkup':'Chequeo Entrada'),rank:rkE,dias,left:leftEnt,plazo:pEnt,lim:new Date(day0(iniDate)+pEnt*DAY),pct:pctEnt,iniDate,atenDate,esCritGar:false,esWarnGar:false,txt:txE};
+  const etapa=typeof obtenerEtapaActualOrden==='function'?obtenerEtapaActualOrden(r):normArea(r.area);
+  const estTxt=L[r.estado]||r.estado||'';
+  const eN=norm(estTxt);
+  const iniDate=fechaInicioRegla(r);
+  const dUnit=curLang==='zh'?'天':'d';
+
+  if(!iniDate){
+    const lblNo=curLang==='zh'?'无基准日期':(curLang==='en'?'No base date':'Sin fecha base');
+    return {c:'neut',ico:'•',lab:t('en_poblamiento'),rank:0,dias:0,elapsedMs:0,left:null,plazo:null,lim:null,pct:0,iniDate:null,atenDate,esCritGar:false,esWarnGar:false,txt:lblNo};
   }
 
-  if(r.carril==='OOW' && aN!=='SALIDA'){
-    const pOow=(regla&&regla.plazoFueraGar!=null)?Number(regla.plazoFueraGar):null;
-    if(!pOow){
-      return {
-        c:'neut',ico:'💰',lab:curLang==='zh'?'保修外 (商业等待)':(curLang==='en'?'OOW (Commercial hold)':'Fuera Gar. (Espera comercial)'),rank:0,dias,left:null,
-        plazo:null,lim:null,pct:0,iniDate,atenDate,esCritGar:false,esWarnGar:false,
-        txt:curLang==='zh'?`${dias}天 商业`:(curLang==='en'?`${dias}d comm.`:`${dias}d comercial`)
-      };
-    }
-    const pctO=Math.round((dias/pOow)*100), leftO=pOow-dias;
-    const cO=pctO>=100?'warn':'ok';
-    return {c:cO,ico:'💰',lab:curLang==='zh'?'保修外':(curLang==='en'?'Out of Warr.':'Fuera Gar.'),rank:pctO>=100?2:1,dias,left:leftO,plazo:pOow,lim:new Date(day0(iniDate)+pOow*DAY),pct:pctO,iniDate,atenDate,esCritGar:false,esWarnGar:false,txt:`${dias}/${pOow}${dUnit} (${pctO}%)`};
+  // Cálculo con fecha y hora exactas
+  const elapsedMs=Math.max(0, Date.now()-iniDate.getTime());
+  const dias=Math.floor(elapsedMs/DAY);
+  const plazoBase=obtenerPlazoEstadoDias(etapa, estTxt);
+
+  if(!plazoBase || plazoBase<=0){
+    return {
+      c:'neut',ico:'•',lab:curLang==='zh'?'无时限':(curLang==='en'?'No SLA':'Sin plazo en Estados'),
+      rank:0,dias,elapsedMs,left:null,plazo:null,lim:null,pct:0,iniDate,atenDate,
+      esCritGar:false,esWarnGar:false,txt:`${dias}${dUnit}`
+    };
   }
 
-  const plazoBase=(regla&&regla.plazoDias!=null)?Number(regla.plazoDias):(r.carril==='GAR'?(r.metaRtatDias||5):null);
-  if(!plazoBase||plazoBase<=0){
-    return {c:'neut',ico:'•',lab:curLang==='zh'?'无时限':(curLang==='en'?'No SLA':'Sin plazo'),rank:0,dias,left:null,plazo:null,lim:null,pct:0,iniDate,atenDate,esCritGar:false,esWarnGar:false,txt:`${dias}${dUnit}`};
-  }
-  const lim=new Date(day0(iniDate)+plazoBase*DAY);
-  const left=plazoBase-dias;
-  const pct=Math.round((dias/plazoBase)*100);
-  let c='ok',ico='✓',labT=curLang==='zh'?'正常时效':(curLang==='en'?'On time':'En plazo'),rank=1;
-  if(pct>=100){c='bad';ico='✕';labT=curLang==='zh'?'已超时':(curLang==='en'?'Overdue':'Vencido');rank=3}
-  else if(pct>=50){c='warn';ico='!';labT=curLang==='zh'?'即将超时':(curLang==='en'?'Due soon':'Por vencer');rank=2}
+  const plazoMs=plazoBase*DAY;
+  const lim=new Date(iniDate.getTime()+plazoMs);
+  const vencido=elapsedMs>plazoMs;
+  const pctRaw=(elapsedMs/plazoMs)*100;
+  const pct=vencido ? Math.max(100,Math.round(pctRaw)) : Math.min(99,Math.floor(pctRaw));
+  const remMs=plazoMs-elapsedMs;
+  const left=vencido ? -Math.max(1,Math.floor((elapsedMs-plazoMs)/DAY)) : Math.ceil(remMs/DAY);
 
-  const esAlertaGar=(r.carril==='GAR' && aN==='REPARACION');
-  const txt=left>0
-    ? (curLang==='zh'?`剩 ${left}天 (${pct}%)`:(curLang==='en'?`${left}d left (${pct}%)`:`Faltan ${left}d (${pct}%)`))
-    : (left===0
-        ? (curLang==='zh'?`今日到期 (${pct}%)`:(curLang==='en'?`Due today (${pct}%)`:`Vence hoy (${pct}%)`))
-        : (curLang==='zh'?`超时 ${-left}天 (${pct}%)`:(curLang==='en'?`Overdue ${-left}d (${pct}%)`:`Vencido ${-left}d (${pct}%)`)));
+  // Semáforo automático de 3 colores según hoja ESTADOS
+  let c='ok', ico='✓', rank=1;
+  let labT=curLang==='zh'?'正常时效':(curLang==='en'?'On time':'En plazo');
+  if(vencido){
+    c='bad'; ico='✕'; rank=3;
+    labT=curLang==='zh'?'已超时':(curLang==='en'?'Overdue':'Vencido');
+  }else if(pct>=50){
+    c='warn'; ico='!'; rank=2;
+    labT=curLang==='zh'?'即将超时':(curLang==='en'?'Due soon':'Por vencer');
+  }
+
+  const txt=!vencido
+    ? (curLang==='zh'?`剩 ${fmtUnidadCortaPlazo(remMs)} (${pct}%)`:(curLang==='en'?`${fmtUnidadCortaPlazo(remMs)} left (${pct}%)`:`Faltan ${fmtUnidadCortaPlazo(remMs)} (${pct}%)`))
+    : (curLang==='zh'?`超时 +${fmtUnidadCortaPlazo(elapsedMs-plazoMs)} (${pct}%)`:(curLang==='en'?`Overdue +${fmtUnidadCortaPlazo(elapsedMs-plazoMs)} (${pct}%)`:`Vencido +${fmtUnidadCortaPlazo(elapsedMs-plazoMs)} (${pct}%)`));
+
+  // Alarma específica de Garantía para KPIs de Auditoría (sin contar Chequeo Inicial de Entrada)
+  const esAlertaGar=(r.carril==='GAR' && etapa==='REPARACION' && eN!=='CHEQUEO');
   return {
-    c,ico,lab:labT,rank,dias,left,plazo:plazoBase,lim,pct,iniDate,atenDate,
-    esCritGar:Boolean(esAlertaGar && pct>=100),
-    esWarnGar:Boolean(esAlertaGar && pct>=50 && pct<100),
+    c,ico,lab:labT,rank,dias,elapsedMs,left,plazo:plazoBase,lim,pct,iniDate,atenDate,
+    esCritGar:Boolean(esAlertaGar && vencido),
+    esWarnGar:Boolean(esAlertaGar && !vencido && pct>=50),
     txt
   };
 }
@@ -2754,251 +3508,291 @@ function renderFilaEquiposClienteHTML(equiposActivos, mainOrdenId='', includeClo
   </div>`;
 }
 
-/* ==================== FICHA FUTURISTA v3.8: DÍAS EN CADA TARJETA + SEPARACIÓN TALLER vs ESPERA CLIENTE ==================== */
+/* ==================== FICHA FUTURISTA: DÍAS EN CADA TARJETA + SEPARACIÓN TALLER vs ESPERA CLIENTE ==================== */
 let modalData=[], modalCols=[], modalSubPred=null, modalLastState=null;
+
+let openFichaOrdenActiva=null;
+const dfmtAnio=d=>d?`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`:'—';
+
+function evaluarCumplimientoTramo(msTramo, plazoDias, esActivo){
+  if(msTramo==null || !plazoDias || plazoDias<=0){
+    return {cls:'', slaCls:'neut', txt:curLang==='zh'?'无配置时限':(curLang==='en'?'No SLA':'Sin plazo')};
+  }
+  const plazoMs=plazoDias*DAY;
+  const vencido=msTramo>plazoMs;
+  const pct=vencido ? Math.max(100,Math.round((msTramo/plazoMs)*100)) : Math.min(99,Math.floor((msTramo/plazoMs)*100));
+  if(vencido){
+    const lbl=curLang==='zh'?`✕ 已超期 · 限 ${plazoDias}天 (${pct}%)`:(curLang==='en'?`✕ Overdue · Max ${plazoDias}d (${pct}%)`:`✕ Vencido · Máx ${plazoDias}d (${pct}%)`);
+    return {cls:'sla-bad', slaCls:'bad', vencido:true, pct, txt:lbl};
+  }
+  if(esActivo && pct>=50){
+    const lbl=curLang==='zh'?`! 即将到期 · 限 ${plazoDias}天 (${pct}%)`:(curLang==='en'?`! Due soon · Max ${plazoDias}d (${pct}%)`:`! Por vencer · Máx ${plazoDias}d (${pct}%)`);
+    return {cls:'sla-warn', slaCls:'warn', vencido:false, pct, txt:lbl};
+  }
+  const lbl=curLang==='zh'?`✓ 正常 · 限 ${plazoDias}天 (${pct}%)`:(curLang==='en'?`✓ Normal · Max ${plazoDias}d (${pct}%)`:`✓ Normal · Máx ${plazoDias}d (${pct}%)`);
+  return {cls:'sla-ok', slaCls:'ok', vencido:false, pct, txt:lbl};
+}
 
 function calcularTiempos5Tarjetas(r){
   const now=new Date();
-  const aN=normArea(r.area), entreg=esEntregada(r);
-  const tecTermino=Boolean(r.sal) || aN==='SALIDA' || entreg;
-  const finTec=r.sal || (entreg ? (r.fin || r.rep || r.apr || r.cot || r.ent) : null);
-  const tieneCot=Boolean(r.cot || r.apr || aN==='COTIZACION' || r.carril==='OOW');
+  const estRaw=L[r.estado]||r.estado||'';
+  const entreg=esEntregada(r);
+  const C=resolverEstadoCotizacion(r);
+  const {cot, apr, etapa, estN, esAceptaCot, tieneCot, tieneAprValida, fechaAceptacion, fechaEnvioCot, msDemoraAceptar}=C;
+  const tecTermino=(etapa==='SALIDA'||etapa==='ENTREGA');
 
-  // 1. Días en Ingreso / Chequeo Inicial (hasta que el técnico lo toma en rep/cot, o en vivo si sigue en ENTRADA)
-  let ms1=null, tag1='';
-  const primerToqueTec=r.rep || r.cot || r.apr || null;
-  if(r.ent){
-    if(primerToqueTec && primerToqueTec>=r.ent){
-      ms1=diff(r.ent, primerToqueTec);
-      tag1=`⏱ ${fmtDiasCard(ms1)}`;
-    }else if(!tecTermino && aN==='ENTRADA'){
-      ms1=diff(r.ent, now);
-      tag1=`⏱ ${fmtDiasCard(ms1)}`;
-    }else if(tecTermino){
-      // Pase directo sin marca intermedia separada: el ciclo técnico se consolida en la tarjeta 2
-      ms1=0;
-      tag1=curLang==='zh'?'📥 进机起点 (0天)':(curLang==='en'?'📥 Intake base (0d)':'📥 Ingreso base (0d)');
+  const ent=r.ent;
+  const rep=(ent&&r.rep&&Math.abs(r.rep.getTime()-ent.getTime())<60000)?ent:r.rep;
+  const sal=r.sal;
+  const fin=r.fin;
+
+  let finTotal=entreg ? (fin||sal||now) : now;
+  if(ent && finTotal<ent) finTotal=ent;
+  const msPermanencia=ent ? Math.max(0, finTotal.getTime()-ent.getTime()) : 0;
+
+  let finPreSal=tecTermino ? ((sal && sal<=finTotal)?sal:finTotal) : now;
+  if(ent && finPreSal<ent) finPreSal=ent;
+  const msPreSal=ent ? Math.max(0, finPreSal.getTime()-ent.getTime()) : 0;
+
+  // 1. Ingreso / Chequeo
+  let ms1=0;
+  if(ent){
+    if(etapa==='ENTRADA') ms1=msPreSal;
+    else if(rep && rep>=ent && rep<=finPreSal) ms1=Math.max(0, rep.getTime()-ent.getTime());
+  }
+
+  // 3. Cotización: separa tiempo total comercial vs reloj activo (que se reinicia a 0 cuando el cliente acepta)
+  const remAfterS1=Math.max(0, msPreSal-ms1);
+  let ms3Total=0, ms3Reloj=0;
+
+  if(tieneCot && etapa!=='ENTRADA'){
+    if(etapa==='REPARACION'){
+      ms3Total=Math.min(remAfterS1, msDemoraAceptar!=null ? msDemoraAceptar : ((cot&&apr)?Math.abs(apr.getTime()-cot.getTime()):0));
+      ms3Reloj=ms3Total;
+    }else if(etapa==='COTIZACION'){
+      const iniFaseCom=fechaEnvioCot||cot||fechaAceptacion;
+      if(iniFaseCom && ent){
+        const clamped=new Date(Math.max(ent.getTime(), Math.min(iniFaseCom.getTime(), finPreSal.getTime())));
+        ms3Total=Math.min(remAfterS1, Math.max(0, finPreSal.getTime()-clamped.getTime()));
+      }
+      // Si el cliente aceptó, el reloj de la tarjeta se reinicia a 0 desde fechaAceptacion
+      const iniRelojActivo=esAceptaCot ? (fechaAceptacion||cot||apr) : (cot||apr);
+      ms3Reloj=iniRelojActivo ? Math.max(0, now.getTime()-iniRelojActivo.getTime()) : 0;
     }else{
-      ms1=diff(r.ent, now);
-      tag1=`⏱ ${fmtDiasCard(ms1)}`;
+      const iniFaseCom=fechaEnvioCot||cot||fechaAceptacion;
+      if(iniFaseCom && ent){
+        const clamped=new Date(Math.max(ent.getTime(), Math.min(iniFaseCom.getTime(), finPreSal.getTime())));
+        ms3Total=Math.min(remAfterS1, Math.max(0, finPreSal.getTime()-clamped.getTime()));
+      }
+      ms3Reloj=ms3Total;
     }
-  }else{
-    tag1='—';
   }
 
-  // 3. Días en Cotización (si aplica)
-  let ms3=null, tag3='';
-  const iniCot=r.cot || r.apr || null;
-  let finCot=null;
-  if(!tieneCot){
-    tag3=curLang==='zh'?'🛡️ 0天 (保修免报价)':(curLang==='en'?'🛡️ 0d (Warranty)':'🛡️ 0 días (Garantía)');
-  }else{
-    if(r.cot && r.apr && r.apr>=r.cot){
-      finCot=r.apr;
-      ms3=diff(r.cot, r.apr);
-    }else if(iniCot){
-      const sig=(r.rep && r.rep>iniCot) ? r.rep : (finTec || (!tecTermino && aN==='COTIZACION' ? now : null));
-      finCot=sig;
-      ms3=diff(iniCot, sig);
-    }else if(!tecTermino && aN==='COTIZACION' && r.ent){
-      ms3=diff(r.rep||r.ent, now);
+  // 2. Diagnóstico / Reparación (queda cerrado en cuanto se envió la cotización) + Espera Técnica
+  const ms2=Math.max(0, remAfterS1-ms3Total);
+  const esEsperaTec=(etapa==='REPARACION' && ESTADOS_ESPERA_TECNICA.has(estN));
+  let msEsperaTec=0, msDiagRepEfectivo=ms2, iniSubEstadoRep=rep||ent;
+
+  if(etapa==='REPARACION'){
+    const cands=[rep,apr,cot,ent].filter(d=>d && d.getTime()<=now.getTime());
+    if(cands.length) iniSubEstadoRep=cands.reduce((a,b)=>a.getTime()>=b.getTime()?a:b);
+    if(esEsperaTec && iniSubEstadoRep){
+      msEsperaTec=Math.min(ms2, Math.max(0, now.getTime()-iniSubEstadoRep.getTime()));
+      msDiagRepEfectivo=Math.max(0, ms2-msEsperaTec);
     }
-    tag3=ms3!=null ? `⏱ ${fmtDiasCard(ms3)}` : `⏳ ${t('tl_pend')}`;
   }
 
-  // 2. Días en Diagnóstico / Reparación Técnica
-  let ms2=null, tag2='';
-  const cicloTecTotal = (r.ent && (finTec || !tecTermino)) ? diff(r.ent, tecTermino ? finTec : now) : null;
-  if(r.rep){
-    if(tieneCot && iniCot && r.rep < iniCot){
-      const tramoDiag=diff(r.rep, iniCot)||0;
-      const basePostApr=r.apr || iniCot;
-      const finPost=tecTermino ? finTec : (aN==='REPARACION' ? now : null);
-      const tramoRep=(finPost && finPost>=basePostApr) ? diff(basePostApr, finPost) : 0;
-      ms2=tramoDiag + tramoRep;
-    }else{
-      const finRep=tecTermino ? finTec : (aN==='REPARACION' ? now : (iniCot && iniCot>r.rep ? iniCot : now));
-      ms2=diff(r.rep, finRep);
-    }
-    tag2=ms2!=null ? `⏱ ${fmtDiasCard(ms2)}` : '—';
-  }else if(tecTermino){
-    // Caso como Orden #5979: ya salió de taller sin timestamp intermedio r.rep -> muestra los días reales de taller y NUNCA "Pendiente"
-    if(tieneCot && ms3!=null && cicloTecTotal!=null){
-      ms2=Math.max(0, cicloTecTotal - (ms1||0) - ms3);
-    }else{
-      ms2=cicloTecTotal;
-    }
-    tag2=ms2!=null ? `⏱ ${fmtDiasCard(ms2)}` : '✓';
-  }else if(aN==='REPARACION' && r.ent){
-    ms2=diff(r.ent, now);
-    tag2=`⏱ ${fmtDiasCard(ms2)}`;
-  }else{
-    tag2=`⏳ 0 ${curLang==='zh'?'天':(curLang==='en'?'days':'días')}`;
-  }
+  // 4. Salida y recojo cliente
+  const ms4=Math.max(0, msPermanencia-msPreSal);
+  const msAtencionTecnicaTotal=ms1+msDiagRepEfectivo;
 
-  // 4. Días en Salida (ESPERA DEL CLIENTE — NO CUENTA AL TÉCNICO)
-  let ms4=null, tag4='';
-  if(tecTermino && finTec){
-    const finEsperaCli=entreg ? (r.fin || finTec) : now;
-    ms4=diff(finTec, finEsperaCli);
-    const sufCli=entreg
-      ? (curLang==='zh'?'待取停留':(curLang==='en'?'at Exit':'en Salida'))
-      : (curLang==='zh'?'等客户取机':(curLang==='en'?'awaiting client':'espera cliente'));
-    tag4=`⏳ ${fmtDiasCard(ms4)} · ${sufCli}`;
-  }else{
-    tag4=curLang==='zh'?'⏳ 0天 (未出库)':(curLang==='en'?'⏳ 0d (In shop)':'⏳ 0 días (En taller)');
-  }
+  // Plazos dinámicos desde hoja ESTADOS
+  const p1=obtenerPlazoEstadoDias('ENTRADA', etapa==='ENTRADA'?estRaw:'CHEQUEO');
+  const p2=obtenerPlazoEstadoDias('REPARACION', etapa==='REPARACION'?estRaw:'Reparación');
+  const p3=tieneCot ? obtenerPlazoEstadoDias('COTIZACION', etapa==='COTIZACION'?estRaw:(esAceptaCot?'Cliente acepta cotización':'Esperando aprobación del cliente')) : null;
+  const p4=obtenerPlazoEstadoDias('SALIDA', (etapa==='SALIDA'||etapa==='ENTREGA')?estRaw:'');
 
-  // 5. Entrega Final al Cliente
-  const msTotalCustodia=(r.ent && entreg && (r.fin||finTec)) ? diff(r.ent, r.fin||finTec) : null;
-  const tag5=entreg
-    ? (msTotalCustodia!=null ? `✅ ${fmtDiasCard(msTotalCustodia)} total` : `✅ ${td('ENTREGADO')}`)
-    : (tecTermino
-        ? (curLang==='zh'?'🏷️ 待客户签收':(curLang==='en'?'🏷️ Ready to sign':'🏷️ Falta recojo cliente'))
-        : `⏳ ${t('en_taller')}`);
+  const msEval2=(etapa==='REPARACION' && iniSubEstadoRep) ? Math.max(0, now.getTime()-iniSubEstadoRep.getTime()) : ms2;
 
-  return {now, aN, entreg, tecTermino, finTec, tieneCot, cicloTecTotal, ms1, ms2, ms3, ms4, msTotalCustodia, tag1, tag2, tag3, tag4, tag5};
+  return {
+    now, estRaw, estN, etapa, entreg, tecTermino, esAceptaCot, tieneCot, esEsperaTec,
+    tieneAprValida, fechaAceptacion, fechaEnvioCot, msDemoraAceptar,
+    finTotal, finPreSal, iniSubEstadoRep,
+    msPermanencia, ms1, ms2, ms3:ms3Total, ms3Reloj, ms4, msEsperaTec, msDiagRepEfectivo, msAtencionTecnicaTotal, msEval2,
+    p1, p2, p3, p4
+  };
 }
 
 function construirTimeline5PasosHTML(r){
   const T=calcularTiempos5Tarjetas(r);
+  const etapasVencidas=[];
+
   const st1Done=Boolean(r.ent);
-  const st1Curr=!T.tecTermino && T.aN==='ENTRADA';
-  const st2Done=Boolean(r.rep || T.tecTermino);
-  const st2Curr=!T.tecTermino && T.aN==='REPARACION';
-  const st3Done=T.tieneCot && Boolean(r.cot || r.apr || T.tecTermino);
-  const st3Curr=!T.tecTermino && T.aN==='COTIZACION';
-  const st4Wait=T.tecTermino && !T.entreg;
-  const st4Done=T.entreg;
+  const st1Curr=(T.etapa==='ENTRADA');
+  const ev1=st1Done ? evaluarCumplimientoTramo(T.ms1, T.p1, st1Curr) : null;
+  if(ev1?.vencido) etapasVencidas.push(`${t('tl_1')} (${fmtDiasCard(T.ms1)} / ${T.p1}d)`);
+
+  const st2Started=(T.etapa!=='ENTRADA') && Boolean(r.rep || T.ms2>0 || T.etapa==='REPARACION' || T.tecTermino);
+  const st2Curr=(T.etapa==='REPARACION');
+  const ev2=st2Started ? evaluarCumplimientoTramo(st2Curr?T.msEval2:T.ms2, T.p2, st2Curr) : null;
+  if(ev2?.vencido) etapasVencidas.push(`${t('tl_2')} (${fmtDiasCard(st2Curr?T.msEval2:T.ms2)} / ${T.p2}d)`);
+
+  const st3Started=T.tieneCot && (T.etapa==='COTIZACION' || Boolean(r.cot || r.apr));
+  const st3Curr=(T.etapa==='COTIZACION');
+  // En Tarjeta 3 se evalúa ms3Reloj (que se reinicia a 0 cuando el cliente acepta la cotización)
+  const ev3=st3Started ? evaluarCumplimientoTramo(T.ms3Reloj, T.p3, st3Curr) : null;
+  if(ev3?.vencido) etapasVencidas.push(`${t('tl_3')} (${fmtDiasCard(T.ms3Reloj)} / ${T.p3}d)`);
+
+  const st4Started=T.tecTermino;
+  const st4Curr=(T.etapa==='SALIDA');
+  const ev4=st4Started ? evaluarCumplimientoTramo(T.ms4, T.p4, st4Curr) : null;
+  if(ev4?.vencido) etapasVencidas.push(`${t('tl_4')} (${fmtDiasCard(T.ms4)} / ${T.p4}d)`);
+
   const st5Done=T.entreg;
 
-  const clsOf=(done,curr)=>curr?'curr':(done?'done':'pend');
+  // Mini-historial de aceptación y visualización de fecha reemplazada en Tarjeta 3
+  let extraCard3='', dtCard3='';
+  if(!T.tieneCot){
+    dtCard3=t('tl_na_gar');
+  }else if(T.tieneAprValida && T.fechaAceptacion){
+    // Se reemplaza la fecha principal por la fecha de aceptación del cliente
+    dtCard3=`✅ Aceptó: ${dfmt(T.fechaAceptacion)}`;
+    if(T.msDemoraAceptar!=null && T.fechaEnvioCot){
+      extraCard3=`<div class="ord-tl-hist">🕘 Cot: ${dfmt(T.fechaEnvioCot)} → Demoró <b>${fmtDiasCard(T.msDemoraAceptar)}</b> en aceptar</div>`;
+    }else if(T.esAceptaCot){
+      extraCard3=`<div class="ord-tl-apr">🔄 Reloj reiniciado (0 → ${T.p3||7}d)</div>`;
+    }
+  }else{
+    dtCard3=T.fechaEnvioCot ? `📨 Cot: ${dfmt(T.fechaEnvioCot)}` : t('tl_pend');
+  }
 
-  // Panel HUD Dual Superior: FASE 1 (Técnico) vs FASE 2 (Espera Recojo Cliente)
-  const hudTecHtml=T.tecTermino
-    ? `<div class="fh-zone tec-done">
-        <div class="fh-info">
-          <span class="fh-kicker">${t('hud_tec_done_k')}</span>
-          <div class="fh-title">${esc(td(L[r.estado]))} · 👨‍🔧 ${esc(td(L[r.tec]))}</div>
-          <div class="fh-sub">${t('hud_tec_done_s')}</div>
-        </div>
-        <div class="fh-metric">
-          <span class="fh-big">${fmtDiasCard(T.cicloTecTotal)}</span>
-          <span class="fh-tag">${dfmt(r.ent)} → ${dfmt(T.finTec)} (Meta ${r.metaRtatDias}d)</span>
-        </div>
-      </div>`
-    : `<div class="fh-zone tec-live">
-        <div class="fh-info">
-          <span class="fh-kicker">${t('hud_tec_live_k')}</span>
-          <div class="fh-title">${esc(td(r.area||'Taller'))} · ${esc(td(L[r.estado]))} · 👨‍🔧 ${esc(td(L[r.tec]))}</div>
-          <div class="fh-sub">Ing: ${dfmt(r.ent)}${r.rep?' · Rep: '+dfmt(r.rep):''}</div>
-        </div>
-        <div class="fh-metric">
-          <span class="fh-big">${fmtDiasCard(T.cicloTecTotal)}</span>
-          <span class="fh-tag">Meta RTAT: ${r.metaRtatDias}d</span>
-        </div>
-      </div>`;
+  const permKicker=T.entreg
+    ? (curLang==='zh'?'✅ 工单已交付完结 · 总停留时间已冻结':(curLang==='en'?'✅ ORDER CLOSED · TOTAL STAY FROZEN':'✅ SEGUIMIENTO CERRADO · TIEMPO TOTAL CONGELADO'))
+    : (curLang==='zh'?'⏱️ 设备在店总停留时间（实时累计 · 永不重置）':(curLang==='en'?'⏱️ TOTAL WORKSHOP STAY (LIVE · NEVER RESETS)':'⏱️ TIEMPO TOTAL DE PERMANENCIA (ACTIVO · NO SE REINICIA)'));
+  const permSub=T.entreg
+    ? `Ingreso: ${dfmtAnio(r.ent)} → Entrega: ${dfmtAnio(T.finTotal)}`
+    : `Ingreso: ${dfmtAnio(r.ent)} → Actual: ${dfmtAnio(T.now)}`;
 
-  const hudCliHtml=st4Wait
-    ? `<div class="fh-zone cli-wait">
-        <div class="fh-info">
-          <span class="fh-kicker">${t('hud_cli_wait_k')}</span>
-          <div class="fh-title">👤 ${esc(r.cliente)} · ${curLang==='zh'?'待上门取机':(curLang==='en'?'Pending pickup':'Pendiente de recojo en Salida')}</div>
-          <div class="fh-sub">${t('hud_cli_wait_s')}</div>
-        </div>
-        <div class="fh-metric">
-          <span class="fh-big">${fmtDiasCard(T.ms4)}</span>
-          <span class="fh-tag">${curLang==='zh'?'自完工':(curLang==='en'?'Since':'En Salida desde')} ${dfmt(T.finTec)}</span>
-        </div>
-      </div>`
-    : (T.entreg
-        ? `<div class="fh-zone cli-done">
-            <div class="fh-info">
-              <span class="fh-kicker">${t('hud_cli_done_k')}</span>
-              <div class="fh-title">👤 ${esc(r.cliente)} · ${dfmt(r.fin||T.finTec)}</div>
-              <div class="fh-sub">${t('hud_cli_done_s')}</div>
-            </div>
-            <div class="fh-metric">
-              <span class="fh-big">${fmtDiasCard(T.ms4||0)}</span>
-              <span class="fh-tag">${td('ENTREGADO')}</span>
-            </div>
-          </div>`
-        : `<div class="fh-zone cli-idle">
-            <div class="fh-info">
-              <span class="fh-kicker">${t('hud_cli_idle_k')}</span>
-              <div class="fh-title">👤 ${esc(r.cliente)}</div>
-              <div class="fh-sub">${t('hud_cli_idle_s')}</div>
-            </div>
-            <div class="fh-metric">
-              <span class="fh-big">0d</span>
-              <span class="fh-tag">${t('en_taller')}</span>
-            </div>
-          </div>`);
+  const subComercial=T.tieneAprValida&&T.fechaAceptacion
+    ? (T.msDemoraAceptar!=null ? `Aceptó en ${fmtDiasCard(T.msDemoraAceptar)}` : `Aceptó: ${dfmt(T.fechaAceptacion)}`)
+    : (T.tieneCot ? (r.presupuesto>0?money(r.presupuesto):'Esperando cliente') : t('tl_na_gar'));
 
-  const dtStep2 = r.rep
-    ? dfmt(r.rep)
-    : (T.tecTermino
-        ? `✓ ${dfmt(T.finTec)}`
-        : (st2Curr ? td(L[r.estado]) : t('tl_pend')));
+  const topGridHtml=`<div class="ficha-top-grid">
+    <div class="ficha-perm-card${T.entreg?' is-closed':''}">
+      <div class="fh-info">
+        <span class="fh-kicker" style="color:${T.entreg?'var(--ok)':'var(--accent)'}">${permKicker}</span>
+        <div class="fh-title">${esc(td(r.area||'Taller'))} · ${esc(td(T.estRaw))} · 👨‍🔧 ${esc(td(L[r.tec]))}</div>
+        <div class="fh-sub">${esc(permSub)}</div>
+      </div>
+      <div class="fh-metric">
+        <span class="fh-big" style="color:${T.entreg?'var(--ok)':'var(--accent)'}"${!T.entreg&&r.ent?` data-live-perm="${r.ent.getTime()}"`:''}>${fmtDiasCard(T.msPermanencia)}</span>
+        <span class="fh-tag">${T.entreg?td('ENTREGADO'):`Meta RTAT: ${r.metaRtatDias}d`}</span>
+      </div>
+    </div>
+    <div class="ficha-split-4">
+      <div class="f-ind i-tec">
+        <span class="f-ind-lbl">${curLang==='zh'?'🔧 有效技术工时':(curLang==='en'?'🔧 Tech Work':'🔧 Atención Técnica')}</span>
+        <b class="f-ind-val">${fmtDiasCard(T.msAtencionTecnicaTotal)}</b>
+        <span class="f-ind-sub">${curLang==='zh'?'初检 + 诊断维修':(curLang==='en'?'Checkup + Repair':'Chequeo + Diag./Rep.')}</span>
+      </div>
+      <div class="f-ind i-esp">
+        <span class="f-ind-lbl">${curLang==='zh'?'⏳ 外部/配件等待':(curLang==='en'?'⏳ Parts / Hold':'⏳ Espera Técnica')}</span>
+        <b class="f-ind-val">${fmtDiasCard(T.msEsperaTec)}</b>
+        <span class="f-ind-sub">${T.esEsperaTec?esc(td(T.estRaw)):(curLang==='zh'?'配件/试飞/回复':(curLang==='en'?'Parts / Flight / Reply':'Repuesto / Vuelo / Resp.'))}</span>
+      </div>
+      <div class="f-ind i-com">
+        <span class="f-ind-lbl">${curLang==='zh'?'💬 商业报价时间':(curLang==='en'?'💬 Commercial':'💬 Tiempo Comercial')}</span>
+        <b class="f-ind-val">${T.tieneCot?fmtDiasCard(T.ms3):'0 días'}</b>
+        <span class="f-ind-sub">${esc(subComercial)}</span>
+      </div>
+      <div class="f-ind i-sal">
+        <span class="f-ind-lbl">${curLang==='zh'?'📦 待取机停留':(curLang==='en'?'📦 Pickup Wait':'📦 Salida / Recojo')}</span>
+        <b class="f-ind-val">${T.tecTermino?fmtDiasCard(T.ms4):'0 días'}</b>
+        <span class="f-ind-sub">${curLang==='zh'?'0 技师责任':(curLang==='en'?'0 tech charge':'0 cargo al técnico')}</span>
+      </div>
+    </div>
+  </div>`;
 
-  const subStep2 = T.tecTermino
-    ? `${esc(td(L[r.estado]))} · ${esc(td(L[r.tec]))}`
-    : esc(td(L[r.tec]));
-
-  const subStep4 = st4Wait
-    ? (curLang==='zh'?'不计技师 · 等客户取机':(curLang==='en'?'No tech charge · Client wait':'No cuenta al técnico · Espera cliente'))
-    : (T.entreg
-        ? `RTAT: ${r.diasRtat??'—'}d / ${r.metaRtatDias}d`
-        : '—');
+  const slaStripHtml=etapasVencidas.length
+    ? `<div class="ficha-sla-strip has-bad"><span>🚨 ${curLang==='zh'?'超期环节':(curLang==='en'?'Stages exceeding max SLA':'Etapas que superaron su plazo máximo (Hoja ESTADOS)')}: <b>${esc(etapasVencidas.join(' · '))}</b></span><span>🔴 VENCIDO</span></div>`
+    : `<div class="ficha-sla-strip all-ok"><span>✅ ${curLang==='zh'?'全部环节均在 ESTADOS 配置时限内':(curLang==='en'?'All stages within ESTADOS max SLA':'Todas las etapas dentro del plazo máximo configurado en ESTADOS')}</span><span>🟢 EN PLAZO</span></div>`;
 
   const steps=[
     {
-      lbl:t('tl_1'), cls:clsOf(st1Done,st1Curr), ico:st1Curr?'🔵':(st1Done?'✓':'•'),
-      days:T.tag1,
+      lbl:t('tl_1'),
+      cls:st1Done?`${ev1.cls}${st1Curr?' is-curr':''}`:'pend',
+      ico:st1Curr?'🔵':(st1Done?(ev1.vencido?'✕':'✓'):'•'),
+      days:st1Done?`⏱ ${fmtDiasCard(T.ms1)}`:'—',
+      sla:st1Done?`<span class="ord-tl-sla ${ev1.slaCls}">${esc(ev1.txt)}</span>`:'',
+      extra:'',
       dt:r.ent?dfmt(r.ent):t('tl_pend'),
-      sub:st1Curr?`${t('tl_actual')} · ${esc(L[r.suc])}`:esc(L[r.suc])
+      sub:st1Curr?`${t('tl_actual')} · ${L[r.suc]}`:L[r.suc]
     },
     {
-      lbl:t('tl_2'), cls:clsOf(st2Done,st2Curr), ico:st2Curr?'🔧':(st2Done?'✓':'•'),
-      days:T.tag2,
-      dt:dtStep2,
-      sub:subStep2
+      lbl:t('tl_2'),
+      cls:st2Started?`${ev2.cls}${st2Curr?' is-curr':''}`:'pend',
+      ico:st2Curr?'🔧':(st2Started?(ev2.vencido?'✕':'✓'):'•'),
+      days:st2Started?`⏱ ${fmtDiasCard(T.ms2)}`:`⏳ ${t('tl_pend')}`,
+      sla:st2Started?`<span class="ord-tl-sla ${ev2.slaCls}">${esc(ev2.txt)}</span>`:`<span class="ord-tl-sla neut">${T.p2?`Máx ${T.p2}d`:'—'}</span>`,
+      extra:T.msEsperaTec>0?`<div class="ord-tl-apr" style="color:var(--warn);border-color:var(--warn)">⏳ Espera: <b>${fmtDiasCard(T.msEsperaTec)}</b></div>`:'',
+      dt:r.rep?dfmt(r.rep):(T.tecTermino?`✓ ${dfmt(T.finPreSal)}`:(st2Curr?dfmt(T.iniSubEstadoRep):t('tl_pend'))),
+      sub:st2Curr?`${td(T.estRaw)} · ${td(L[r.tec])}`:td(L[r.tec])
     },
     {
-      lbl:t('tl_3'), cls:T.tieneCot?clsOf(st3Done,st3Curr):'pend', ico:!T.tieneCot?'🛡️':(st3Curr?'💬':(st3Done?'✓':'•')),
-      days:T.tag3,
-      dt:!T.tieneCot?t('tl_na_gar'):(dfmt(r.apr||r.cot)!=='—'?dfmt(r.apr||r.cot):t('tl_pend')),
-      sub:!T.tieneCot?esc(r.carrilTxt):(r.presupuesto>0?money(r.presupuesto):t('tl_pend'))
+      lbl:t('tl_3'),
+      cls:!T.tieneCot?'pend':(st3Started?`${ev3.cls}${st3Curr?' is-curr':''}`:'pend'),
+      ico:!T.tieneCot?'🛡️':(st3Curr?'💬':(st3Started?(ev3.vencido?'✕':'✓'):'•')),
+      days:!T.tieneCot?`🛡️ 0 días`:(st3Started?`⏱ ${fmtDiasCard(T.ms3Reloj)}`:`⏳ ${t('tl_pend')}`),
+      sla:!T.tieneCot?`<span class="ord-tl-sla neut">${esc(t('tl_na_gar'))}</span>`:(st3Started?`<span class="ord-tl-sla ${ev3.slaCls}">${esc(ev3.txt)}</span>`:`<span class="ord-tl-sla neut">${T.p3?`Máx ${T.p3}d`:'—'}</span>`),
+      extra:extraCard3,
+      dt:dtCard3,
+      sub:!T.tieneCot?r.carrilTxt:(st3Curr?`${td(T.estRaw)}${r.presupuesto>0?' · '+money(r.presupuesto):''}`:(r.presupuesto>0?money(r.presupuesto):t('tl_pend')))
     },
     {
-      lbl:t('tl_4'), cls:(st4Wait?'wait-cli':(st4Done?'done':'pend'))+' custody-sep', ico:st4Wait?'📦':(st4Done?'✓':'•'),
-      days:T.tag4,
-      dt:T.finTec?dfmt(T.finTec):t('tl_pend'),
-      sub:subStep4
+      lbl:t('tl_4'),
+      cls:(st4Started?`${ev4.cls}${st4Curr?' is-curr':''}`:'pend')+' custody-sep',
+      ico:st4Curr?'📦':(st4Started?(ev4.vencido?'✕':'✓'):'•'),
+      days:st4Started?`⏳ ${fmtDiasCard(T.ms4)}`:`⏳ 0 días`,
+      sla:st4Started?`<span class="ord-tl-sla ${ev4.slaCls}">${esc(ev4.txt)}</span>`:`<span class="ord-tl-sla neut">${T.p4?`Máx ${T.p4}d`:'En taller'}</span>`,
+      extra:'',
+      dt:st4Started?dfmt(T.finPreSal):t('tl_pend'),
+      sub:st4Curr?(curLang==='zh'?'不计技师 · 等客户取机':(curLang==='en'?'No tech charge · Client wait':'No cuenta al técnico · Espera cliente')):(T.entreg?`RTAT: ${r.diasRtat??'—'}d / ${r.metaRtatDias}d`:'—')
     },
     {
-      lbl:t('tl_5'), cls:st5Done?'done':'pend', ico:st5Done?'✅':'•',
-      days:T.tag5,
-      dt:r.fin?dfmt(r.fin):(st5Done?td('ENTREGADO'):(st4Wait?(curLang==='zh'?'门店待取':(curLang==='en'?'Awaiting client':'Por recoger cliente')):t('tl_entaller'))),
-      sub:st5Done?td('ENTREGADO'):esc(r.cliente)
+      lbl:t('tl_5'),
+      cls:st5Done?'sla-ok':'pend',
+      ico:st5Done?'✅':'•',
+      days:st5Done?`✅ ${fmtDiasCard(T.msPermanencia)} total`:(st4Curr?(curLang==='zh'?'🏷️ 待客户签收':(curLang==='en'?'🏷️ Ready to sign':'🏷️ Por recoger')):t('en_taller')),
+      sla:st5Done?`<span class="ord-tl-sla ok">${esc(td('ENTREGADO'))}</span>`:`<span class="ord-tl-sla neut">${esc(t('tl_entaller'))}</span>`,
+      extra:'',
+      dt:r.fin?dfmt(r.fin):(st5Done?td('ENTREGADO'):t('tl_pend')),
+      sub:st5Done?td('ENTREGADO'):r.cliente
     }
   ];
 
-  return `<div class="ficha-hud-dual">${hudTecHtml}${hudCliHtml}</div>
-    <div class="ord-tl-phases">
-      <div class="ord-phase-bar ph-tec"><span>${t('ph_bar_tec')}</span><b>${fmtDiasCard(T.cicloTecTotal)}</b></div>
-      <div class="ord-phase-bar ph-cli"><span>${t('ph_bar_cli')}</span><b>${T.tecTermino?fmtDiasCard(T.ms4||0):'0d'}</b></div>
-    </div>
-    <div class="ord-tl">${steps.map(s=>`
+  return topGridHtml + slaStripHtml + `<div class="ord-tl">${steps.map(s=>`
     <div class="ord-tl-step ${s.cls}">
       <div class="ord-tl-hdr"><span>${s.lbl}</span><span>${s.ico}</span></div>
       <div class="ord-tl-days">${s.days}</div>
-      <div class="ord-tl-dt">${s.dt}</div>
-      <div class="ord-tl-dur" title="${esc(s.sub)}">${s.sub}</div>
+      ${s.sla}
+      ${s.extra}
+
+      <div class="ord-tl-dt">${esc(s.dt)}</div>
+      <div class="ord-tl-dur" title="${esc(s.sub)}">${esc(s.sub)}</div>
     </div>`).join('')}</div>`;
 }
 
+setInterval(()=>{
+  if($('detailModal')?.classList.contains('hide')) return;
+  const el=document.querySelector('[data-live-perm]');
+  if(el){
+    const t0=Number(el.dataset.livePerm);
+    if(t0>0) el.textContent=fmtDiasCard(Math.max(0, Date.now()-t0));
+  }
+}, 30000);
+
 function openDetailModal(title, items, cols, bannerHtml=''){
+  openFichaOrdenActiva=null;
   modalData=items;
   modalCols=cols;
   modalSubPred=null;
@@ -3050,12 +3844,12 @@ function openCustomModal(title, htmlContent, allowBackToList=false){
 }
 
 function renderFichaOrdenHTML(r){
+  openFichaOrdenActiva=r.orden;
   const m=evaluarPlazoOrden(r, normArea(r.area)==='ENTRADA');
   const garBadge=`<span class="badge ${r.carrilCls}">${esc(r.carrilTxt)}</span>`;
   const blkTxt=curLang==='zh'?'板块':(curLang==='en'?'Block':'Bloque');
   const metaTxt=curLang==='zh'?'目标':(curLang==='en'?'Target':'Meta');
   const rtatTag=`<span class="badge info">${blkTxt} ${esc(td(r.bloqueRtat))} · ${metaTxt} ${r.metaRtatDias}d</span>`;
-  const pctRtatOrd=r.diasRtat!=null?Math.round((r.diasRtat/Math.max(1,r.metaRtatDias))*100):null;
   const compLbl=curLang==='zh'?'购机日期':(curLang==='en'?'Purchase':'Compra');
   const compHtml=r.compraInfo
     ? `<span class="badge ${r.compraInfo.estado==='FUERA_PLAZO'?'bad':(r.compraInfo.estado==='DOA'?'warn':'ok')}">📅 ${compLbl} ${r.compraInfo.fechaStr} (${r.compraInfo.diasDesdeCompra}/${r.compraInfo.limiteDias}d)</span>`
@@ -3077,21 +3871,23 @@ function renderFichaOrdenHTML(r){
   const lArea=curLang==='zh'?'区域':(curLang==='en'?'Area':'Área');
   const lEst=t('f_estado'), lTec=t('f_tecnico'), lSuc=t('f_sucursal');
   const lIng=curLang==='zh'?'进机时间':(curLang==='en'?'Intake Date':'Fecha Ingreso');
-  const lAten=curLang==='zh'?'接修/处理':(curLang==='en'?'Attention Date':'Fecha Atención');
+  const lAten=curLang==='zh'?'当前环节起算':(curLang==='en'?'Stage Start':'Inicio Etapa Actual');
   const lSal=curLang==='zh'?'技师出库':(curLang==='en'?'Tech Exit':'Salida Taller');
   const lCli=curLang==='zh'?'客户':(curLang==='en'?'Client':'Cliente');
   const lPres=curLang==='zh'?'报价金额':(curLang==='en'?'Budget':'Presupuesto');
   const lTrab=curLang==='zh'?'维修与故障记录':(curLang==='en'?'Work / Reason':'Trabajo / Motivo');
   const lRep=curLang==='zh'?'配件与服务':(curLang==='en'?'Spare Parts / Services':'Repuestos / Servicios');
   const lSinRep=curLang==='zh'?'无登记配件':(curLang==='en'?'No spare parts logged':'Sin repuestos registrados');
+  const CDet=resolverEstadoCotizacion(r);
+  const aprDetalle=(CDet.tieneAprValida && CDet.fechaAceptacion) ? ` · Aprob. Cliente: <b class="mono" style="color:var(--purple)">${dfmt(CDet.fechaAceptacion)}</b>` : '';
 
   return construirTimeline5PasosHTML(r) + `<div class="s-od ${m.c}">
     <div><b>${r.ico} #${esc(r.orden)} · ${esc(L[r.marca])} ${esc(L[r.modelo])}</b> <span class="badge neut">${esc(td(L[r.tipo]))}</span> ${garBadge} ${rtatTag}</div>
     <div style="text-align:right"><span class="s-pl2 ${m.c}" style="font-size:11.5px;padding:3px 10px">${m.ico} ${m.lab} · ${m.txt}</span></div>
     <div>${lArea}: <b>${esc(td(r.area||'—'))}</b> · ${lEst}: <b>${esc(td(L[r.estado]))}</b></div>
     <div>${lTec}: <b>${esc(td(L[r.tec]))}</b> · ${lSuc}: <b>${esc(L[r.suc])}</b></div>
-    <div>${lIng}: <b class="mono">${dfmt(r.ent)}</b> · ${lAten}: <b class="mono" style="color:var(--accent)">${dfmt(m.atenDate)}</b> · ${lSal}: <b class="mono">${dfmt(r.sal||r.fin)}</b></div>
-    <div>SLA / RTAT (Ciclo Téc.): <b class="mono">${r.diasRtat!=null?`${r.diasRtat}d / ${r.metaRtatDias}d (${pctRtatOrd}%)`:(m.plazo?`${m.dias}/${m.plazo}d (${m.pct}%)`:`${m.dias}d`)}</b> ${m.lim?`· Lím: <b class="mono">${pad(m.lim.getDate())}/${pad(m.lim.getMonth()+1)}</b>`:''}</div>
+    <div>${lIng}: <b class="mono">${dfmt(r.ent)}</b> · ${lAten}: <b class="mono" style="color:var(--accent)">${dfmt(m.iniDate||m.atenDate)}</b>${aprDetalle} · ${lSal}: <b class="mono">${dfmt(r.sal||r.fin)}</b></div>
+    <div>Plazo Etapa (Hoja ESTADOS): <b class="mono">${m.plazo?`${fmtDiasCard(m.elapsedMs)} / ${m.plazo}d (${m.pct}%)`:fmtDiasCard(m.elapsedMs)}</b> ${m.lim?`· Lím: <b class="mono">${dfmt(m.lim)}</b>`:''}</div>
     <div>SN/IMEI: <b class="mono">${esc(r.serie||t('sin_serie'))}</b> · ${compHtml}</div>
     <div>${lCli}: <b>${esc(r.cliente)}</b> ${r.dni?`(<span class="mono">${esc(r.dni)}</span>)`:''} · ${lPres}: <b class="mono">${money(r.presupuesto)}</b></div>
     ${r.fugaGarantiaCompra?`<div class="w"><span class="badge bad">🚨 ${curLang==='zh'?`购机日期已超保修期却处于保修通道 (${r.compraInfo.diasDesdeCompra}天 > ${r.compraInfo.limiteDias}天)`:(curLang==='en'?`Warranty repair with expired Purchase Date (${r.compraInfo.diasDesdeCompra}d > ${r.compraInfo.limiteDias}d)`:`Posible reparación en Garantía con Fecha de Compra vencida (${r.compraInfo.diasDesdeCompra}d > ${r.compraInfo.limiteDias}d)`)}</span></div>`:''}
@@ -3266,7 +4062,7 @@ function ingest(payload){
     if(garState==='PEND') garPend++;
     if(r.garSinCheck && !esEntregada(r)) garSinCheck++;
     if(r.fugaGarantiaCompra && !esEntregada(r)) fugaGar++;
-    if(tecKey==='SIN TÉCNICO' && normArea(r.area)!=='ENTRADA') sinTec++;
+    if(esSinTecnico(tecKey) && normArea(r.area)!=='ENTRADA') sinTec++;
     if(esRucMarca) marcaRuc++;
     if(r.sal && !r.rep && !r.cot) salSinRep++;
     if(anoms.length) anomTot++;
@@ -3377,10 +4173,7 @@ function abrirModalListaFueraRTAT(arrFuera, titulo, causaPreseleccionada=''){
     return `<span class="badge warn click" data-mchip="causa" data-mval="${esc(c)}">${esc(td(c))}: <b>${n} (${pct}%)</b></span>`;
   }).join(' ');
 
-  const banner=`
-    <span class="badge bad click" data-mchip="all">🚨 Total: ${tot} (100%)</span>
-    ${chipsCausa}`;
-
+  const banner=`<span class="badge bad click" data-mchip="all">🚨 Total: ${tot} (100%)</span> ${chipsCausa}`;
   openDetailModal(titulo, wrapModalItems(ordenados, r=>(r.diasRtat||0)*DAY), RTAT_MODAL_COLS, banner);
   if(causaPreseleccionada){
     modalSubPred=x=>obtenerCausaRaizRTAT(x.r)===causaPreseleccionada;
@@ -3421,8 +4214,7 @@ $('gfChequeoQuick').onclick=()=>{
   openDetailModal(`${t('q_chq',{n:l.length})}`, wrapModalItems(l,r=>diff(r.ent,new Date())), STD_MODAL_COLS, buildBannerResumenCarril(l));
 };
 
-/* ==================== PARTE 2 DEL MOTOR JS v3.8 (BUSCADOR MULTI-COLUMNA + 3 DÍAS HÁBILES L-V + CIERRE) ==================== */
-
+/* ==================== FILTROS GENERALES Y SELECTORES ==================== */
 function fillSel(id,vals,ph,useL=true){
   const el=$(id); if(!el) return;
   const cur=el.value;
@@ -3490,7 +4282,7 @@ function actualizarMarcasYTiposGerencia(){
 
 function populateAllFilters(){
   const uniq=f=>[...new Set(rows.map(r=>r[f]))].sort((a,b)=>(L[a]||a).localeCompare(L[b]||b,'es'));
-  const years=[...new Set(rows.map(r=>(r.ent||r.sal||r.apr)?.getFullYear()).filter(Boolean))].sort((a,b)=>b-a).map(String);
+  const years=[...new Set(rows.flatMap(r=>obtenerFechasMovimiento(r).map(d=>d.getFullYear())).filter(Boolean))].sort((a,b)=>b-a).map(String);
   const tTodas=t('opt_todas'), tTodos=t('opt_todos_m');
   fillSel('rAnio',years,tTodos,false);
   fillSel('rSuc',uniq('suc'),tTodas); fillSel('rTec',uniq('tec'),tTodos);
@@ -3545,24 +4337,17 @@ function renderActiveTab(){
   else if(activeTab==='auditoria') renderAuditoria();
 }
 
-/* ==================== 1. RESUMEN + PIPELINE DE 5 ESTACIONES ==================== */
+/* ==================== 1. RESUMEN + PIPELINE DE 5 ESTACIONES (FILTRADO POR MOVIMIENTO EN DÍA CALENDARIO) ==================== */
 function getResumenBase(ignoreDate=false){
   const p=$('rFecha').value,s=$('rSuc').value,tc=$('rTec').value,tp=$('rTipo').value,m=$('rMarca').value,mo=$('rModelo').value;
-  const d1=$('rDesde').value,d2=$('rHasta').value,dm=$('rMes').value,da=$('rAnio').value,now=Date.now();
+  const d1=$('rDesde').value,d2=$('rHasta').value,dm=$('rMes').value,da=$('rAnio').value;
   return rows.filter(r=>{
     if(!pasaFiltroGlobalGarantia(r)) return false;
     if(soloTrazables && !esOrdenTrazable(r)) return false;
     if(s&&r.suc!==s)return false;if(tc&&r.tec!==tc)return false;if(tp&&r.tipo!==tp)return false;
     if(m&&r.marca!==m)return false;if(mo&&r.modelo!==mo)return false;
     if(ignoreDate||p==='all')return true;
-    const fRef=r.ent||r.apr||r.sal;if(!fRef)return false;
-    const tm=fRef.getTime(),age=now-tm;
-    if(p==='hoy')return age<=DAY;if(p==='3d')return age<=3*DAY;if(p==='7d')return age<=7*DAY;
-    if(p==='15d')return age<=15*DAY;if(p==='30d')return age<=30*DAY;
-    if(p==='rango')return tm>=(d1?new Date(d1+'T00:00:00').getTime():-Infinity)&&tm<=(d2?new Date(d2+'T23:59:59').getTime():Infinity);
-    if(p==='mes')return !dm||ym(fRef)===dm;
-    if(p==='anio')return !da||String(fRef.getFullYear())===da;
-    return true;
+    return ordenTuvoMovimientoEnPeriodo(r, p, {desde:d1, hasta:d2, mes:dm, anio:da});
   });
 }
 function calcMetrics(arr){
@@ -3590,12 +4375,11 @@ function renderResumen(){
   const M=calcMetrics(base), pc=x=>M.n?Math.round(x/M.n*100):0;
 
   $('rInfo').textContent=`${M.n} / ${rows.length} · 🛡️ ${pc(M.garTot)}% | 💰 ${pc(M.oowTot)}%`;
-
-  const stEnt=base.filter(r=>!esEntregada(r)&&normArea(r.area)==='ENTRADA');
-  const stRep=base.filter(r=>!esEntregada(r)&&normArea(r.area)==='REPARACION');
-  const stCot=base.filter(r=>!esEntregada(r)&&normArea(r.area)==='COTIZACION');
-  const stSal=base.filter(r=>!esEntregada(r)&&normArea(r.area)==='SALIDA');
-  const stFin=base.filter(esEntregada);
+const stEnt=base.filter(r=>obtenerEtapaActualOrden(r)==='ENTRADA');
+  const stRep=base.filter(r=>obtenerEtapaActualOrden(r)==='REPARACION');
+  const stCot=base.filter(r=>obtenerEtapaActualOrden(r)==='COTIZACION');
+  const stSal=base.filter(r=>obtenerEtapaActualOrden(r)==='SALIDA');
+  const stFin=base.filter(r=>obtenerEtapaActualOrden(r)==='ENTREGA');
   const pipeData=[
     {id:'ENTRADA',    cls:'st-ent', ico:'📥', lbl:t('pipe_1'), sub:t('pipe_1s'), arr:stEnt},
     {id:'REPARACION', cls:'st-rep', ico:'🔧', lbl:t('pipe_2'), sub:`🛡️ ${stRep.filter(x=>x.carril==='GAR').length} · 🔍 ${stRep.filter(x=>x.esChequeo).length}`, arr:stRep},
@@ -3630,7 +4414,7 @@ function renderResumen(){
     kpi(t('kpi_fact_oow'),money(M.revCobrados),`Dev: ${money(M.revDevoluciones)} · 🛡️: ${M.repGar}`,'purple',`class="click" data-rkpi="rev"`);
 
   const cEst={},cSuc={},cTec={};
-  base.forEach(r=>{cEst[r.estado]=(cEst[r.estado]||0)+1;cSuc[r.suc]=(cSuc[r.suc]||0)+1;if(!esPersonaRecepcion(r.tec))cTec[r.tec]=(cTec[r.tec]||0)+1});
+  base.forEach(r=>{cEst[r.estado]=(cEst[r.estado]||0)+1;cSuc[r.suc]=(cSuc[r.suc]||0)+1;if(!esPersonaRecepcion(r.tec)&&!esSinTecnico(r.tec))cTec[r.tec]=(cTec[r.tec]||0)+1});
   $('rEstCount').textContent=Object.keys(cEst).length;
   const estE=Object.entries(cEst).sort((a,b)=>b[1]-a[1]), mxEst=Math.max(1,...estE.map(x=>x[1]));
   $('rEst').innerHTML=estE.map(([k,v])=>{const kn=norm(L[k]);return`<div class="row-bar click" data-est="${esc(k)}"><div class="rb-top"><span>${esc(td(L[k]))}</span><b>${v} (${pc(v)}%)</b></div><div class="rb-track ${REP.has(kn)?'ok':NOREP.has(kn)?'bad':'warn'}"><i style="width:${(v/mxEst*100).toFixed(1)}%"></i></div></div>`}).join('')||`<p class="muted">${t('sin_datos')}</p>`;
@@ -3653,7 +4437,7 @@ function renderResumen(){
   $('rRepBars').innerHTML=repArr.slice(0,12).map(x=>{const tot=x.gar+x.cob;const badge=x.isMO?'<span class="badge info">Serv/Care</span>':(x.rev>0?`<span class="badge ok">${money(x.rev)}</span>`:`<span class="badge warn">${garB}</span>`);return`<div class="row-bar"><div class="rb-top"><span title="${esc(x.desc)}">${badge} ${renderTextoLibreHTML(x.desc)}</span><b>${tot} (G:${x.gar}/C:${x.cob})</b></div><div class="rb-track ${x.isMO?'':'purple'}"><i style="width:${(tot/mxRep*100).toFixed(1)}%"></i></div></div>`}).join('')||`<p class="muted">${t('sin_datos')}</p>`;
 
   const byM={};
-  base.forEach(r=>{const k=ym(r.ent||r.apr||r.sal);if(!k)return;const o=byM[k]||(byM[k]={k,n:0,rep:0});o.n++;if(REP.has(norm(L[r.estado])))o.rep++});
+  base.forEach(r=>{const k=ym(r.sal||r.fin||r.ent||r.apr);if(!k)return;const o=byM[k]||(byM[k]={k,n:0,rep:0});o.n++;if(REP.has(norm(L[r.estado])))o.rep++});
   const mList=Object.values(byM).sort((a,b)=>a.k.localeCompare(b.k)).slice(-10), mxM=Math.max(1,...mList.map(x=>x.n));
   $('rChart').innerHTML=mList.map(x=>{
     const pctR=x.n?Math.round((x.rep/x.n)*100):0;
@@ -3682,18 +4466,18 @@ $('rEst').onclick=e=>{const el=e.target.closest('[data-est]');if(!el)return;cons
 $('rTiempos').onclick=e=>{const el=e.target.closest('[data-stage]');if(!el)return;const map={ent_rep:[t('stg_1'),r=>diff(r.ent,r.rep)],ent_cot:[t('stg_2'),r=>diff(r.ent,r.cot)],cot_apr:[t('stg_3'),r=>diff(r.cot,r.apr)],rep_sal:[t('stg_4'),r=>diff(r.rep,r.sal)],sal_fin:[t('stg_5'),r=>diff(r.sal,r.fin)],ent_sal:[t('stg_6'),r=>diff(r.ent,r.sal)]};const [tit,fn]=map[el.dataset.stage];const l=lastResumenBase.filter(r=>fn(r)!=null).sort((a,b)=>fn(b)-fn(a));openDetailModal(tit,wrapModalItems(l,fn),STD_MODAL_COLS,buildBannerResumenCarril(l))};
 $('rKpis').onclick=e=>{const el=e.target.closest('[data-rkpi]');if(!el)return;const k=el.dataset.rkpi;let l=lastResumenBase,tit=t('kpi_ord_fil');if(k==='sal'){l=l.filter(r=>r.sal);tit=t('kpi_sal_tec')}if(k==='fin'){l=l.filter(esEntregada);tit=t('kpi_entreg')}if(k==='proc'){l=l.filter(r=>!esEntregada(r));tit=t('kpi_act_tal')}if(k==='rep'){l=l.filter(r=>REP.has(norm(L[r.estado])));tit=t('kpi_rep_ok')}if(k==='rev'){l=l.filter(r=>r.presupuesto>0);tit=t('kpi_fact_oow')}openDetailModal(`${tit} (${l.length})`,wrapModalItems(l,r=>diff(r.ent,r.sal||new Date())),STD_MODAL_COLS,buildBannerResumenCarril(l))};
 $('rTopBody').onclick=e=>{const tr=e.target.closest('[data-mod-detail]');if(!tr)return;const [ma,mo]=tr.dataset.modDetail.split('|');const l=lastResumenBase.filter(r=>r.marca===ma&&r.modelo===mo);openDetailModal(`${td(L[ma])} ${L[mo]} (${l.length})`,wrapModalItems(l,r=>diff(r.ent,r.sal||new Date())),STD_MODAL_COLS,buildBannerResumenCarril(l))};
-$('rChart').onclick=e=>{const vb=e.target.closest('[data-month]');if(!vb)return;const m=vb.dataset.month;const l=lastResumenBase.filter(r=>ym(r.ent||r.apr||r.sal)===m);openDetailModal(`${ymLabel(m)} (${l.length})`,wrapModalItems(l,r=>diff(r.ent,r.sal||new Date())),STD_MODAL_COLS,buildBannerResumenCarril(l))};
+$('rChart').onclick=e=>{const vb=e.target.closest('[data-month]');if(!vb)return;const m=vb.dataset.month;const l=lastResumenBase.filter(r=>ym(r.sal||r.fin||r.ent||r.apr)===m);openDetailModal(`${ymLabel(m)} (${l.length})`,wrapModalItems(l,r=>diff(r.ent,r.sal||new Date())),STD_MODAL_COLS,buildBannerResumenCarril(l))};
 
 function populateCompareSelectors(){
   const mode=$('cModo').value;
-  const keys=[...new Set(rows.map(r=>{const d=r.ent||r.apr||r.sal;return d?(mode==='mes'?ym(d):String(d.getFullYear())):null}).filter(Boolean))].sort().reverse();
+  const keys=[...new Set(rows.flatMap(r=>obtenerFechasMovimiento(r).map(d=>mode==='mes'?ym(d):String(d.getFullYear()))).filter(Boolean))].sort().reverse();
   const opts=keys.map(k=>`<option value="${k}">${ymLabel(k)}</option>`).join('');
   $('cPerA').innerHTML=opts; $('cPerB').innerHTML=opts;
   if(keys.length>=1)$('cPerA').value=keys[0]; if(keys.length>=2)$('cPerB').value=keys[1];
 }
 function renderCompare(){
   const mode=$('cModo').value,pA=$('cPerA').value,pB=$('cPerB').value,pool=getResumenBase(true);
-  const match=(r,p)=>{const d=r.ent||r.apr||r.sal;return d&&(mode==='mes'?ym(d)===p:String(d.getFullYear())===p)};
+  const match=(r,p)=>ordenTuvoMovimientoEnPeriodo(r, mode==='mes'?'mes':'anio', mode==='mes'?{mes:p}:{anio:p});
   const arrA=pool.filter(r=>match(r,pA)),arrB=pool.filter(r=>match(r,pB)),A=calcMetrics(arrA),B=calcMetrics(arrB);
   $('thA').textContent=ymLabel(pA);$('thB').textContent=ymLabel(pB);$('cHeadA').textContent=ymLabel(pA);$('cHeadB').textContent=ymLabel(pB);
   const delta=(va,vb,s='')=>{if(va==null||vb==null)return'<span class="delta-eq">—</span>';const d=va-vb;if(d===0)return'<span class="delta-eq">0'+s+'</span>';return`<span class="${d>0?'delta-up':'delta-dn'}">${d>0?'▲ +':'▼ '}${d}${s}</span>`};
@@ -3703,21 +4487,14 @@ function renderCompare(){
   $('cDetA').innerHTML=det(arrA);$('cDetB').innerHTML=det(arrB);
 }
 
-/* ==================== 2. RANKING ==================== */
+/* ==================== 2. RANKING (ALINEADO CON MOVIMIENTO REAL EN DÍA CALENDARIO) ==================== */
 const RKF={fecha:'all',dia:'',desde:'',hasta:'',mes:'',suc:'',tipo:'',marca:'',modelo:'',estado:'',tec:new Set()};
-const pd=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
 function rkFechaOk(r){
-  const m=RKF.fecha;if(m==='all')return true;
-  const e=r.ent||r.apr||r.sal;if(!e)return false;
-  const dk=Date.UTC(e.getFullYear(),e.getMonth(),e.getDate()),n=new Date(),hk=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());
-  if(m==='hoy')return dk===hk;if(m==='ayer')return dk===hk-DAY;if(m==='dia')return!RKF.dia||dk===pd(RKF.dia);
-  if(m==='rango')return(!RKF.desde||dk>=pd(RKF.desde))&&(!RKF.hasta||dk<=pd(RKF.hasta));
-  if(m==='mes')return!RKF.mes||(e.getFullYear()===+RKF.mes.slice(0,4)&&e.getMonth()===+RKF.mes.slice(5,7)-1);
-  return true;
+  return ordenTuvoMovimientoEnPeriodo(r, RKF.fecha, {dia:RKF.dia, desde:RKF.desde, hasta:RKF.hasta, mes:RKF.mes});
 }
 function rkOk(r,skip){return pasaFiltroGlobalGarantia(r)&&rkFechaOk(r)&&(skip==='suc'||!RKF.suc||r.suc===RKF.suc)&&(skip==='tec'||!RKF.tec.size||RKF.tec.has(r.tec))&&(skip==='tipo'||!RKF.tipo||r.tipo===RKF.tipo)&&(skip==='marca'||!RKF.marca||r.marca===RKF.marca)&&(skip==='modelo'||!RKF.modelo||r.modelo===RKF.modelo)&&(skip==='estado'||!RKF.estado||r.estado===RKF.estado)}
 function buildRkTec(){
-  const ts=[...new Set(rows.map(r=>r.tec))].filter(k=>!esPersonaRecepcion(k)).sort((a,b)=>L[a].localeCompare(L[b],'es'));
+  const ts=[...new Set(rows.map(r=>r.tec))].filter(k=>!esPersonaRecepcion(k)&&!esSinTecnico(k)).sort((a,b)=>L[a].localeCompare(L[b],'es'));
   $('rkTecList').innerHTML=ts.map(k=>`<label class="opt"><input type="checkbox" value="${esc(k)}"${RKF.tec.has(k)?' checked':''}>${esc(L[k])}</label>`).join('');
 }
 function renderRanking(){
@@ -3740,7 +4517,7 @@ function renderRanking(){
 
   const T={};
   base.forEach(r=>{
-    if(esPersonaRecepcion(r.tec)) return;
+    if(esPersonaRecepcion(r.tec) || esSinTecnico(r.tec)) return;
     const tc=T[r.tec]||(T[r.tec]={k:r.tec,s:r.suc,n:0,rep:0,no:0,tm:[],rtatOk:0,rtatTot:0});
     tc.n++;if(REP.has(norm(L[r.estado])))tc.rep++;if(NOREP.has(norm(L[r.estado])))tc.no++;
     const d=diff(r.ent,r.sal||r.fin);if(d!=null)tc.tm.push(d);
@@ -3756,15 +4533,15 @@ function renderRanking(){
     return`<tr><td>${i<3?`<span class="medal m${i+1}">${i+1}</span>`:`<span class="mono">${i+1}</span>`}</td><td><b>${esc(td(L[tc.k]))}</b><br><span class="muted">${esc(L[tc.s])}</span></td><td class="num">${tc.n}</td><td class="num" style="color:var(--ok);font-weight:700">${tc.rep}</td><td class="num" style="color:var(--bad);font-weight:700">${tc.no}</td><td class="num hm">${fmtDur(avgOf(tc.tm))}</td><td class="hm">${sc}</td><td><div class="eff"><div class="bar-rk"><i style="width:${e}%"></i></div><span class="mono">${e}%</span></div></td></tr>`;
   }).join('')||`<tr><td colspan="8" class="muted" style="text-align:center;padding:16px">${t('sin_datos')}</td></tr>`;
 
-  const ords=[...base].sort((a,b)=>(b.ent||0)-(a.ent||0)).slice(0,MAX_ORD);
+  const ords=[...base].sort((a,b)=>((obtenerFechaAtencion(b)||b.ent||0)-(obtenerFechaAtencion(a)||a.ent||0))).slice(0,MAX_ORD);
   $('rkOrdCount').textContent=t('ords_short',{n});
   $('rkOrds').innerHTML=ords.map(r=>{const kn=norm(L[r.estado]);return`<tr class="clickable" data-rk-ord="${esc(r.orden)}"><td class="mono"><b>#${esc(r.orden)}</b></td><td>${esc(td(L[r.tec]))}</td><td>${r.ico} <b>${esc(L[r.marca])} ${esc(L[r.modelo])}</b></td><td><span class="badge ${r.carrilCls}">${r.carril==='GAR'?'🛡️ GAR':'💰 OOW'}</span></td><td class="hm mono">${dfmt(obtenerFechaAtencion(r)||r.ent)}</td><td><span class="badge ${REP.has(kn)?'ok':NOREP.has(kn)?'bad':'info'}">${esc(td(L[r.estado]))}</span></td><td class="num hm">${fmtDur(diff(r.ent,r.sal||r.fin))}</td></tr>`}).join('')||`<tr><td colspan="7" class="muted" style="text-align:center;padding:16px">${t('sin_datos')}</td></tr>`;
 }
 $('rkOrds').onclick=e=>{const tr=e.target.closest('[data-rk-ord]');if(!tr)return;const r=rows.find(x=>x.orden===tr.dataset.rkOrd);if(r)openCustomModal(t('ficha_title',{o:r.orden}),renderFichaOrdenHTML(r))};
 
-/* ==================== 3. SALA DE CONTROL + BUSCADOR MAESTRO MULTI-COLUMNA + 3 DÍAS HÁBILES L-V ==================== */
-let masterSearchMode='all'; // 'all' | 'ord' | 'ser' | 'cli' | 'tec'
-let activeMasterDockKey=''; // Clave del cliente u orden cuyo dock comparativo está desplegado arriba
+/* ==================== 3. SALA DE CONTROL + BUSCADOR MAESTRO + COLUMNA DERECHA PULSO DEL DÍA ==================== */
+let masterSearchMode='all';
+let activeMasterDockKey='';
 let manualDockClosed=false;
 let lastMasterQ='';
 
@@ -3772,13 +4549,16 @@ function resaltarMatch(textRaw, qRaw){
   const str=String(textRaw||'');
   const q=String(qRaw||'').trim();
   if(!q) return esc(str);
-  const idx=norm(str).indexOf(norm(q));
-  if(idx===-1){
-    const rawIdx=str.toLowerCase().indexOf(q.toLowerCase());
-    if(rawIdx===-1) return esc(str);
-    return esc(str.slice(0,rawIdx))+`<mark class="q-hl">${esc(str.slice(rawIdx,rawIdx+q.length))}</mark>`+esc(str.slice(rawIdx+q.length));
+  const strFold=sinTildes(str), qFold=sinTildes(q);
+  if(strFold.length===str.length){
+    const idx=strFold.indexOf(qFold);
+    if(idx!==-1){
+      return esc(str.slice(0,idx))+`<mark class="q-hl">${esc(str.slice(idx,idx+qFold.length))}</mark>`+esc(str.slice(idx+qFold.length));
+    }
   }
-  return esc(str.slice(0,idx))+`<mark class="q-hl">${esc(str.slice(idx,idx+q.length))}</mark>`+esc(str.slice(idx+q.length));
+  const rawIdx=str.toLowerCase().indexOf(q.toLowerCase());
+  if(rawIdx===-1) return esc(str);
+  return esc(str.slice(0,rawIdx))+`<mark class="q-hl">${esc(str.slice(rawIdx,rawIdx+q.length))}</mark>`+esc(str.slice(rawIdx+q.length));
 }
 
 function renderMasterSearch(){
@@ -3825,7 +4605,6 @@ function renderMasterSearch(){
     const matchDoc=Boolean(qCleanNum.length>=2 && dniU && dniU.includes(qCleanNum));
     const matchNom=Boolean(qTokens.length && cliN && cliN!=='SIN CLIENTE' && qTokens.every(tk=>cliN.includes(tk)));
     if(matchDoc || matchNom){
-      // Solo equipos ACTIVOS en servicio técnico (!esEntregada)
       if(!esEntregada(r)){
         const gKey=dniU ? `DOC:${dniU}` : `NOM:${cliN}`;
         let grp=cliMap.get(gKey);
@@ -3843,7 +4622,7 @@ function renderMasterSearch(){
   const hitsCli=[...cliMap.values()].sort((a,b)=>(b.ords.length-a.ords.length)||(Number(b.matchDoc)-Number(a.matchDoc)));
   hitsCli.forEach(g=>g.ords.sort((a,b)=>(b.ent?.getTime()||0)-(a.ent?.getTime()||0)));
 
-  const tecSet=[...new Set(rows.map(r=>r.tec))].filter(tk=>tk!=='SIN TÉCNICO' && !esPersonaRecepcion(tk));
+  const tecSet=[...new Set(rows.map(r=>r.tec))].filter(tk=>!esSinTecnico(tk) && !esPersonaRecepcion(tk));
   const hitsTec=tecSet.filter(tk=>{
     const nT=norm(L[tk]);
     return qTokens.every(tok=>nT.includes(tok));
@@ -3860,12 +4639,10 @@ function renderMasterSearch(){
 
   const totHits=hitsOrd.length+hitsSer.length+hitsCli.length+hitsTec.length;
 
-  // Auto-apertura inteligente del Dock si solo hay 1 cliente coincidente con 2+ equipos activos
   if(!activeMasterDockKey && !manualDockClosed && hitsCli.length===1 && hitsCli[0].ords.length>=2 && hitsOrd.length===0 && hitsSer.length===0){
     activeMasterDockKey='CLI:'+hitsCli[0].key;
   }
 
-  // Resolver contenido del Dock Comparativo Superior (si hay alguno activo)
   let dockHtml='';
   if(activeMasterDockKey){
     if(activeMasterDockKey.startsWith('CLI:')){
@@ -3900,7 +4677,6 @@ function renderMasterSearch(){
     </div>
   </div>`;
 
-  // Construcción de columnas dinámicas paralelas (cero espacio hueco en el centro)
   const colsActivas=[];
 
   if((masterSearchMode==='all' || masterSearchMode==='ord') && hitsOrd.length>0){
@@ -4112,11 +4888,81 @@ document.addEventListener('click',e=>{
   }
 });
 
+function textoResumenSucursalesRapido(tot){
+  const n=salaSucSel.size;
+  if(!salaSucCustom || (tot>0 && n>=tot)) return `${t('sday_all_suc')} ▾`;
+  if(n===0) return curLang==='zh'?'🏢 未选门店 (0) ▾':(curLang==='en'?'🏢 No branch (0) ▾':'🏢 Ninguna (0) ▾');
+  if(n===1){
+    const k=[...salaSucSel][0];
+    return `🏢 ${L[k]||k} ▾`;
+  }
+  const unit=curLang==='zh'?'家门店':(curLang==='en'?'branches':'sucursales');
+  return `🏢 ${n} ${unit} ▾`;
+}
+
+function sincronizarSelectoresSucursalRapidos(){
+  const sucs=[...new Set(rows.map(r=>r.suc))].sort((a,b)=>(L[a]||a).localeCompare(L[b]||b,'es'));
+  const tot=sucs.length;
+  const allChecked=!salaSucCustom || (tot>0 && salaSucSel.size>=tot);
+  const sig=sucs.join('|');
+
+  [['sDaySucList','sDaySucSum'],['tvSucList','tvSucSum']].forEach(([listId,sumId])=>{
+    const listEl=$(listId), sumEl=$(sumId);
+    if(sumEl) sumEl.textContent=textoResumenSucursalesRapido(tot);
+    if(!listEl) return;
+
+    if(listEl.dataset.sig!==sig || listEl.dataset.lang!==curLang){
+      listEl.dataset.sig=sig;
+      listEl.dataset.lang=curLang;
+      listEl.innerHTML=`<label class="opt"><input type="checkbox" data-suc-all="1" ${allChecked?'checked':''}><b>${esc(t('sday_all_suc'))}</b></label>` +
+        sucs.map(k=>`<label class="opt"><input type="checkbox" class="s-fast-sk" value="${esc(k)}" ${allChecked||salaSucSel.has(k)?'checked':''}>${esc(L[k]||k)}</label>`).join('');
+    }else{
+      const allBox=listEl.querySelector('[data-suc-all]');
+      if(allBox) allBox.checked=allChecked;
+      listEl.querySelectorAll('.s-fast-sk').forEach(cb=>{
+        cb.checked=allChecked || salaSucSel.has(cb.value);
+      });
+    }
+  });
+}
+
+function manejarCambioMultiSucursalRapido(e, listEl){
+  if(!listEl) return;
+  const boxes=[...listEl.querySelectorAll('.s-fast-sk')];
+  if(e.target.dataset.sucAll==='1'){
+    boxes.forEach(c=>{c.checked=e.target.checked});
+  }
+  salaSucSel=new Set(boxes.filter(c=>c.checked).map(c=>c.value));
+  const tot=boxes.length;
+  salaSucCustom=salaSucSel.size<tot;
+
+  // Sincronizar también el filtro superior de Sala de Control
+  if($('sSucAll')) $('sSucAll').checked=!salaSucCustom;
+  document.querySelectorAll('.s-sk').forEach(c=>{
+    c.checked=!salaSucCustom || salaSucSel.has(c.value);
+  });
+  updateSalaSucSum(tot);
+  sincronizarSelectoresSucursalRapidos();
+  renderActiveTab();
+  programarGuardadoPrefsCuenta();
+}
+
+$('sDaySucList')?.addEventListener('change',e=>manejarCambioMultiSucursalRapido(e,$('sDaySucList')));
+$('tvSucList')?.addEventListener('change',e=>manejarCambioMultiSucursalRapido(e,$('tvSucList')));
+
+// Cerrar cualquier desplegable multi-selección al hacer clic fuera
+document.addEventListener('click',e=>{
+  document.querySelectorAll('details.ms[open]').forEach(d=>{
+    if(!d.contains(e.target)) d.open=false;
+  });
+});
+
 function buildSalaSucList(){
   const sucs=[...new Set(rows.map(r=>r.suc))].sort((a,b)=>L[a].localeCompare(L[b],'es'));
   $('sSucList').innerHTML=`<label class="opt"><input type="checkbox" id="sSucAll" ${!salaSucCustom||salaSucSel.size>=sucs.length?'checked':''}><b>${esc(t('opt_todas'))}</b></label>`
     +sucs.map(k=>`<label class="opt"><input type="checkbox" class="s-sk" value="${esc(k)}" ${!salaSucCustom||salaSucSel.has(k)?'checked':''}>${esc(L[k])}</label>`).join('');
   updateSalaSucSum(sucs.length);
+  sincronizarSelectoresSucursalRapidos();
 }
 function updateSalaSucSum(tot){
   const n=salaSucSel.size;
@@ -4124,14 +4970,158 @@ function updateSalaSucSum(tot){
   $('sSucSum').textContent=(!salaSucCustom||n>=tot)?t('opt_todas'):(n===0?noneTxt:(n===1?L[[...salaSucSel][0]]:n+' sel.'));
 }
 
+/* RENDERIZADO DE LA NUEVA COLUMNA DERECHA: 5 CONTADORES DIARIOS ACUMULADOS + FEED DE SALIDAS (ARRIBA→ABAJO) + RANKING DIARIO TÉCNICOS */
+let lastDayLists={ent:[],rep:[],cot:[],sal:[],fin:[],all:[],salTec:[]};
+function renderColumnaPulsoDia(ahoraRef){
+  const hoyIni=day0(ahoraRef);
+  lastRenderedDayStamp=hoyIni;
+  const tagEl=$('sDayDateTag');
+  if(tagEl) tagEl.textContent=`${pad(ahoraRef.getDate())}/${pad(ahoraRef.getMonth()+1)}`;
+
+  sincronizarSelectoresSucursalRapidos();
+
+  const poolDia=rows.filter(r=>(!salaSucCustom||salaSucSel.has(r.suc)) && pasaFiltroGlobalGarantia(r));
+  const esHoy=d=>Boolean(d && day0(d)===hoyIni);
+
+  const lEnt=[], lRep=[], lCot=[], lSal=[], lFin=[], lAll=[];
+
+  for(let i=0;i<poolDia.length;i++){
+    const r=poolDia[i];
+    if(!ordenTuvoMovimientoEnPeriodo(r, 'hoy')) continue;
+
+    // Clasificación única por Área y Estado actual (0 números de orden repetidos)
+    const etapa=obtenerEtapaActualOrden(r);
+    const fechasHoy=obtenerFechasMovimiento(r).filter(esHoy).sort((a,b)=>b.getTime()-a.getTime());
+    let ts=fechasHoy[0] || obtenerFechaAtencion(r) || r.ent || ahoraRef;
+    let stg='ent';
+
+    if(etapa==='ENTREGA'){
+      stg='fin';
+      if(esHoy(r.fin)) ts=r.fin;
+      lFin.push({r, ts, stg});
+    }else if(etapa==='SALIDA'){
+      stg='sal';
+      if(esHoy(r.sal)) ts=r.sal;
+      lSal.push({r, ts, stg});
+    }else if(etapa==='COTIZACION'){
+      stg='cot';
+      if(esHoy(r.apr)&&esHoy(r.cot)) ts=r.apr>=r.cot?r.apr:r.cot;
+      else if(esHoy(r.apr)) ts=r.apr;
+      else if(esHoy(r.cot)) ts=r.cot;
+      lCot.push({r, ts, stg});
+    }else if(etapa==='REPARACION'){
+      stg='rep';
+      if(esHoy(r.rep)) ts=r.rep;
+      lRep.push({r, ts, stg});
+    }else{
+      stg='ent';
+      if(esHoy(r.ent)) ts=r.ent;
+      lEnt.push({r, ts, stg});
+    }
+    lAll.push({r, ts, stg});
+  }
+
+  const sortReciente=(a,b)=>(b.ts.getTime()-a.ts.getTime()) || b.r.orden.localeCompare(a.r.orden,'es',{numeric:true});
+  lEnt.sort(sortReciente); lRep.sort(sortReciente); lCot.sort(sortReciente); lSal.sort(sortReciente); lFin.sort(sortReciente); lAll.sort(sortReciente);
+  const salidasTecHoy=poolDia.filter(r=>esHoy(r.sal) && !esSinTecnico(r.tec) && !esPersonaRecepcion(r.tec));
+  lastDayLists={ent:lEnt, rep:lRep, cot:lCot, sal:lSal, fin:lFin, all:lAll, salTec:salidasTecHoy};
+
+  const kDefs=[
+    {id:'ent', cls:'k-ent', ico:'📥', lbl:t('sday_k_ent'), n:lEnt.length},
+    {id:'rep', cls:'k-rep', ico:'🔧', lbl:t('sday_k_rep'), n:lRep.length},
+    {id:'cot', cls:'k-cot', ico:'💬', lbl:t('sday_k_cot'), n:lCot.length},
+    {id:'sal', cls:'k-sal', ico:'📦', lbl:t('sday_k_sal'), n:lSal.length},
+    {id:'fin', cls:'k-fin', ico:'🤝', lbl:t('sday_k_fin'), n:lFin.length}
+  ];
+  $('sDayKpis').innerHTML=kDefs.map(k=>`
+    <button type="button" class="sday-kpi ${k.cls}${sDayStage===k.id?' on':''}" data-sday-k="${k.id}">
+      <span class="sk-ico">${k.ico}</span>
+      <span class="sk-num">${k.n}</span>
+      <span class="sk-lbl">${esc(k.lbl)}</span>
+    </button>`).join('');
+
+  const titleMap={
+    sal:t('sday_fl_sal'), ent:t('sday_fl_ent'), rep:t('sday_fl_rep'),
+    cot:t('sday_fl_cot'), fin:t('sday_fl_fin'), all:t('sday_fl_all')
+  };
+  const feedArr=lastDayLists[sDayStage] || lSal;
+  $('sDayFeedLbl').textContent=titleMap[sDayStage] || t('sday_fl_sal');
+  $('sDayFeedCnt').textContent=feedArr.length;
+
+  const stgBadge={
+    ent:{ico:'📥', cls:'info'}, rep:{ico:'🔧', cls:'info'}, cot:{ico:'💬', cls:'warn'},
+    sal:{ico:'📦', cls:'ok'},   fin:{ico:'🤝', cls:'purple'}
+  };
+
+  $('sDayFeed').innerHTML=feedArr.map(({r, ts, stg})=>{
+    const kn=norm(L[r.estado]);
+    const estCls=REP.has(kn)?'ok':(NOREP.has(kn)?'bad':'info');
+    const sb=stgBadge[stg]||stgBadge.sal;
+    const carrilMini=r.carril==='GAR'?'🛡️GAR':(r.carril==='OOW'?'💰OOW':'🔍CHQ');
+    return `<article class="sday-row r-${stg}" data-sday-ord="${esc(r.orden)}">
+      <div class="sdr-top">
+        <div style="display:flex;align-items:center;gap:5px;min-width:0">
+          <span class="sdr-time">${sb.ico} ${hfmt(ts)}</span>
+          <b class="mono" style="font-size:12px;color:var(--head-text)">#${esc(r.orden)}</b>
+          <span class="badge ${r.carrilCls}" style="font-size:8.8px;padding:1px 5px">${carrilMini}</span>
+        </div>
+        <span class="badge ${estCls}" style="font-size:9px">${esc(td(L[r.estado]))}</span>
+      </div>
+      <div class="sdr-eq">${r.ico} ${esc(L[r.marca])} ${esc(L[r.modelo])}</div>
+      <div class="sdr-foot">
+        <span class="sdr-tec">👨‍🔧 ${esc(td(L[r.tec]))}</span>
+        <span>${esc(L[r.suc])}</span>
+      </div>
+    </article>`;
+  }).join('') || `<p class="muted" style="text-align:center;padding:18px 8px">${esc(sDayStage==='sal'?t('sday_empty_sal'):t('sday_empty_gen'))}</p>`;
+
+  const tecDiaMap={};
+  salidasTecHoy.forEach(r=>{
+    const o=tecDiaMap[r.tec]||(tecDiaMap[r.tec]={k:r.tec, suc:r.suc, n:0, ords:[]});
+    o.n++;
+    o.ords.push(r);
+  });
+  const tecDiaArr=Object.values(tecDiaMap).sort((a,b)=>(b.n-a.n)||L[a.k].localeCompare(L[b.k],'es'));
+  $('sDayTecsCnt').textContent=`${salidasTecHoy.length} sal. · ${tecDiaArr.length} téc.`;
+  $('sDayTecsList').innerHTML=tecDiaArr.map(tc=>`
+    <div class="sday-tec-row" data-sday-tec="${esc(tc.k)}">
+      <div class="sdt-left">
+        <span class="sdt-av">${ini(L[tc.k])}</span>
+        <div style="min-width:0">
+          <div class="sdt-nm">${esc(L[tc.k])}</div>
+          <span class="sdt-suc">${esc(L[tc.suc])}</span>
+        </div>
+      </div>
+      <span class="sdt-cnt">${tc.n}</span>
+    </div>`).join('') || `<p class="muted" style="text-align:center;padding:10px 6px">${esc(t('sday_empty_tecs'))}</p>`;
+}
+
+$('sDayKpis').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sday-k]'); if(!b) return;
+  const k=b.dataset.sdayK;
+  sDayStage=(sDayStage===k && k!=='sal') ? 'sal' : (sDayStage===k && k==='sal' ? 'all' : k);
+  renderColumnaPulsoDia(new Date());
+});
+$('sDayFeed').addEventListener('click',e=>{
+  const card=e.target.closest('[data-sday-ord]'); if(!card) return;
+  const r=rows.find(x=>x.orden===card.dataset.sdayOrd);
+  if(r) openCustomModal(`${t('ficha_title',{o:r.orden})} (${L[r.marca]} ${L[r.modelo]})`, renderFichaOrdenHTML(r));
+});
+$('sDayTecsList').addEventListener('click',e=>{
+  const row=e.target.closest('[data-sday-tec]'); if(!row) return;
+  const tk=row.dataset.sdayTec;
+  const list=(lastDayLists.salTec||[]).filter(r=>r.tec===tk);
+  openDetailModal(`📦 ${L[tk]} · ${t('opt_hoy')} (${list.length})`, wrapModalItems(list, r=>diff(r.ent,r.sal||new Date())), STD_MODAL_COLS, buildBannerResumenCarril(list));
+});
+
 function renderSala(){
   const ahoraRef=new Date();
   const vivasSuc=rows.filter(r=>!esEntregada(r)&&(!salaSucCustom||salaSucSel.has(r.suc)));
   const vivas=vivasSuc.filter(pasaFiltroGlobalGarantia);
 
-  const chq=vivas.filter(r=>normArea(r.area)==='ENTRADA').map(r=>({r,m:evaluarPlazoOrden(r,true)})).sort((a,b)=>b.m.rank-a.m.rank||b.m.dias-a.m.dias);
-  const sal=vivas.filter(r=>normArea(r.area)==='SALIDA').map(r=>({r,m:evaluarPlazoOrden(r,false)})).sort((a,b)=>b.m.rank-a.m.rank||b.m.dias-a.m.dias);
-  const enTec=vivas.filter(r=>!['ENTRADA','SALIDA','ENTREGA'].includes(normArea(r.area)));
+  const chq=vivas.filter(r=>obtenerEtapaActualOrden(r)==='ENTRADA').map(r=>({r,m:evaluarPlazoOrden(r,true)})).sort((a,b)=>b.m.rank-a.m.rank||b.m.dias-a.m.dias);
+  const sal=vivas.filter(r=>obtenerEtapaActualOrden(r)==='SALIDA').map(r=>({r,m:evaluarPlazoOrden(r,false)})).sort((a,b)=>b.m.rank-a.m.rank||b.m.dias-a.m.dias);
+  const enTec=vivas.filter(r=>['REPARACION','COTIZACION'].includes(obtenerEtapaActualOrden(r)));
 
   const cntC=(arr,c)=>arr.filter(x=>x.m.c===c).length;
   $('sChqCnt').innerHTML=`<span class="s-cn ok">${cntC(chq,'ok')}</span><span class="s-cn warn">${cntC(chq,'warn')}</span><span class="s-cn bad">${cntC(chq,'bad')}</span><span class="muted mono" style="margin-left:3px;font-weight:700">${t('lbl_total')} ${chq.length}</span>`;
@@ -4153,7 +5143,7 @@ function renderSala(){
 
   const qRaw=$('sTecQ').value.trim().toLowerCase(), tecInfo={};
   rows.forEach(r=>{
-    if(r.tec==='SIN TÉCNICO' || esPersonaRecepcion(r.tec)) return;
+    if(esSinTecnico(r.tec) || esPersonaRecepcion(r.tec)) return;
     if(!tecInfo[r.tec]) tecInfo[r.tec]={k:r.tec,suc:r.suc,ordenes:[],totalRealMesa:0,ultimoPulsoTec:null,diasHabSinMov:999};
     if(!salaSucCustom||salaSucSel.has(r.suc)) tecInfo[r.tec].suc=r.suc;
     const pulso=obtenerUltimoPulsoOrdenTec(r);
@@ -4165,7 +5155,7 @@ function renderSala(){
     if(tecInfo[r.tec]) tecInfo[r.tec].totalRealMesa++;
   });
   enTec.forEach(r=>{
-    if(esPersonaRecepcion(r.tec)) return;
+    if(esPersonaRecepcion(r.tec) || esSinTecnico(r.tec)) return;
     if(!tecInfo[r.tec]) tecInfo[r.tec]={k:r.tec,suc:r.suc,ordenes:[],totalRealMesa:1,ultimoPulsoTec:ahoraRef,diasHabSinMov:0};
     tecInfo[r.tec].ordenes.push(r);
   });
@@ -4178,8 +5168,6 @@ function renderSala(){
 
   const tecList=Object.values(tecInfo).filter(tc=>{
     if(salaTecUI[tc.k]==='cerrado') return false;
-    // REGLA 3 DÍAS HÁBILES LUNES-VIERNES (Sin contar Sábado ni Domingo):
-    // Si tiene 0 equipos activos en mesa, solo aparece si tuvo actividad técnica en <= 3 días hábiles L-V y no está de baja.
     if(tc.totalRealMesa===0){
       if(esTecnicoDadoDeBaja(tc.k)) return false;
       if(!tc.ultimoPulsoTec) return false;
@@ -4275,6 +5263,8 @@ function renderSala(){
       </div>
     </div>`;
   }).join('')||`<p class="muted">${t('sin_datos')}</p>`;
+
+  renderColumnaPulsoDia(ahoraRef);
 
   $('sEstCount').textContent=`${estadosReglas.length}`;
   $('sEstBody').innerHTML=estadosReglas.map(r=>{
@@ -4563,7 +5553,7 @@ function renderGerencia(){
   htmlMat+=`<tr class="clickable" data-gmat-kind="prod_all" style="background:color-mix(in srgb,var(--ok) 14%,var(--surface))"><td><b>${totProdTit}</b></td>${buildRowCells(totProdMes, granTotProd, true)}</tr>`;
 
   const tecProdMap={};
-  pool.filter(r=>(r.sal||r.fin) && r.tec!=='SIN TÉCNICO' && !esPersonaRecepcion(r.tec)).forEach(r=>{
+  pool.filter(r=>(r.sal||r.fin) && !esSinTecnico(r.tec) && !esPersonaRecepcion(r.tec)).forEach(r=>{
     const m=ym(r.sal||r.fin); if(!mesesMat.includes(m)) return;
     const tc=tecProdMap[r.tec]||(tecProdMap[r.tec]={k:r.tec,tot:0,mes:{},lineas:{}});
     tc.tot++; tc.mes[m]=(tc.mes[m]||0)+1;
@@ -4756,14 +5746,14 @@ $('gFueraBody').onclick=e=>{
 $('headAmpMatriz').onclick=()=>abrirModalMatrizAmpliada();
 $('gProdBody').onclick=manejarClicFilaMatrizGerencia;
 
-/* ==================== 5. REPUESTOS ==================== */
+/* ==================== 5. REPUESTOS (ALINEADO CON DÍA CALENDARIO) ==================== */
 function renderRepuestos(){
   const per=$('rpPeriodo').value,tc=$('rpTipoCobro').value,ma=$('rpMarca').value,mo=$('rpModelo').value,tec=$('rpTec').value,q=$('rpQ').value.trim().toLowerCase();
-  const now=Date.now(),curYear=new Date().getFullYear(),flat=[],ordMap=new Map();
+  const curYear=String(new Date().getFullYear()),flat=[],ordMap=new Map();
   rows.forEach(r=>{
     if(!pasaFiltroGlobalGarantia(r)) return;
     if(ma&&r.marca!==ma)return;if(mo&&r.modelo!==mo)return;if(tec&&r.tec!==tec)return;
-    if(per!=='all'){const d=r.ent||r.apr||r.sal;if(!d)return;const age=now-d.getTime();if(per==='hoy'&&age>DAY)return;if(per==='7d'&&age>7*DAY)return;if(per==='30d'&&age>30*DAY)return;if(per==='anio'&&d.getFullYear()!==curYear)return}
+    if(per!=='all' && !ordenTuvoMovimientoEnPeriodo(r, per, {anio:curYear})) return;
     r.items.forEach(it=>{
       const esItemGar=it.garantia || r.carril==='GAR';
       if(tc==='garantia'&&!esItemGar)return;if(tc==='cobrado'&&(esItemGar||it.isMO))return;if(tc==='mo'&&!it.isMO)return;
@@ -4790,7 +5780,7 @@ function renderRepuestos(){
     kpi(lMo,totMO,'Care / MO','info')+
     kpi(lPr,money(totPres),t('ords_short',{n:ordMap.size}),'purple');
 
-  $('rpBody').innerHTML=flat.slice(0,250).map(({r,it,esItemGar})=>`<tr class="clickable" data-rp-ord="${esc(r.orden)}"><td class="mono">${fdShort(r.ent||r.apr||r.sal)}</td><td class="mono"><b>#${esc(r.orden)}</b></td><td>${r.ico} ${esc(L[r.marca])} ${esc(L[r.modelo])}</td><td class="mono">${esc(it.sap||'—')}</td><td>${renderTextoLibreHTML(it.desc)}</td><td><span class="badge ${it.isMO?'info':(esItemGar?'ok':'purple')}">${it.isMO?renderTextoLibreHTML(it.tipoItem||'Servicio'):(esItemGar?labelCarril('GAR',false,false):labelCarril('OOW',false,false))}</span></td><td class="num">${it.precio>0?money(it.precio):'—'}</td><td class="num"><b>${money(r.presupuesto)}</b></td></tr>`).join('')||`<tr><td colspan="8" class="muted" style="text-align:center;padding:16px">${t('sin_datos')}</td></tr>`;
+  $('rpBody').innerHTML=flat.slice(0,250).map(({r,it,esItemGar})=>`<tr class="clickable" data-rp-ord="${esc(r.orden)}"><td class="mono">${fdShort(r.sal||r.apr||r.ent)}</td><td class="mono"><b>#${esc(r.orden)}</b></td><td>${r.ico} ${esc(L[r.marca])} ${esc(L[r.modelo])}</td><td class="mono">${esc(it.sap||'—')}</td><td>${renderTextoLibreHTML(it.desc)}</td><td><span class="badge ${it.isMO?'info':(esItemGar?'ok':'purple')}">${it.isMO?renderTextoLibreHTML(it.tipoItem||'Servicio'):(esItemGar?labelCarril('GAR',false,false):labelCarril('OOW',false,false))}</span></td><td class="num">${it.precio>0?money(it.precio):'—'}</td><td class="num"><b>${money(r.presupuesto)}</b></td></tr>`).join('')||`<tr><td colspan="8" class="muted" style="text-align:center;padding:16px">${t('sin_datos')}</td></tr>`;
 
   const agg={};
   flat.forEach(({it,esItemGar})=>{const o=agg[it.desc]||(agg[it.desc]={desc:it.desc,n:0,rev:0,isMO:it.isMO});o.n++;if(!esItemGar)o.rev+=it.precio});
@@ -4871,7 +5861,7 @@ function renderAuditoria(){
   const lOk=curLang==='zh'?'正常 / 保修外':(curLang==='en'?'On time / OOW':'En plazo / OOW');
   $('aDonut').innerHTML=`<svg width="74" height="74" viewBox="0 0 36 36" style="flex-shrink:0"><circle cx="18" cy="18" r="14" fill="none" stroke="var(--surface-2)" stroke-width="5"/><circle cx="18" cy="18" r="14" fill="none" stroke="var(--bad)" stroke-width="5" stroke-dasharray="${pBad} ${100-pBad}" stroke-dashoffset="25"/><circle cx="18" cy="18" r="14" fill="none" stroke="var(--warn)" stroke-width="5" stroke-dasharray="${pWarn} ${100-pWarn}" stroke-dashoffset="${25-pBad}"/><circle cx="18" cy="18" r="14" fill="none" stroke="var(--ok)" stroke-width="5" stroke-dasharray="${pOk} ${100-pOk}" stroke-dashoffset="${25-pBad-pWarn}"/><text x="18" y="20.5" text-anchor="middle" fill="var(--head-text)" font-family="JetBrains Mono,monospace" font-size="8" font-weight="800">${nAll}</text></svg><div class="donut-leg"><div><span><i style="background:var(--bad)"></i>${lCrit}</span><b>${cBad}</b></div><div><span><i style="background:var(--warn)"></i>${lWarn}</span><b>${cWarn}</b></div><div><span><i style="background:var(--ok)"></i>${lOk}</span><b>${cOk}</b></div></div>`;
 
-  const tMap={};base.forEach(x=>{if(!esPersonaRecepcion(x.r.tec))tMap[x.r.tec]=(tMap[x.r.tec]||0)+1});
+  const tMap={};base.forEach(x=>{if(!esPersonaRecepcion(x.r.tec)&&!esSinTecnico(x.r.tec))tMap[x.r.tec]=(tMap[x.r.tec]||0)+1});
   const tArr=Object.entries(tMap).sort((a,b)=>b[1]-a[1]).slice(0,5),mxT=Math.max(1,...tArr.map(x=>x[1]));
   $('aTecChart').innerHTML=tArr.map(([k,v])=>`<div class="row-bar"><div class="rb-top"><span>${esc(L[k])}</span><b>${v}</b></div><div class="rb-track"><i style="width:${(v/mxT*100).toFixed(1)}%"></i></div></div>`).join('')||`<p class="muted">${t('sin_datos')}</p>`;
 
@@ -4968,7 +5958,7 @@ function iniciarTimersNube(){
 
 $('loginForm').addEventListener('submit', async e=>{
   e.preventDefault();
-  activarWakeLock();
+  if(esNavegadorSmartTV()) activarAntiApagado(true, false);
   const u=$('lUser').value.trim(), p=$('lPass').value.trim(), devId=obtenerDeviceId();
   $('lErr').textContent=''; $('lBtn').disabled=true; $('lBtn').textContent=t('login_auth');
   try{
@@ -5000,18 +5990,17 @@ $('loginForm').addEventListener('submit', async e=>{
 
 $('btnLogout').onclick=async ()=>{
   detenerModoTv();
+  activarAntiApagado(false, false);
   const sPrev=sesionWeb; sesionWeb=null; borrarSesionLocal();
   $('lPass').value=''; mostrarLogin('');
   if(sPrev) llamarApiWeb({accion:'LOGOUT',usuario:sPrev.usuario,deviceId:sPrev.deviceId,dataKey:sPrev.dataKey}).catch(()=>{});
 };
 $('btnRefresh').onclick=async ()=>{await cargarDatosNube(true);await sincronizarCuenta(true)};
 
-/* ==================== 8. EVENTOS UI + IDIOMA LOCAL + DEBOUNCE 100ms ==================== */
+/* ==================== 8. EVENTOS UI + MODO CLARO POR DEFECTO + BOTÓN RESALTADO ==================== */
 document.addEventListener('click',e=>{
   const lb=e.target.closest('.lang-btn[data-lang]');
-  if(lb){
-    cambiarIdiomaLocal(lb.dataset.lang, true);
-  }
+  if(lb) cambiarIdiomaLocal(lb.dataset.lang, true);
 });
 
 $('globalGarBar').addEventListener('click',e=>{
@@ -5060,7 +6049,7 @@ $('sSucList').addEventListener('change',e=>{
   const tot=document.querySelectorAll('.s-sk').length;
   salaSucCustom=salaSucSel.size<tot;
   if($('sSucAll')) $('sSucAll').checked=!salaSucCustom;
-  updateSalaSucSum(tot); renderSala(); programarGuardadoPrefsCuenta();
+  updateSalaSucSum(tot); sincronizarSelectoresSucursalRapidos(); renderSala(); programarGuardadoPrefsCuenta();
 });
 
 const onMasterSearchInput=debounce(()=>{
@@ -5112,31 +6101,61 @@ $('aBody').addEventListener('click',e=>{
 });
 $('aRestore').onclick=()=>{dismissed.clear();renderAuditoria();programarGuardadoPrefsCuenta()};
 
-$('expandAll').onclick=()=>{activarWakeLock();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()};
+$('expandAll').onclick=()=>{activarAntiApagado(true,false);if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()};
 document.addEventListener('fullscreenchange',()=>{
   $('expandAll').textContent=document.fullscreenElement?'✕ Full':'⛶ Full';
   setTimeout(()=>aplicarResolucionPantalla(leerCfgResolucion()), 150);
   setTimeout(()=>aplicarResolucionPantalla(leerCfgResolucion()), 500);
 });
 
-function aplicarTema(tema){
-  document.documentElement.dataset.theme=tema;
-  try{localStorage.setItem('ges_theme_qtc',tema)}catch(_){}
-  const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute('content',tema==='dark'?'#050a14':'#eaf1fa');
+function actualizarBotonesTema(){
+  const esOscuro=document.documentElement.dataset.theme==='dark';
+  const lbl=esOscuro ? t('theme_to_light') : t('theme_to_dark');
+  ['theme','loginThemeBtn','tvThemeFloatBtn'].forEach(id=>{
+    const b=$(id);
+    if(b) b.textContent=lbl;
+  });
 }
-try{const tGuardado=localStorage.getItem('ges_theme_qtc');aplicarTema((tGuardado==='dark'||tGuardado==='light')?tGuardado:'dark')}catch(_){}
-$('theme').onclick=()=>aplicarTema(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+function aplicarTema(tema, mostrarAviso=false){
+  const tFinal=(tema==='dark')?'dark':'light';
+  document.documentElement.dataset.theme=tFinal;
+  try{localStorage.setItem(THEME_STORAGE_KEY,tFinal)}catch(_){}
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content',tFinal==='dark'?'#050a14':'#eaf1fa');
+  actualizarBotonesTema();
+  if(mostrarAviso){
+    mostrarToast(tFinal==='dark'?'🌙 Modo Oscuro activado':'☀️ Modo Claro activado', 1900);
+  }
+}
+try{
+  const tGuardado=localStorage.getItem(THEME_STORAGE_KEY);
+  aplicarTema((tGuardado==='dark'||tGuardado==='light')?tGuardado:'light', false);
+}catch(_){aplicarTema('light', false)}
+
+function alternarTemaUsuario(){
+  aplicarTema(document.documentElement.dataset.theme==='dark'?'light':'dark', true);
+}
+$('theme').onclick=alternarTemaUsuario;
+$('loginThemeBtn').onclick=alternarTemaUsuario;
+$('tvThemeFloatBtn').onclick=alternarTemaUsuario;
 
 const tick=()=>{
-  const str=new Date().toLocaleString(getLocale(),{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+  const now=new Date();
+  const str=now.toLocaleString(getLocale(),{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
   $('clock').textContent=str;
   if($('tvClock')) $('tvClock').textContent=str;
+  // Reinicio automático a 0 al cruzar las 00:00 de un nuevo día
+  const hoyActual=day0(now);
+  if(lastRenderedDayStamp && hoyActual!==lastRenderedDayStamp){
+    lastRenderedDayStamp=hoyActual;
+    if(rows.length) renderActiveTab();
+  }
 };
 tick(); setInterval(tick,15000);
 
-/* ==================== 9. MODO TV TALLER PRO ==================== */
-let tvActive=false, tvPaused=false, tvTickTimer=null, tvSecLeft=35, tvIdx=0;
+/* ==================== 9. DOBLE MODO TV SELECCIONABLE (📌 TV FIJO SALA vs 📺 TV ROTATIVO) ==================== */
+let tvActive=false, tvModeType='rot', tvPaused=false, tvTickTimer=null, tvSecLeft=35, tvIdx=0;
 const TV_INTERVAL_SEC=35;
 
 function obtenerVistasTv(){
@@ -5150,6 +6169,22 @@ function obtenerVistasTv(){
   if(hayCriticos) base.push({tab:'auditoria', nombre:t('tab_auditoria')});
   return base;
 }
+
+function actualizarBotonesModoTvUI(){
+  const bFijo=$('btnTvFijo'), bRot=$('btnTvMode'), bToggle=$('tvModeToggleBtn');
+  if(bFijo) bFijo.classList.toggle('tv-on', tvActive && tvModeType==='fijo');
+  if(bRot)  bRot.classList.toggle('tv-on', tvActive && tvModeType==='rot');
+  if(bToggle){
+    bToggle.classList.toggle('mode-fijo', tvModeType==='fijo');
+    bToggle.classList.toggle('mode-rot', tvModeType==='rot');
+    bToggle.textContent=tvModeType==='fijo' ? t('btn_tvfijo') : t('btn_tvmode');
+  }
+  const esFijo=(tvModeType==='fijo');
+  $('tvPauseBtn')?.classList.toggle('hide', esFijo);
+  $('tvNextBtn')?.classList.toggle('hide', esFijo);
+  $('tvLaserBar')?.classList.toggle('hide', !tvActive || esFijo);
+}
+
 function aplicarVistaTv(vista){
   activeTab=vista.tab;
   document.querySelectorAll('.tabs > button[data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab===vista.tab));
@@ -5159,46 +6194,73 @@ function aplicarVistaTv(vista){
   $('tvVistaActual').textContent=vista.nombre;
   renderActiveTab();
 }
+
 function actualizarPillYLaserTv(){
+  actualizarBotonesModoTvUI();
+  if(tvModeType==='fijo'){
+    $('tvExitBtn').textContent=`${t('tv_exit')} (ESC)`;
+    $('tvLaserBar').style.transform='scaleX(1)';
+    return;
+  }
   const vistas=obtenerVistasTv();
   if(tvIdx>=vistas.length) tvIdx=0;
   const sig=vistas[(tvIdx+1)%vistas.length];
   $('tvExitBtn').textContent=`${t('tv_exit')} (${tvSecLeft}s → ${sig.nombre.replace(/^[^\s]+\s/,'')})`;
-  $('tvPauseBtn').textContent=tvPaused?t('tv_resume'):t('tv_pause');
+  const pBtn=$('tvPauseBtn');
+  if(pBtn){
+    pBtn.textContent=tvPaused?t('tv_resume'):t('tv_pause');
+    pBtn.classList.toggle('is-paused', tvPaused);
+  }
   const prog=Math.max(0,Math.min(1,(TV_INTERVAL_SEC-tvSecLeft)/TV_INTERVAL_SEC));
   $('tvLaserBar').style.transform=`scaleX(${prog.toFixed(3)})`;
 }
+
 function avanzarVistaTv(){
+  if(tvModeType==='fijo') return;
   const vistas=obtenerVistasTv();
   tvIdx=(tvIdx+1)%vistas.length;
   tvSecLeft=TV_INTERVAL_SEC;
   aplicarVistaTv(vistas[tvIdx]);
   actualizarPillYLaserTv();
 }
-function iniciarModoTv(){
-  activarWakeLock();
-  tvActive=true; tvPaused=false; tvIdx=0; tvSecLeft=TV_INTERVAL_SEC;
+
+function iniciarModoTv(modo='rot'){
+  if(tvActive && tvModeType===modo){detenerModoTv();return}
+  activarAntiApagado(true, false);
+  tvActive=true; tvModeType=modo; tvPaused=false; tvIdx=0; tvSecLeft=TV_INTERVAL_SEC;
   $('sMasterDrop')?.classList.add('hide');
   document.body.classList.add('tv-mode');
   $('tvFloatBar').classList.remove('hide');
-  $('tvLaserBar').classList.remove('hide');
+  sincronizarSelectoresSucursalRapidos();
+
   const cfg=leerCfgResolucion();
   if(cfg.id==='auto' && esNavegadorSmartTV()){
     guardarYAplicarResolucion({id:'smart_tv_auto',w:1760,h:990,pad:8,fit:'contain'}, false);
   }
-  const vistas=obtenerVistasTv();
-  aplicarVistaTv(vistas[0]);
-  actualizarPillYLaserTv();
+
+  if(tvTickTimer){clearInterval(tvTickTimer);tvTickTimer=null}
+  if(modo==='fijo'){
+    sDayStage='sal';
+    aplicarVistaTv({tab:'sala', nombre:`${t('tab_sala')} · ${t('sday_h_title')}`});
+    actualizarPillYLaserTv();
+    mostrarToast('📌 Modo TV Fijo activado (Sala + Salidas del Día · Anti-Apagado ON)', 2800);
+  }else{
+    const vistas=obtenerVistasTv();
+    aplicarVistaTv(vistas[0]);
+    actualizarPillYLaserTv();
+    tvTickTimer=setInterval(()=>{
+      if(tvPaused || tvModeType==='fijo') return;
+      tvSecLeft-=1;
+      if(tvSecLeft<=0) avanzarVistaTv();
+      else actualizarPillYLaserTv();
+    }, 1000);
+    mostrarToast('📺 Modo TV Rotativo activado (Rotación 35s · Anti-Apagado ON)', 2800);
+  }
+
   document.documentElement.requestFullscreen?.().catch?.(()=>{});
   setTimeout(()=>aplicarResolucionPantalla(leerCfgResolucion()), 200);
-  if(tvTickTimer) clearInterval(tvTickTimer);
-  tvTickTimer=setInterval(()=>{
-    if(tvPaused) return;
-    tvSecLeft-=1;
-    if(tvSecLeft<=0) avanzarVistaTv();
-    else actualizarPillYLaserTv();
-  }, 1000);
 }
+
 function detenerModoTv(){
   if(!tvActive) return;
   tvActive=false; tvPaused=false;
@@ -5206,15 +6268,28 @@ function detenerModoTv(){
   document.body.classList.remove('tv-mode');
   $('tvFloatBar').classList.add('hide');
   $('tvLaserBar').classList.add('hide');
+  actualizarBotonesModoTvUI();
   if(document.fullscreenElement) document.exitFullscreen?.().catch?.(()=>{});
   setTimeout(()=>aplicarResolucionPantalla(leerCfgResolucion()), 200);
 }
-
-$('btnTvMode').onclick=()=>iniciarModoTv();
+function setTvMenuOpen(abierto){
+  const bar=$('tvFloatBar'), fab=$('tvFabToggle');
+  if(!bar || !fab) return;
+  bar.classList.toggle('open', Boolean(abierto));
+  fab.textContent=abierto ? '◀' : '⚙️';
+  fab.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+}
+$('tvFabToggle').onclick=e=>{
+  e.stopPropagation();
+  setTvMenuOpen(!$('tvFloatBar').classList.contains('open'));
+};
+$('btnTvFijo').onclick=()=>{setTvMenuOpen(false);iniciarModoTv('fijo')};
+$('btnTvMode').onclick=()=>{setTvMenuOpen(false);iniciarModoTv('rot')};
+$('tvModeToggleBtn').onclick=()=>iniciarModoTv(tvModeType==='fijo'?'rot':'fijo');
 $('tvPauseBtn').onclick=()=>{tvPaused=!tvPaused;actualizarPillYLaserTv()};
 $('tvNextBtn').onclick=()=>avanzarVistaTv();
-$('tvExitBtn').onclick=()=>detenerModoTv();
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tvActive&&$('tvCalModal').classList.contains('hide'))detenerModoTv()});
+$('tvExitBtn').onclick=()=>{setTvMenuOpen(false);detenerModoTv()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tvActive&&$('tvCalModal').classList.contains('hide')){setTvMenuOpen(false);detenerModoTv()}});
 
 /* ==================== ARRANQUE AUTOMÁTICO ==================== */
 curLang=leerIdiomaLocal();
@@ -5227,6 +6302,7 @@ if(savedSess && savedSess.dataKey && savedSess.dataUrl && savedSess.deviceId){
   curLang=leerIdiomaLocal();
   aplicarIdiomaDOM();
   actualizarUserBadge();
+  if(esNavegadorSmartTV()) activarAntiApagado(true, false);
   iniciarTimersNube();
   cargarDatosNube(true).then(()=>sincronizarCuenta(true));
 }
